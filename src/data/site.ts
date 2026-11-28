@@ -27,8 +27,8 @@ export const site = {
   // Confirmed WhatsApp-capable; same number as `phone`. Enables the
   // floating WhatsApp button (`WhatsAppButton.astro`).
   whatsapp: '491778225196' as string | null,
-  franchiseEmail: 'franchise@refuelbucket.de',
-  careersEmail: 'jobs@refuelbucket.de',
+  franchiseEmail: 'refuel@refuelbucket.com',
+  careersEmail: 'refuel@refuelbucket.com',
 
   address: {
     streetAddress: 'Äppelallee 69',
