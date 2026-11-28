@@ -2,6 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "refuelbucket-site",
   "compatibility_date": "2026-11-28",
+
+  // Kapalı: site refuelbucket.de üzerinden sunuluyor. Açık kalsaydı
+  // *.workers.dev adresi aynı içeriği ikinci bir adreste yayınlardı.
+  "workers_dev": false,
   "assets": {
     "directory": "./dist/",
     "not_found_handling": "404-page",
