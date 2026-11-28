@@ -1,0 +1,26 @@
+{
+  "order": 97,
+  "category": "sossen",
+  "name": {
+    "de": "Süß-Sauer",
+    "en": "Sweet & Sour Sauce",
+    "tr": "Tatlı Ekşi Sos"
+  },
+  "description": {
+    "de": "Süß-saure Sauce.",
+    "en": "Sweet and sour sauce.",
+    "tr": "Tatlı-ekşi sos."
+  },
+  "price": 0.8,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "sossen/suess-sauer-sosse.webp",
+  "imageAlt": {
+    "de": "Süß-Sauer",
+    "en": "Sweet & Sour Sauce",
+    "tr": "Tatlı Ekşi Sos"
+  }
+}

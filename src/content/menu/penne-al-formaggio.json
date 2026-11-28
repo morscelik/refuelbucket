@@ -1,0 +1,27 @@
+{
+  "order": 64,
+  "category": "nudeln",
+  "name": {
+    "de": "Penne al Formaggio",
+    "en": "Penne al Formaggio",
+    "tr": "Penne al Formaggio"
+  },
+  "description": {
+    "de": "Garniert mit cremiger Käsesauce.",
+    "en": "Topped with a creamy cheese sauce.",
+    "tr": "Kremalı peynir sosuyla servis edilir."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [],
+  "image": "nudeln/penne-al-formaggio.webp",
+  "imageAlt": {
+    "de": "Penne al Formaggio",
+    "en": "Penne al Formaggio",
+    "tr": "Penne al Formaggio"
+  }
+}

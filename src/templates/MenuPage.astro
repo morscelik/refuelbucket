@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHeader from '../components/PageHeader.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import MenuBillboard from '../components/MenuBillboard.astro';
+
+import { useTranslations } from '../i18n/ui';
+import { path, type Lang } from '../i18n/routes';
+import { getMenuItems } from '../utils/content';
+import { breadcrumbSchema, menuSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items = await getMenuItems();
+const menuUrl = path('menu', lang);
+
+const crumbs = [
+  { name: t.nav.home, href: path('home', lang) },
+  { name: t.nav.menu, href: menuUrl },
+];
+
+const categoryLabels: Record<string, string> = {
+  ...t.menu.categories,
+  __menuLabel: t.menu.h1,
+};
+---
+
+<Layout
+  lang={lang}
+  title={t.menu.metaTitle}
+  description={t.menu.metaDescription}
+  schemas={[
+    breadcrumbSchema(crumbs),
+    menuSchema(
+      items.map((item) => item.data),
+      lang,
+      categoryLabels,
+      menuUrl,
+    ),
+  ]}
+>
+  <Breadcrumbs lang={lang} crumbs={crumbs} />
+  <PageHeader title={t.menu.h1} lead={t.menu.lead} />
+
+  <div class="mx-auto mb-12 max-w-7xl px-4 sm:px-6">
+    <AnswerBlock question={t.menu.answerQuestion} answer={t.menu.answerBody} />
+
+    {/* The board as printed in the shop. The page itself stays the canonical
+        menu — the PDF is a takeaway copy, not a replacement for it. */}
+    <a
+      href="/downloads/refuel-bucket-speisekarte.pdf"
+      class="btn btn--ghost mt-8 inline-flex items-center gap-2"
+      download
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3v12" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M5 21h14" />
+      </svg>
+      <span>{t.menu.pdfDownload}</span>
+    </a>
+    <p class="mt-2 text-sm text-ink-3">{t.menu.pdfHint}</p>
+  </div>
+
+  <MenuBillboard lang={lang} items={items} />
+</Layout>

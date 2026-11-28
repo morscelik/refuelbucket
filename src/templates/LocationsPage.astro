@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHeader from '../components/PageHeader.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Datasheet from '../components/Datasheet.astro';
+
+import { useTranslations } from '../i18n/ui';
+import { path, locationPath, type Lang } from '../i18n/routes';
+import { getLocations, groupOpeningHours } from '../utils/content';
+import { breadcrumbSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const locations = await getLocations();
+const german = locations.filter((entry) => entry.data.country === 'DE');
+const turkish = locations.filter((entry) => entry.data.country === 'TR');
+
+const crumbs = [
+  { name: t.nav.home, href: path('home', lang) },
+  { name: t.nav.locations, href: path('locations', lang) },
+];
+
+function hourRows(entry: (typeof locations)[number]) {
+  return groupOpeningHours(entry.data.openingHours, t.locations.dayShort, t.locations.closed);
+}
+---
+
+<Layout
+  lang={lang}
+  title={t.locations.metaTitle}
+  description={t.locations.metaDescription}
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <Breadcrumbs lang={lang} crumbs={crumbs} />
+  <PageHeader title={t.locations.h1} lead={t.locations.lead} />
+
+  <div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+    <AnswerBlock question={t.locations.answerQuestion} answer={t.locations.answerBody} />
+
+    <section class="mt-16">
+      <h2 class="kicker">{t.locations.inGermany}</h2>
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        {
+          german.map((entry) => (
+            <article class="card p-6 sm:p-8">
+              <h3 class="font-display text-xl font-bold text-ink">{entry.data.name}</h3>
+
+              {entry.data.intro && (
+                <p class="mt-3 max-w-[66ch] text-sm leading-relaxed text-ink-2">
+                  {entry.data.intro[lang]}
+                </p>
+              )}
+
+              <div class="mt-6 grid gap-8 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-1">
+                <Datasheet
+                  rows={[
+                    {
+                      key: t.locations.address,
+                      value: `${entry.data.streetAddress}, ${entry.data.postalCode} ${entry.data.addressLocality}`,
+                    },
+                    ...(entry.data.telephone
+                      ? [
+                          {
+                            key: t.locations.phone,
+                            value: entry.data.telephone,
+                            href: `tel:${entry.data.telephone.replace(/\s/g, '')}`,
+                          },
+                        ]
+                      : []),
+                    ...(entry.data.email
+                      ? [
+                          {
+                            key: t.locations.email,
+                            value: entry.data.email,
+                            href: `mailto:${entry.data.email}`,
+                          },
+                        ]
+                      : []),
+                    ...(entry.data.areaServed.length
+                      ? [{ key: t.locations.areaServed, value: entry.data.areaServed.join(', ') }]
+                      : []),
+                  ]}
+                />
+                <Datasheet rows={hourRows(entry)} />
+              </div>
+
+              <div class="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
+                {entry.data.hasDetailPage && (
+                  <a href={locationPath(entry.data.slug, lang)} class="btn btn--primary">
+                    {t.locations.detail}
+                  </a>
+                )}
+                <a
+                  href={entry.data.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--ghost"
+                >
+                  {t.locations.route}
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-16">
+      <h2 class="kicker">{t.locations.inTurkey}</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+        {
+          turkish.map((entry) => (
+            <li class="card p-5">
+              <p class="font-display text-lg font-bold text-ink">{entry.data.name}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Layout>

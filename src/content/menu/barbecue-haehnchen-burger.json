@@ -1,0 +1,31 @@
+{
+  "order": 14,
+  "category": "burger",
+  "name": {
+    "de": "Barbecue Hähnchen Burger",
+    "en": "Barbecue Chicken Burger",
+    "tr": "Barbekü Tavuk Burger"
+  },
+  "description": {
+    "de": "Hähnchenfleisch mit Barbecuesauce, Salat, Cheddar und Zwiebelringen.",
+    "en": "Chicken with barbecue sauce, lettuce, cheddar and onion rings.",
+    "tr": "Barbekü soslu tavuk, marul, cheddar ve soğan halkası."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "milch",
+    "eier",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "burger/barbecue-haehnchen-burger.webp",
+  "imageAlt": {
+    "de": "Barbecue Hähnchen Burger",
+    "en": "Barbecue Chicken Burger",
+    "tr": "Barbekü Tavuk Burger"
+  }
+}

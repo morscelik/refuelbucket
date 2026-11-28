@@ -1,0 +1,29 @@
+{
+  "order": 112,
+  "category": "getraenke",
+  "name": {
+    "de": "Milchkaffee",
+    "en": "Coffee with Milk",
+    "tr": "Sütlü Kahve"
+  },
+  "description": {
+    "de": "Kaffee mit viel Milch.",
+    "en": "Coffee with plenty of milk.",
+    "tr": "Bol sütlü kahve."
+  },
+  "price": 2.5,
+  "priceLarge": 3.0,
+  "allergens": [
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "getraenke/milchkaffee.webp",
+  "imageAlt": {
+    "de": "Milchkaffee",
+    "en": "Coffee with Milk",
+    "tr": "Sütlü Kahve"
+  }
+}

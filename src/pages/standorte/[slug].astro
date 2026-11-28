@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import LocationDetailPage from '../../templates/LocationDetailPage.astro';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const locations = await getCollection('locations');
+  return locations
+    .filter((entry) => entry.data.hasDetailPage)
+    .map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+};
+
+type Props = { entry: CollectionEntry<'locations'> };
+
+const { entry } = Astro.props;
+---
+
+<LocationDetailPage lang="de" entry={entry} />

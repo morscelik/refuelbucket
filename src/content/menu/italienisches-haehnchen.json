@@ -1,0 +1,29 @@
+{
+  "order": 40,
+  "category": "pfannen-gerichte",
+  "name": {
+    "de": "Italienisches Hähnchen",
+    "en": "Italian Chicken",
+    "tr": "İtalyan Usulü Tavuk"
+  },
+  "description": {
+    "de": "Gebratenes Hähnchenfleisch mit Pesto-Sauce.",
+    "en": "Pan-fried chicken with pesto sauce.",
+    "tr": "Pesto soslu, tavada pişirilmiş tavuk."
+  },
+  "price": 13.9,
+  "allergens": [
+    "schalenfruechte",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "pfannen-gerichte/italienisches-haehnchen.webp",
+  "imageAlt": {
+    "de": "Italienisches Hähnchen",
+    "en": "Italian Chicken",
+    "tr": "İtalyan Usulü Tavuk"
+  }
+}

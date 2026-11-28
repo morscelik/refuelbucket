@@ -1,0 +1,29 @@
+{
+  "order": 90,
+  "category": "sossen",
+  "name": {
+    "de": "Mayonnaise",
+    "en": "Mayonnaise",
+    "tr": "Mayonez"
+  },
+  "description": {
+    "de": "Mayonnaise, portioniert.",
+    "en": "Portioned mayonnaise.",
+    "tr": "Porsiyonluk mayonez."
+  },
+  "price": 0.5,
+  "allergens": [
+    "eier",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "sossen/mayonnaise.webp",
+  "imageAlt": {
+    "de": "Mayonnaise",
+    "en": "Mayonnaise",
+    "tr": "Mayonez"
+  }
+}

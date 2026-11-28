@@ -1,0 +1,28 @@
+{
+  "order": 41,
+  "category": "pfannen-gerichte",
+  "name": {
+    "de": "Barbecue-Hähnchen",
+    "en": "Barbecue Chicken",
+    "tr": "Barbekü Tavuk"
+  },
+  "description": {
+    "de": "Hähnchenfleisch mit rauchiger Barbecuesauce.",
+    "en": "Chicken with smoky barbecue sauce.",
+    "tr": "Dumanlı barbekü soslu tavuk."
+  },
+  "price": 13.9,
+  "allergens": [
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "pfannen-gerichte/barbecue-haehnchen.webp",
+  "imageAlt": {
+    "de": "Barbecue-Hähnchen",
+    "en": "Barbecue Chicken",
+    "tr": "Barbekü Tavuk"
+  }
+}

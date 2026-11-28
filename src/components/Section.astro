@@ -1,0 +1,64 @@
+---
+interface Props {
+  kicker?: string;
+  /** First line, set in cream. */
+  title?: string;
+  /** Second line, set in the accent — the repeating gesture of the site. */
+  accent?: string;
+  accentColor?: 'amber' | 'red';
+  id?: string;
+  align?: 'left' | 'center';
+  headingLevel?: 'h2' | 'h3';
+  spotlight?: boolean;
+  class?: string;
+}
+
+const {
+  kicker,
+  title,
+  accent,
+  accentColor = 'amber',
+  id,
+  align = 'center',
+  headingLevel: Heading = 'h2',
+  spotlight = false,
+  class: className = '',
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={['py-20 sm:py-28', spotlight && 'u-spotlight', className]}
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    {
+      (kicker || title) && (
+        <header class:list={['reveal mb-12', align === 'center' && 'text-center']}>
+          {kicker && <p class="kicker">{kicker}</p>}
+          {title && (
+            <Heading
+              class:list={[
+                'display mt-3 text-[clamp(2rem,6vw,3.75rem)]',
+                align === 'center' && 'mx-auto',
+              ]}
+            >
+              {title}
+              {accent && (
+                <span
+                  class:list={[
+                    'display__accent',
+                    accentColor === 'red' && 'display__accent--red',
+                  ]}
+                >
+                  {accent}
+                </span>
+              )}
+            </Heading>
+          )}
+          <slot name="lead" />
+        </header>
+      )
+    }
+    <slot />
+  </div>
+</section>

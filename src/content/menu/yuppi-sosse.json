@@ -1,0 +1,29 @@
+{
+  "order": 93,
+  "category": "sossen",
+  "name": {
+    "de": "Yuppi",
+    "en": "Yuppi Sauce",
+    "tr": "Yuppi Sos"
+  },
+  "description": {
+    "de": "Unsere Yuppi-Hausauce.",
+    "en": "Our house Yuppi sauce.",
+    "tr": "Yuppi ev sosumuz."
+  },
+  "price": 0.8,
+  "allergens": [
+    "eier",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "sossen/yuppi-sosse.webp",
+  "imageAlt": {
+    "de": "Yuppi",
+    "en": "Yuppi Sauce",
+    "tr": "Yuppi Sos"
+  }
+}

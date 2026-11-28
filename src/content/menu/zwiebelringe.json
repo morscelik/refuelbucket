@@ -1,0 +1,30 @@
+{
+  "order": 80,
+  "category": "vorspeisen",
+  "name": {
+    "de": "Zwiebelringe (6 Stk.)",
+    "en": "Onion Rings (6 pieces)",
+    "tr": "Soğan Halkası (6 adet)"
+  },
+  "description": {
+    "de": "Knusprig panierte Zwiebelringe, 6 Stück.",
+    "en": "Crispy breaded onion rings, 6 pieces.",
+    "tr": "Çıtır panelenmiş soğan halkası, 6 adet."
+  },
+  "price": 3.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "vorspeisen/zwiebelringe.webp",
+  "imageAlt": {
+    "de": "Zwiebelringe (6 Stk.)",
+    "en": "Onion Rings (6 pieces)",
+    "tr": "Soğan Halkası (6 adet)"
+  }
+}

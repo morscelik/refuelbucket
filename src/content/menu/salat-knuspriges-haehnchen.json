@@ -1,0 +1,29 @@
+{
+  "order": 70,
+  "category": "salate",
+  "name": {
+    "de": "Salat mit Knusprigem Hähnchen",
+    "en": "Crispy Chicken Salad",
+    "tr": "Çıtır Tavuklu Salata"
+  },
+  "description": {
+    "de": "Knusprige Hähnchenstreifen und gemischtes Grünzeug.",
+    "en": "Crispy chicken strips and mixed greens.",
+    "tr": "Çıtır tavuk şeritleri ve karışık yeşillik."
+  },
+  "price": 7.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "salate/salat-knuspriges-haehnchen.webp",
+  "imageAlt": {
+    "de": "Salat mit Knusprigem Hähnchen",
+    "en": "Crispy Chicken Salad",
+    "tr": "Çıtır Tavuklu Salata"
+  }
+}

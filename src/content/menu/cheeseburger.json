@@ -1,0 +1,31 @@
+{
+  "order": 19,
+  "category": "burger",
+  "name": {
+    "de": "Cheeseburger",
+    "en": "Cheeseburger",
+    "tr": "Cheeseburger"
+  },
+  "description": {
+    "de": "Rinderpatty, geschmolzener amerikanischer Käse, Salat, Tomate, Gewürzgurken und Mayonnaise.",
+    "en": "Beef patty, melted American cheese, lettuce, tomato, pickles and mayonnaise.",
+    "tr": "Köfte, eritilmiş amerikan peyniri, marul, domates, turşu ve mayonez."
+  },
+  "price": 11.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "milch",
+    "eier",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "burger/cheeseburger.webp",
+  "imageAlt": {
+    "de": "Cheeseburger",
+    "en": "Cheeseburger",
+    "tr": "Cheeseburger"
+  }
+}

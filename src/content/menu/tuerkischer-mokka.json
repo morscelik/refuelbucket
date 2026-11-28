@@ -1,0 +1,26 @@
+{
+  "order": 115,
+  "category": "getraenke",
+  "name": {
+    "de": "Türkischer Mokka",
+    "en": "Turkish Mocha",
+    "tr": "Türk Kahvesi"
+  },
+  "description": {
+    "de": "Im Kupferkännchen aufgebrüht.",
+    "en": "Brewed in a copper pot.",
+    "tr": "Cezvede pişirilir."
+  },
+  "price": 3.2,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "getraenke/tuerkischer-mokka.webp",
+  "imageAlt": {
+    "de": "Türkischer Mokka",
+    "en": "Turkish Mocha",
+    "tr": "Türk Kahvesi"
+  }
+}

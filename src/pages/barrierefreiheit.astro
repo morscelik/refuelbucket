@@ -1,0 +1,68 @@
+---
+import LegalPage from '../templates/LegalPage.astro';
+import { site } from '../data/site';
+import { deOnlyRoutes } from '../i18n/routes';
+---
+
+{/*
+  BFSG statement. TODO: the compliance status below must be confirmed by an
+  actual audit (axe-core / Lighthouse plus a keyboard and screen reader pass)
+  before launch, and the date updated. Claiming conformity that has not been
+  tested is worse than declaring partial conformity honestly.
+*/}
+<LegalPage
+  title="Erklärung zur Barrierefreiheit"
+  basis="Barrierefreiheitsstärkungsgesetz (BFSG)"
+  description="Erklärung zur Barrierefreiheit der Website von Refuel Bucket: angestrebter Standard, bekannte Einschränkungen und Kontakt für Rückmeldungen."
+  pagePath={deOnlyRoutes.accessibility}
+  updated="2026-08-15"
+>
+  <h2>Unser Anspruch</h2>
+  <p>
+    Wir wollen, dass diese Website von allen genutzt werden kann. Als Maßstab verwenden wir die
+    Web Content Accessibility Guidelines (WCAG) 2.1 auf Konformitätsstufe AA.
+  </p>
+
+  <h2>Was umgesetzt ist</h2>
+  <ul>
+    <li>Die gesamte Website ist ohne Maus allein mit der Tastatur bedienbar.</li>
+    <li>Fokussierte Elemente sind durch eine deutlich sichtbare Umrandung erkennbar.</li>
+    <li>
+      Alle Text-Hintergrund-Kombinationen erreichen mindestens ein Kontrastverhältnis von 4,5:1.
+    </li>
+    <li>Alle inhaltstragenden Bilder haben beschreibende Alternativtexte.</li>
+    <li>
+      Formularfelder sind mit Beschriftungen verknüpft; Fehlermeldungen werden über
+      <code>aria-describedby</code> mit dem jeweiligen Feld verbunden.
+    </li>
+    <li>
+      Der Allergenfilter im Menü meldet die Zahl der passenden Gerichte über einen
+      <code>aria-live</code>-Bereich an Screenreader.
+    </li>
+    <li>
+      Bei aktivierter Systemeinstellung „Bewegung reduzieren“ werden Laufschrift und
+      Einblendeffekte abgeschaltet.
+    </li>
+    <li>Ein Sprunglink führt am Seitenanfang direkt zum Hauptinhalt.</li>
+  </ul>
+
+  <h2>Bekannte Einschränkungen</h2>
+  <p>
+    Die eingebettete Karte von Google Maps stammt von einem Drittanbieter; auf deren Bedienbarkeit
+    haben wir keinen Einfluss. Alle Adress- und Öffnungszeitangaben stehen deshalb zusätzlich als
+    Text auf der Seite, sodass die Karte nicht benötigt wird.
+  </p>
+  <p>
+    <strong>TODO:</strong> Eine vollständige Prüfung mit automatisiertem Test (axe-core) sowie ein
+    manueller Durchgang mit Screenreader stehen noch aus. Das Ergebnis und der Prüfzeitpunkt werden
+    hier ergänzt.
+  </p>
+
+  <h2>Rückmeldung</h2>
+  <p>
+    Wenn Ihnen eine Barriere auffällt oder Sie Inhalte nicht nutzen können, schreiben Sie uns an
+    <a href={`mailto:${site.email}`}>{site.email}</a> oder rufen Sie an unter
+    <a href={`tel:${site.phoneHref}`}>{site.phone}</a>. Wir melden uns zurück und beheben das
+    Problem so schnell wie möglich.
+  </p>
+</LegalPage>

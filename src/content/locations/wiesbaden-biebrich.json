@@ -1,0 +1,50 @@
+{
+  "order": 1,
+  "slug": "wiesbaden-biebrich",
+  "name": "Refuel Bucket Wiesbaden",
+  "country": "DE",
+  "isMain": true,
+  "hasDetailPage": true,
+  "streetAddress": "Äppelallee 69",
+  "postalCode": "65203",
+  "addressLocality": "Wiesbaden",
+  "addressRegion": "Hessen",
+  "addressCountry": "DE",
+  "geo": { "lat": 50.0472, "lng": 8.226 },
+  "telephone": "+49 611 1234567",
+  "email": "refuel@refuelbucket.com",
+  "openingHours": [
+    { "day": "monday", "opens": "10:30", "closes": "21:00" },
+    { "day": "tuesday", "opens": "10:30", "closes": "21:00" },
+    { "day": "wednesday", "opens": "10:30", "closes": "21:00" },
+    { "day": "thursday", "opens": "10:30", "closes": "21:00" },
+    { "day": "friday", "opens": "10:30", "closes": "21:00" },
+    { "day": "saturday", "opens": "10:30", "closes": "21:00" },
+    { "day": "sunday", "opens": null, "closes": null }
+  ],
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%C3%84ppelallee+69%2C+65203+Wiesbaden",
+  "googleMapsEmbed": "https://www.google.com/maps?q=%C3%84ppelallee+69%2C+65203+Wiesbaden&output=embed",
+  "areaServed": [
+    "Wiesbaden-Biebrich",
+    "Wiesbaden-Mitte",
+    "Wiesbaden-Dotzheim",
+    "Wiesbaden-Schierstein",
+    "Rheingauviertel",
+    "Mainz-Kastel"
+  ],
+  "intro": {
+    "de": "Unsere Filiale in Wiesbaden-Biebrich liegt an der Äppelallee 69. Hier wird jede Bestellung frisch paniert und frittiert; abgeholt wird direkt an der Theke, geliefert wird über Lieferando, Uber Eats und Wolt.",
+    "en": "Our branch in Wiesbaden-Biebrich is at Äppelallee 69. Every order is breaded and fried fresh here; collection is at the counter, delivery runs through Lieferando, Uber Eats and Wolt.",
+    "tr": "Wiesbaden-Biebrich şubemiz Äppelallee 69 adresinde. Her sipariş burada taze panelenip kızartılır; gel-al tezgâhtan, teslimat Lieferando, Uber Eats ve Wolt üzerinden yapılır."
+  },
+  "metaTitle": {
+    "de": "Refuel Bucket Wiesbaden-Biebrich | Äppelallee 69",
+    "en": "Refuel Bucket Wiesbaden-Biebrich | Äppelallee 69",
+    "tr": "Refuel Bucket Wiesbaden-Biebrich | Äppelallee 69"
+  },
+  "metaDescription": {
+    "de": "Refuel Bucket in Wiesbaden-Biebrich, Äppelallee 69: Crispy Chicken und Burger, 100 % halal. Mo–Sa 10:30–21:00 Uhr, sonntags geschlossen.",
+    "en": "Refuel Bucket in Wiesbaden-Biebrich, Äppelallee 69: crispy chicken and burgers, 100% halal. Mon–Sat 10:30–21:00, closed Sundays.",
+    "tr": "Wiesbaden-Biebrich, Äppelallee 69’da Refuel Bucket: çıtır tavuk ve burger, %100 helal. Pzt–Cmt 10:30–21:00, pazar kapalı."
+  }
+}

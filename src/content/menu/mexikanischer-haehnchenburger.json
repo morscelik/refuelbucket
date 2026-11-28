@@ -1,0 +1,29 @@
+{
+  "order": 16,
+  "category": "burger",
+  "name": {
+    "de": "Mexikanischer Hähnchenburger",
+    "en": "Mexican Chicken Burger",
+    "tr": "Meksika Usulü Tavuk Burger"
+  },
+  "description": {
+    "de": "Hähnchenfleisch nach mexikanischer Art mit Käse und würziger Sauce.",
+    "en": "Mexican-style chicken with cheese and a spiced sauce.",
+    "tr": "Meksika usulü tavuk, peynir ve baharatlı sos."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "burger/mexikanischer-haehnchenburger.webp",
+  "imageAlt": {
+    "de": "Mexikanischer Hähnchenburger",
+    "en": "Mexican Chicken Burger",
+    "tr": "Meksika Usulü Tavuk Burger"
+  }
+}

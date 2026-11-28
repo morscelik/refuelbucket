@@ -1,0 +1,10 @@
+dist/
+node_modules/
+.astro/
+.DS_Store
+*.log
+.env
+.env.production
+.claude/
+.vscode/
+src/assets/products-pool/

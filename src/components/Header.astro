@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logos/logo.webp';
+import { useTranslations } from '../i18n/ui';
+import { LANGS, path, type Lang } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  /** Supplied by Layout; already falls back for partly translated pages. */
+  alternates?: Partial<Record<Lang, string>>;
+  /** True on pages that open with a full-bleed hero the bar sits over. */
+  overlay?: boolean;
+}
+
+const { lang, alternates, overlay = false } = Astro.props;
+const t = useTranslations(lang);
+const current = Astro.url.pathname;
+
+const nav = [
+  { href: path('menu', lang), label: t.nav.menu },
+  { href: path('locations', lang), label: t.nav.locations },
+  { href: path('franchise', lang), label: t.nav.franchise },
+  { href: path('about', lang), label: t.nav.about },
+  { href: path('blog', lang), label: t.nav.blog },
+  { href: path('contact', lang), label: t.nav.contact },
+];
+
+const isCurrent = (href: string) => current === href;
+---
+
+<header
+  id="site-header"
+  class:list={[
+    'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+    overlay ? 'bg-transparent' : 'border-b border-line bg-bg/95 backdrop-blur-md',
+  ]}
+  data-overlay={overlay ? 'true' : 'false'}
+>
+  <div class="mx-auto flex h-20 max-w-7xl items-center gap-6 px-4 sm:px-6">
+    <a href={path('home', lang)} class="shrink-0" aria-label={t.nav.home}>
+      <Image src={logo} alt="Refuel Bucket" width={220} height={75} class="h-12 w-auto" loading="eager" />
+    </a>
+
+    <nav class="ml-auto hidden xl:block" aria-label={t.nav.home}>
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class:list={[
+                  'rounded-full px-3.5 py-2 text-sm transition-colors',
+                  isCurrent(item.href)
+                    ? 'text-amber'
+                    : 'text-ink-2 hover:bg-white/5 hover:text-ink',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-3 xl:ml-0">
+      {
+        alternates && (
+          <nav
+            aria-label={t.nav.language}
+            class="hidden items-center gap-0.5 rounded-full border border-line p-0.5 sm:flex"
+          >
+            {LANGS.filter((code) => alternates?.[code]).map((code) => (
+              <a
+                href={alternates![code]}
+                hreflang={code}
+                aria-current={code === lang ? 'true' : undefined}
+                class:list={[
+                  'rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider transition-colors',
+                  code === lang ? 'bg-amber text-bg' : 'text-ink-3 hover:text-ink',
+                ]}
+              >
+                {code}
+              </a>
+            ))}
+          </nav>
+        )
+      }
+
+      <a href={path('menu', lang)} class="btn btn--primary hidden h-10 min-h-0 px-5 text-xs sm:inline-flex">
+        {t.nav.order}
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink xl:hidden"
+        aria-label={t.nav.openMenu}
+        aria-expanded="false"
+        aria-controls="nav-panel"
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" data-nav-icon-open>
+          <path d="M1 4h16M1 9h16M1 14h16" />
+        </svg>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" class="hidden" data-nav-icon-close>
+          <path d="M2 2l14 14M16 2L2 16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="nav-panel"
+    class="hidden border-t border-line bg-bg/98 backdrop-blur-md xl:hidden"
+    data-nav-panel
+    data-close-label={t.nav.closeMenu}
+  >
+    <nav aria-label={t.nav.home}>
+      <ul class="mx-auto max-w-7xl px-4 py-2 sm:px-6">
+        {
+          nav.map((item) => (
+            <li class="border-b border-line last:border-b-0">
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class:list={[
+                  'block py-4 font-display text-lg font-semibold uppercase tracking-wide',
+                  isCurrent(item.href) ? 'text-amber' : 'text-ink',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 pb-6 sm:px-6">
+      <a href={path('menu', lang)} class="btn btn--primary grow">{t.nav.order}</a>
+      {
+        alternates && (
+          <nav aria-label={t.nav.language} class="flex items-center gap-0.5 rounded-full border border-line p-0.5">
+            {LANGS.filter((code) => alternates?.[code]).map((code) => (
+              <a
+                href={alternates![code]}
+                hreflang={code}
+                aria-current={code === lang ? 'true' : undefined}
+                class:list={[
+                  'rounded-full px-3 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-wider',
+                  code === lang ? 'bg-amber text-bg' : 'text-ink-3',
+                ]}
+              >
+                {code}
+              </a>
+            ))}
+          </nav>
+        )
+      }
+    </div>
+  </div>
+</header>
+
+{!overlay && <div class="h-20" aria-hidden="true"></div>}
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('nav-toggle');
+  const panel = document.querySelector<HTMLElement>('[data-nav-panel]');
+  const iconOpen = document.querySelector<SVGElement>('[data-nav-icon-open]');
+  const iconClose = document.querySelector<SVGElement>('[data-nav-icon-close]');
+
+  if (toggle && panel && iconOpen && iconClose) {
+    const openLabel = toggle.getAttribute('aria-label') ?? '';
+    const closeLabel = panel.dataset.closeLabel ?? openLabel;
+
+    toggle.addEventListener('click', () => {
+      const isOpen = !panel.classList.toggle('hidden');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? closeLabel : openLabel);
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    });
+  }
+
+  // Over a hero the bar starts transparent and gains its background on scroll,
+  // so the headline is never competing with a solid strip.
+  if (header?.dataset.overlay === 'true') {
+    const solid = ['bg-bg/95', 'backdrop-blur-md', 'border-b', 'border-line'];
+    const sync = () => {
+      const scrolled = window.scrollY > 40;
+      header.classList.toggle('bg-transparent', !scrolled);
+      solid.forEach((cls) => header.classList.toggle(cls, scrolled));
+    };
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+  }
+</script>

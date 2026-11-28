@@ -1,0 +1,21 @@
+---
+/**
+ * Answer-first block: the question as a heading, then a two-to-three sentence
+ * answer before any detail. Generative engines quote this shape directly, and
+ * it is also the fastest read for a person scanning the page.
+ */
+interface Props {
+  question: string;
+  answer: string;
+  id?: string;
+}
+
+const { question, answer, id } = Astro.props;
+---
+
+<div id={id} class="card rounded-2xl border-l-4 border-l-amber p-6 sm:p-8">
+  <h2 class="font-display text-xl font-bold uppercase tracking-tight sm:text-2xl">
+    {question}
+  </h2>
+  <p class="mt-3 max-w-[66ch] leading-relaxed text-ink-2">{answer}</p>
+</div>

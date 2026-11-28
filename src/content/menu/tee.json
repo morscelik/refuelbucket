@@ -1,0 +1,26 @@
+{
+  "order": 116,
+  "category": "getraenke",
+  "name": {
+    "de": "Tee",
+    "en": "Tea",
+    "tr": "Çay"
+  },
+  "description": {
+    "de": "Ein Glas Tee.",
+    "en": "A glass of tea.",
+    "tr": "Bir bardak çay."
+  },
+  "price": 1.5,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "getraenke/tee.webp",
+  "imageAlt": {
+    "de": "Tee",
+    "en": "Tea",
+    "tr": "Çay"
+  }
+}

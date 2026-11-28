@@ -1,0 +1,41 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+const partners = site.deliveryPartners;
+
+/*
+ * Dark text on lieferando/wolt: both brand colors are too light for white
+ * text to clear WCAG AA at this weight/size (checked: ~2.4–3:1, need
+ * 4.5:1). Black-on-brand-color clears 6.5:1+ on every one of them.
+ */
+const style: Record<string, string> = {
+  'uber-eats': 'bg-ubereats text-white',
+  lieferando: 'bg-lieferando text-bg',
+  wolt: 'bg-wolt text-bg',
+};
+---
+
+<ul class:list={['grid gap-4 sm:grid-cols-3', className]}>
+  {
+    partners.map((partner) => (
+      <li>
+        <a
+          href={partner.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class:list={[
+            'flex min-h-14 items-center justify-center rounded-full px-6 font-display text-base font-bold shadow-lift transition-transform hover:-translate-y-1',
+            style[partner.id] ?? 'bg-surface-2 text-ink',
+          ]}
+        >
+          {partner.name}
+        </a>
+      </li>
+    ))
+  }
+</ul>

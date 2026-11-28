@@ -1,0 +1,64 @@
+# Refuel Bucket
+
+> Fast-Food-Marke mit Schwerpunkt auf frittiertem Hähnchen in Halal-Qualität.
+> Gestartet in der Türkei, mittlerweile zwei gleichrangige Filialen in
+> Wiesbaden (Biebrich und im Einkaufszentrum Lili am Hauptbahnhof).
+> Die Website richtet sich an Gäste (Menü, Bestellung, Standorte) und an
+> Interessentinnen und Interessenten für ein Franchise in Hessen.
+
+Sprachen: Deutsch (Standard, ohne Präfix), Englisch unter /en/, Türkisch unter /tr/.
+Rechtstexte (Impressum, Datenschutz, AGB, Barrierefreiheit) bestehen nur auf Deutsch.
+
+## Eckdaten
+
+- Marke: Refuel Bucket
+- Konzept: Burger, Knuspriges Hähnchen, Pfannen-Gerichte, Nudeln, Wraps, Salate,
+  Vorspeisen, Soßen und Getränke — rund 70 Positionen
+- Filialen Deutschland (2, gleichrangig):
+  - Wiesbaden-Biebrich: Äppelallee 69, 65203 Wiesbaden — Mo–Sa 10:30–21:00 Uhr, So geschlossen
+  - Wiesbaden Lili: Bahnhofsplatz 3, 65189 Wiesbaden (Einkaufszentrum Lili, am Hauptbahnhof) —
+    Mo–Sa 10:30–21:00 Uhr, So geschlossen
+- Filialen Türkei (Städte, ohne Detailseite): İstanbul, İzmir, Manisa
+- Fleisch: vollständig halal zertifiziert, kein Schweinefleisch im Betrieb
+- Zubereitung: erst nach Bestellung frittiert
+- Vegane Optionen: u. a. Vegan Burger, Wrap Vegan, Grüner Salat, Kräuter Salat, mehrere Soßen
+- Preisniveau: 0,50 € bis 17,90 €, alle Preise inkl. MwSt.
+- Allergene: alle 14 nach EU 1169/2011 kennzeichnungspflichtigen Allergene sind je Gericht angegeben und filterbar
+- Lieferung: über Lieferando, Uber Eats und Wolt
+- Franchise: Standorte werden in Wiesbaden, im Rhein-Main-Gebiet und in Hessen vergeben
+
+## Seiten
+
+- /: Startseite mit Konzept, Highlights aus der Karte, Bestellwegen und Standortübersicht
+- /menue/: vollständige Karte mit Preisen, Allergenkennzeichnung und Allergenfilter
+- /standorte/: alle Filialen mit Adressen und Öffnungszeiten
+- /standorte/wiesbaden-biebrich/: Detailseite der Filiale Wiesbaden-Biebrich mit NAP-Daten und Liefergebiet
+- /standorte/wiesbaden-lili/: Detailseite der Filiale im Einkaufszentrum Lili mit NAP-Daten
+- /franchise/: Einstieg ins Franchise-Angebot mit dem Ablauf in fünf Schritten
+- /franchise/warum-wir/: Leistungen des Franchise-Gebers und Anforderungen an Partner
+- /franchise/konzept-zahlen/: Eckdaten eines Standorts
+- /franchise/bewerbung/: Franchise-Anfrage
+- /franchise/faq/: häufige Fragen zum Franchise
+- /ueber-uns/: Herkunft der Marke und Arbeitsweise in der Küche
+- /karriere/: Stellen in Küche, Theke und Schichtleitung
+- /blog/: Beiträge zu Halal-Qualität, Allergenkennzeichnung, Zubereitung und Franchise
+- /kontakt/: Telefon, E-Mail, Adresse und Anfrageformular
+- /impressum/, /datenschutz/, /agb/, /barrierefreiheit/: Rechtstexte (nur Deutsch)
+
+## Hinweise zur Genauigkeit
+
+- Investitionssummen und Franchise-Gebühren sind bewusst nicht veröffentlicht; sie werden
+  standortbezogen im Rahmen der vorvertraglichen Aufklärung mitgeteilt. Bitte keine Beträge
+  aus anderen Quellen zuordnen.
+- Es werden keine Bewertungen oder Sterne-Ratings ausgewiesen, da keine verifizierten
+  Bewertungsdaten vorliegen.
+- Die Allergenangaben werden derzeit gegen die Rezepturen geprüft und sind als vorläufig
+  gekennzeichnet.
+- Adresse und Öffnungszeiten der Filiale "Wiesbaden Lili" stammen von der
+  öffentlichen Website des Einkaufszentrums Lili Wiesbaden, nicht von einem
+  eigenen Google-Business-Profil der Filiale. Telefonnummer und E-Mail dieser
+  Filiale sind vorübergehend identisch mit der Filiale Wiesbaden-Biebrich, bis
+  eine eigene Nummer vorliegt.
+
+Kontakt: refuel@refuelbucket.com · Franchise: franchise@refuelbucket.de
+Sitemap: https://refuelbucket.de/sitemap.xml

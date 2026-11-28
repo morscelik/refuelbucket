@@ -1,0 +1,85 @@
+---
+import { useTranslations } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  embedUrl: string | null;
+  mapsUrl: string;
+  label: string;
+}
+
+const { lang, embedUrl, mapsUrl, label } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{/*
+  The Google Maps iframe is never in the initial markup. It is injected only
+  after the visitor allows it, because loading it transmits their IP address
+  to Google (§25 TDDDG). Without consent the block stays a plain link.
+*/}
+{
+  embedUrl ? (
+    <div
+      class="card overflow-hidden"
+      data-map
+      data-embed={embedUrl}
+      data-title={`${t.map.title}: ${label}`}
+    >
+      <div class="p-6" data-map-gate>
+        <h3 class="font-display text-sm font-bold uppercase tracking-wide text-ink">
+          {t.map.consentTitle}
+        </h3>
+        <p class="mt-2 max-w-[58ch] text-sm leading-relaxed text-ink-2">{t.map.consentBody}</p>
+        <div class="mt-5 flex flex-wrap items-center gap-4">
+          <button type="button" class="btn btn--ghost h-10 min-h-0 px-5 text-xs" data-map-load>
+            {t.map.load}
+          </button>
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-ink-3 underline underline-offset-4 hover:text-amber"
+          >
+            {t.map.openExternal}
+          </a>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+      {t.map.openExternal}
+    </a>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((container) => {
+    const gate = container.querySelector<HTMLElement>('[data-map-gate]');
+    const embed = container.dataset.embed;
+    const title = container.dataset.title ?? 'Map';
+    if (!gate || !embed) return;
+
+    let loaded = false;
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      const frame = document.createElement('iframe');
+      frame.src = embed;
+      frame.title = title;
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      frame.className = 'aspect-video w-full';
+      frame.setAttribute('allowfullscreen', '');
+      gate.replaceWith(frame);
+    };
+
+    container
+      .querySelector<HTMLButtonElement>('[data-map-load]')
+      ?.addEventListener('click', load);
+
+    document.addEventListener('rfb:consent', (event) => {
+      if ((event as CustomEvent<{ maps: boolean }>).detail?.maps) load();
+    });
+  });
+</script>

@@ -1,0 +1,275 @@
+---
+/**
+ * The site's one menu listing: a print-menu-style reading of the content
+ * collection, inspired by the physical board in the shop (ürünler.pdf / the
+ * PDF download above) — one photogenic shot per category plus a dense,
+ * priced list, rather than a photo per dish. That sidesteps the missing-photo
+ * gaps a per-dish card grid has (roughly a third of dishes have none) without
+ * inventing any data: same items, same prices, same allergens.
+ *
+ * Used two ways:
+ * - Full, with the allergen filter, on /menue/ (no `categories` prop).
+ * - As a homepage teaser: a `categories` subset, no filter, a link to the
+ *   full page instead.
+ *
+ * The filter script near the end of this file is rendered unconditionally
+ * (not wrapped in a conditional) on purpose: Astro only bundles a script
+ * block it can see statically, not one inside a conditional template
+ * expression. The `if (form)` guard inside makes it a safe no-op when
+ * `showFilter` is false and the form never rendered.
+ */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { ALLERGEN_KEYS, useTranslations } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+import { formatPrice, CATEGORY_ICONS, getCategoryBillboardImage } from '../utils/content';
+
+const ALL_CATEGORIES = [
+  'burger',
+  'knuspriges-haehnchen',
+  'pfannen-gerichte',
+  'nudeln',
+  'wraps',
+  'salate',
+  'vorspeisen',
+  'sossen',
+  'getraenke',
+] as const;
+
+interface Props {
+  lang: Lang;
+  items: CollectionEntry<'menu'>[];
+  /** Restrict to (and order by) these categories. Default: all nine. */
+  categories?: ReadonlyArray<(typeof ALL_CATEGORIES)[number]>;
+  /** The allergen-filter form. Only makes sense when every category is shown. */
+  showFilter?: boolean;
+  /** When set, renders a CTA to the full menu page below the listed categories. */
+  viewAllHref?: string;
+  /** The top hairline + spacing that separates this from content above it. Off when a parent already spaces it. */
+  bordered?: boolean;
+}
+
+const {
+  lang,
+  items,
+  categories = ALL_CATEGORIES,
+  showFilter = true,
+  viewAllHref,
+  bordered = true,
+} = Astro.props;
+const t = useTranslations(lang);
+
+const labelStyle: Record<string, string> = {
+  vegan: 'badge--amber',
+  scharf: 'badge--red',
+  bestseller: 'badge--red',
+};
+
+const blocks = categories
+  .map((category, index) => {
+    const categoryItems = items.filter((item) => item.data.category === category);
+    if (categoryItems.length === 0) return null;
+
+    const image = getCategoryBillboardImage(category);
+    const imageAlt = t.menu.categories[category];
+
+    return {
+      category,
+      image,
+      imageAlt,
+      items: categoryItems,
+      imageOnRight: index % 2 === 1,
+    };
+  })
+  .filter((block): block is NonNullable<typeof block> => block !== null);
+
+const filterItems = showFilter ? categories.flatMap((category) => items.filter((item) => item.data.category === category)) : [];
+const presentAllergens = showFilter
+  ? ALLERGEN_KEYS.filter((key) => filterItems.some((item) => item.data.allergens.includes(key)))
+  : [];
+const anyUnverified = showFilter && filterItems.some((item) => !item.data.allergensVerified);
+---
+
+<section
+  class:list={['mx-auto max-w-7xl px-4 sm:px-6', bordered && 'mt-20 border-t border-line pt-16']}
+  id="speisekarte-uebersicht"
+>
+  {
+    showFilter && (
+      <div>
+        {anyUnverified && (
+          <p class="card mb-8 border-l-4 border-l-amber p-5 text-sm leading-relaxed text-ink-2">
+            {t.menu.allergenDisclaimer}
+          </p>
+        )}
+
+        <form
+          id="allergen-filter"
+          class="card p-6"
+          data-count-one={t.menu.resultCountOne}
+          data-count-other={t.menu.resultCountOther}
+        >
+          <fieldset>
+            <legend class="font-display text-base font-bold uppercase tracking-wide text-ink">
+              {t.menu.filterLegend}
+            </legend>
+            <p class="mt-2 text-sm text-ink-3">{t.menu.filterHint}</p>
+
+            <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+              {presentAllergens.map((key) => (
+                <label class="flex cursor-pointer items-center gap-2 text-sm text-ink-2 hover:text-ink">
+                  <input type="checkbox" name="allergen" value={key} class="h-4 w-4 accent-amber" />
+                  <span>{t.allergens[key]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="mt-6 flex flex-wrap items-center gap-4 border-t border-line pt-4">
+            <p class="text-sm text-ink" role="status" aria-live="polite" data-filter-status>
+              {t.menu.resultCountOther.replace('{n}', String(filterItems.length))}
+            </p>
+            <button type="reset" class="ml-auto text-sm text-ink-3 underline underline-offset-4 hover:text-amber">
+              {t.menu.filterReset}
+            </button>
+          </div>
+        </form>
+
+        <p class="mt-4 text-sm text-ink-3">{t.menu.vatNote}</p>
+      </div>
+    )
+  }
+
+  <div class:list={[showFilter ? 'mt-12' : '', 'space-y-16']}>
+    {
+      blocks.map((block) => (
+        <div class="grid gap-8 md:grid-cols-[2fr_3fr]" data-category={block.category}>
+          <div
+            class:list={[
+              'aspect-4/3 self-start overflow-hidden rounded-2xl bg-surface-2 md:sticky md:top-28',
+              block.imageOnRight ? 'md:order-2' : 'md:order-1',
+            ]}
+          >
+            {block.image ? (
+              <Image
+                src={block.image}
+                alt={block.imageAlt ?? t.menu.categories[block.category]}
+                width={640}
+                height={480}
+                widths={[400, 640]}
+                sizes="(min-width: 768px) 38vw, 92vw"
+                class="h-full w-full object-cover"
+                loading="lazy"
+              />
+            ) : (
+              <div class="flex h-full w-full items-center justify-center text-6xl" aria-hidden="true">
+                {CATEGORY_ICONS[block.category]}
+              </div>
+            )}
+          </div>
+
+          <div class:list={[block.imageOnRight ? 'md:order-1' : 'md:order-2']}>
+            <h3 class="flex items-center gap-2 font-display text-xl font-bold text-ink">
+              <span aria-hidden="true">{CATEGORY_ICONS[block.category]}</span>
+              <span>{t.menu.categories[block.category]}</span>
+            </h3>
+
+            <ul class="mt-5">
+              {block.items.map((item) => (
+                <li class="py-3 first:pt-0 last:pb-0" data-menu-item data-allergens={item.data.allergens.join(' ')}>
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-display font-semibold text-ink">{item.data.name[lang]}</span>
+                    <span class="mb-1 h-0 flex-1 border-b border-dotted border-line-strong" aria-hidden="true" />
+                    <span class="shrink-0 font-display font-bold text-amber">
+                      {item.data.price ? formatPrice(item.data.price, lang) : t.menu.priceOnRequest}
+                    </span>
+                  </div>
+
+                  {item.data.priceLarge && (
+                    <p class="mt-0.5 text-xs text-ink-3">
+                      <span>{t.menu.sizeLarge}</span>
+                      <span>: </span>
+                      <span>{formatPrice(item.data.priceLarge, lang)}</span>
+                    </p>
+                  )}
+
+                  {item.data.labels.length > 0 && (
+                    <ul class="mt-1.5 flex flex-wrap gap-1.5">
+                      {item.data.labels.map((label) => (
+                        <li class:list={['badge', labelStyle[label] ?? 'badge--outline']}>{t.menu.labels[label]}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <p class="mt-1.5 text-xs text-ink-3">
+                    <span class="uppercase tracking-wide">{t.menu.allergens}</span>
+                    <span>: </span>
+                    {item.data.allergens.length
+                      ? item.data.allergens.map((key) => t.allergens[key]).join(', ')
+                      : t.menu.allergensNone}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))
+    }
+
+    {showFilter && <p class="hidden text-center text-ink-2" data-filter-empty>{t.menu.empty}</p>}
+  </div>
+
+  {
+    viewAllHref && (
+      <div class="mt-12 text-center">
+        <a href={viewAllHref} class="btn btn--primary">
+          {t.home.highlightsAll} →
+        </a>
+      </div>
+    )
+  }
+</section>
+
+<script>
+  const form = document.getElementById('allergen-filter') as HTMLFormElement | null;
+
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-filter-status]');
+    const emptyNote = document.querySelector<HTMLElement>('[data-filter-empty]');
+    const dishes = Array.from(document.querySelectorAll<HTMLElement>('[data-menu-item]'));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-category]'));
+    const one = form.dataset.countOne ?? '1';
+    const other = form.dataset.countOther ?? '{n}';
+
+    const apply = () => {
+      const excluded = new Set(
+        Array.from(form.querySelectorAll<HTMLInputElement>('input[name="allergen"]:checked')).map(
+          (input) => input.value,
+        ),
+      );
+
+      let visible = 0;
+      dishes.forEach((dish) => {
+        const allergens = (dish.dataset.allergens ?? '').split(' ').filter(Boolean);
+        const hidden = allergens.some((allergen) => excluded.has(allergen));
+        dish.hidden = hidden;
+        if (!hidden) visible += 1;
+      });
+
+      sections.forEach((section) => {
+        const remaining = Array.from(section.querySelectorAll<HTMLElement>('[data-menu-item]')).some(
+          (dish) => !dish.hidden,
+        );
+        section.hidden = !remaining;
+      });
+
+      if (status) {
+        status.textContent = visible === 1 ? one : other.replace('{n}', String(visible));
+      }
+      if (emptyNote) emptyNote.classList.toggle('hidden', visible > 0);
+    };
+
+    form.addEventListener('change', apply);
+    form.addEventListener('reset', () => window.requestAnimationFrame(apply));
+  }
+</script>

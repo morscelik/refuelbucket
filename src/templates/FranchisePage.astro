@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHeader from '../components/PageHeader.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+
+import { useTranslations } from '../i18n/ui';
+import { path, type Lang } from '../i18n/routes';
+import { breadcrumbSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const crumbs = [
+  { name: t.nav.home, href: path('home', lang) },
+  { name: t.nav.franchise, href: path('franchise', lang) },
+];
+
+const subpages = [
+  { href: path('franchiseWhy', lang), label: t.franchise.subpages.why },
+  { href: path('franchiseFigures', lang), label: t.franchise.subpages.figures },
+  { href: path('franchiseApply', lang), label: t.franchise.subpages.apply },
+  { href: path('franchiseFaq', lang), label: t.franchise.subpages.faq },
+];
+---
+
+<Layout
+  lang={lang}
+  title={t.franchise.metaTitle}
+  description={t.franchise.metaDescription}
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <Breadcrumbs lang={lang} crumbs={crumbs} />
+  <PageHeader title={t.franchise.h1} lead={t.franchise.lead} />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <AnswerBlock question={t.franchise.answerQuestion} answer={t.franchise.answerBody} />
+
+    <nav class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        subpages.map((page, index) => (
+          <a href={page.href} class="card card--hover group block p-6">
+            <span class="font-display text-xs font-bold text-amber">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span class="mt-4 block font-display font-semibold text-ink group-hover:text-amber">
+              {page.label}
+            </span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  <Section title={t.franchise.stepsTitle} class="mt-4">
+    <ol class="reveal space-y-4">
+      {
+        t.franchise.steps.map((step, index) => (
+          <li class="card grid gap-3 p-6 sm:grid-cols-[3rem_16rem_1fr] sm:items-start sm:gap-6">
+            <span class="font-display text-sm font-bold text-amber">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="font-display text-base font-bold text-ink">{step.title}</h3>
+            <p class="max-w-[62ch] text-sm leading-relaxed text-ink-2">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="reveal mt-8 max-w-[70ch] rounded-2xl border border-amber/30 bg-surface-3 p-5 text-sm leading-relaxed text-ink-2">
+      {t.franchise.notAnOffer}
+    </p>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href={path('franchiseApply', lang)} class="btn btn--primary">{t.franchise.ctaApply}</a>
+      <a href={path('franchiseFigures', lang)} class="btn btn--ghost">
+        {t.franchise.ctaFigures}
+      </a>
+    </div>
+  </Section>
+</Layout>

@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+import { useTranslations } from '../i18n/ui';
+import { path, type Lang } from '../i18n/routes';
+import { breadcrumbSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const crumbs = [
+  { name: t.nav.home, href: path('home', lang) },
+  { name: t.nav.franchise, href: path('franchise', lang) },
+  { name: t.franchise.subpages.why, href: path('franchiseWhy', lang) },
+];
+---
+
+<Layout
+  lang={lang}
+  title={t.franchiseWhy.metaTitle}
+  description={t.franchiseWhy.metaDescription}
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <Breadcrumbs lang={lang} crumbs={crumbs} />
+  <PageHeader title={t.franchiseWhy.h1} lead={t.franchiseWhy.lead} />
+
+  <div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+    <section>
+      <h2 class="kicker">{t.franchiseWhy.weBringTitle}</h2>
+      <ul class="mt-6 space-y-4">
+        {
+          t.franchiseWhy.weBring.map((item, index) => (
+            <li class="card grid gap-3 p-6 sm:grid-cols-[3rem_18rem_1fr] sm:items-start sm:gap-6">
+              <span class="font-display text-sm font-bold text-amber">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="font-display text-base font-bold text-ink">{item.title}</h3>
+              <p class="max-w-[62ch] text-sm leading-relaxed text-ink-2">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-16">
+      <h2 class="kicker">{t.franchiseWhy.youBringTitle}</h2>
+      <ul class="mt-6 divide-y divide-line rounded-2xl border border-line">
+        {
+          t.franchiseWhy.youBring.map((item) => (
+            <li class="flex items-start gap-4 p-5 text-sm text-ink-2">
+              <span aria-hidden="true" class="mt-2.5 h-0.5 w-4 shrink-0 bg-amber" />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <div class="mt-12 flex flex-wrap justify-center gap-3">
+      <a href={path('franchiseApply', lang)} class="btn btn--primary">{t.franchise.ctaApply}</a>
+      <a href={path('franchiseFigures', lang)} class="btn btn--ghost">
+        {t.franchise.ctaFigures}
+      </a>
+    </div>
+  </div>
+</Layout>

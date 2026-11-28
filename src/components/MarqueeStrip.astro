@@ -1,0 +1,26 @@
+---
+interface Props {
+  items: readonly string[];
+}
+
+const { items } = Astro.props;
+/* Duplicated once so the translation can loop seamlessly. */
+const track = [...items, ...items, ...items, ...items];
+---
+
+<div class="overflow-hidden bg-red py-3.5" aria-hidden="true">
+  <ul class="flex w-max animate-[marquee_45s_linear_infinite] items-center">
+    {
+      track.map((item) => (
+        <li class="flex items-center gap-5 px-5">
+          <span class="font-display text-sm font-extrabold uppercase tracking-[0.14em] text-white sm:text-base">
+            {item}
+          </span>
+          <svg width="12" height="12" viewBox="0 0 24 24" class="shrink-0 fill-amber">
+            <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" />
+          </svg>
+        </li>
+      ))
+    }
+  </ul>
+</div>

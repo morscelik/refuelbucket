@@ -1,0 +1,24 @@
+{
+  "order": 55,
+  "category": "knuspriges-haehnchen",
+  "name": {
+    "de": "Wings (Extra, pro Stück)",
+    "en": "Wings (extra, per piece)",
+    "tr": "Kanat (ekstra, adet)"
+  },
+  "description": {
+    "de": "Einzelner Chicken Wing als Beilage zu jedem Gericht.",
+    "en": "A single chicken wing to add to any dish.",
+    "tr": "Her yemeğin yanına eklenebilen tek parça tavuk kanadı."
+  },
+  "price": 2.0,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ]
+}

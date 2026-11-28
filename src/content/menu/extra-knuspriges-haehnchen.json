@@ -1,0 +1,24 @@
+{
+  "order": 54,
+  "category": "knuspriges-haehnchen",
+  "name": {
+    "de": "Knuspriges Hähnchen (Extra, pro Stück)",
+    "en": "Crispy Chicken (extra, per piece)",
+    "tr": "Çıtır Tavuk (ekstra, adet)"
+  },
+  "description": {
+    "de": "Einzelnes Stück knuspriges Hähnchen als Beilage zu jedem Gericht.",
+    "en": "A single piece of crispy chicken to add to any dish.",
+    "tr": "Her yemeğin yanına eklenebilen tek parça çıtır tavuk."
+  },
+  "price": 3.0,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ]
+}

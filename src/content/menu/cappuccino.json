@@ -1,0 +1,29 @@
+{
+  "order": 111,
+  "category": "getraenke",
+  "name": {
+    "de": "Cappuccino",
+    "en": "Cappuccino",
+    "tr": "Cappuccino"
+  },
+  "description": {
+    "de": "Espresso mit aufgeschäumter Milch.",
+    "en": "Espresso with steamed milk foam.",
+    "tr": "Süt köpüğüyle espresso."
+  },
+  "price": 2.5,
+  "priceLarge": 3.0,
+  "allergens": [
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "getraenke/cappuccino.webp",
+  "imageAlt": {
+    "de": "Cappuccino",
+    "en": "Cappuccino",
+    "tr": "Cappuccino"
+  }
+}

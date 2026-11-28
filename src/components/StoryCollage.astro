@@ -1,0 +1,78 @@
+---
+/**
+ * The asymmetric two-photo collage used on the homepage's "our story"
+ * section and the About page — kept as one component so both stay in sync
+ * (same photos, same treatment) instead of drifting apart.
+ *
+ * Both image boxes are locked to a square aspect-ratio (matching the source
+ * photos) at every viewport width, rather than a fixed-height/fluid-width
+ * box — that used to make the box drift away from square between
+ * breakpoints, cropping or letterboxing the photos.
+ */
+import { Image } from 'astro:assets';
+
+interface Props {
+  image1: ImageMetadata;
+  image2: ImageMetadata;
+  class?: string;
+}
+
+const { image1, image2, class: className = '' } = Astro.props;
+---
+
+<div class:list={['story-collage', className]}>
+  <div class="story-collage__img story-collage__img--1">
+    <Image
+      src={image1}
+      alt=""
+      width={900}
+      height={900}
+      widths={[480, 700, 900]}
+      sizes="(min-width: 1024px) 26rem, 70vw"
+      class="h-full w-full bg-surface-2 object-contain"
+      loading="lazy"
+    />
+  </div>
+  <div class="story-collage__img story-collage__img--2">
+    <Image
+      src={image2}
+      alt=""
+      width={800}
+      height={800}
+      widths={[400, 600, 800]}
+      sizes="(min-width: 1024px) 20rem, 55vw"
+      class="h-full w-full bg-surface-2 object-contain"
+      loading="lazy"
+    />
+  </div>
+</div>
+
+<style>
+  .story-collage {
+    position: relative;
+    aspect-ratio: 1 / 1;
+  }
+
+  .story-collage__img {
+    position: absolute;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border-radius: 1.5rem;
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .story-collage__img--1 {
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 68%;
+  }
+
+  .story-collage__img--2 {
+    bottom: 0;
+    right: 0;
+    z-index: 2;
+    width: 58%;
+  }
+</style>

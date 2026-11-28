@@ -1,0 +1,29 @@
+{
+  "order": 10,
+  "category": "burger",
+  "name": {
+    "de": "Gegrillter Hähnchen Burger",
+    "en": "Grilled Chicken Burger",
+    "tr": "Izgara Tavuk Burger"
+  },
+  "description": {
+    "de": "Gegrilltes Hähnchenfleisch, Salat, Tomate und Sauce im gerösteten Brötchen.",
+    "en": "Grilled chicken, lettuce, tomato and sauce in a toasted bun.",
+    "tr": "Izgara tavuk, marul, domates ve sosla, kızarmış ekmekte."
+  },
+  "price": 9.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "burger/gegrillter-haehnchen-burger.webp",
+  "imageAlt": {
+    "de": "Gegrillter Hähnchen Burger",
+    "en": "Grilled Chicken Burger",
+    "tr": "Izgara Tavuk Burger"
+  }
+}

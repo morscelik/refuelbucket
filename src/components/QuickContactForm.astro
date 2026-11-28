@@ -1,0 +1,100 @@
+---
+/**
+ * The original site's contact form, carried over close to as-is: three
+ * plain fields and a submit button, native HTML5 validation, no privacy
+ * checkbox blocking the button. The one real change from the original —
+ * its submit handler was `onsubmit="event.preventDefault()"`, which did
+ * nothing and left the visitor's message nowhere. Here, with no backend
+ * configured yet, submitting opens the visitor's email client with the
+ * fields already filled in, so the form works today instead of quietly
+ * failing until an endpoint exists.
+ */
+import { useTranslations } from '../i18n/ui';
+import { deOnlyRoutes, type Lang } from '../i18n/routes';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const endpoint = site.formEndpoint;
+---
+
+<form
+  method="post"
+  action={endpoint ?? undefined}
+  data-quick-contact-form
+  data-mailto={endpoint ? '' : site.email}
+  data-subject={t.contact.h1}
+>
+  <div class="space-y-4">
+    <div>
+      <label for="qc-name" class="block text-xs uppercase tracking-widest text-ink-3">
+        {t.contact.fields.name}
+      </label>
+      <input
+        id="qc-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+        class="mt-2 w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-ink-3 transition-colors focus:border-amber focus:outline-none"
+      />
+    </div>
+
+    <div>
+      <label for="qc-email" class="block text-xs uppercase tracking-widest text-ink-3">
+        {t.contact.fields.email}
+      </label>
+      <input
+        id="qc-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        class="mt-2 w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-ink-3 transition-colors focus:border-amber focus:outline-none"
+      />
+    </div>
+
+    <div>
+      <label for="qc-message" class="block text-xs uppercase tracking-widest text-ink-3">
+        {t.contact.fields.message}
+      </label>
+      <textarea
+        id="qc-message"
+        name="message"
+        rows="5"
+        required
+        class="mt-2 w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-ink-3 transition-colors focus:border-amber focus:outline-none"
+      />
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn--primary mt-6 w-full">
+    {t.contact.submit}
+  </button>
+
+  <p class="mt-4 text-xs leading-relaxed text-ink-3">
+    {t.contact.privacyNote}{' '}
+    <a href={deOnlyRoutes.datenschutz} class="underline underline-offset-4 hover:text-amber">
+      {t.cookie.privacyLink}
+    </a>
+  </p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-quick-contact-form]').forEach((form) => {
+    const mailto = form.dataset.mailto;
+    if (!mailto) return; // a real endpoint is configured — let the form post normally
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const subject = form.dataset.subject ?? '';
+      const body = [`${data.get('name')}`, `${data.get('email')}`, '', `${data.get('message')}`].join('\n');
+      window.location.href = `mailto:${mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  });
+</script>

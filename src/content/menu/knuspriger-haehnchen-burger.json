@@ -1,0 +1,30 @@
+{
+  "order": 11,
+  "category": "burger",
+  "name": {
+    "de": "Knuspriger Hähnchen Burger",
+    "en": "Crispy Chicken Burger",
+    "tr": "Çıtır Tavuk Burger"
+  },
+  "description": {
+    "de": "Knusprig paniertes Hähnchen, Salat, Tomate und Sauce im Brötchen.",
+    "en": "Crispy breaded chicken, lettuce, tomato and sauce in a bun.",
+    "tr": "Çıtır panelenmiş tavuk, marul, domates ve sosla ekmekte."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "burger/knuspriger-haehnchen-burger.webp",
+  "imageAlt": {
+    "de": "Knuspriger Hähnchen Burger",
+    "en": "Crispy Chicken Burger",
+    "tr": "Çıtır Tavuk Burger"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "order": 106,
+  "category": "getraenke",
+  "name": {
+    "de": "Eiskaffee",
+    "en": "Iced Coffee",
+    "tr": "Buzlu Kahve"
+  },
+  "description": {
+    "de": "Kalt servierter Kaffee.",
+    "en": "Cold-served coffee.",
+    "tr": "Soğuk servis edilen kahve."
+  },
+  "price": 3.5,
+  "allergens": [
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "getraenke/eiskaffee.webp",
+  "imageAlt": {
+    "de": "Eiskaffee",
+    "en": "Iced Coffee",
+    "tr": "Buzlu Kahve"
+  }
+}

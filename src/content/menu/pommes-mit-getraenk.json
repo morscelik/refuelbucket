@@ -1,0 +1,18 @@
+{
+  "order": 86,
+  "category": "vorspeisen",
+  "name": {
+    "de": "Pommes + Getränk",
+    "en": "Fries + Drink",
+    "tr": "Patates + İçecek"
+  },
+  "description": {
+    "de": "Pommes zusammen mit einem Getränk nach Wahl.",
+    "en": "Fries together with a drink of your choice.",
+    "tr": "Patates kızartması ve seçeceğiniz bir içecek."
+  },
+  "price": 3.9,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": []
+}

@@ -1,0 +1,30 @@
+{
+  "order": 18,
+  "category": "burger",
+  "name": {
+    "de": "Vegan Burger",
+    "en": "Vegan Burger",
+    "tr": "Vegan Burger"
+  },
+  "description": {
+    "de": "Veganes Patty, Salat, Tomate und Sauce im Brötchen.",
+    "en": "Vegan patty, lettuce, tomato and sauce in a bun.",
+    "tr": "Vegan köfte, marul, domates ve sosla ekmekte."
+  },
+  "price": 10.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "sojabohnen",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "burger/vegan-burger.webp",
+  "imageAlt": {
+    "de": "Vegan Burger",
+    "en": "Vegan Burger",
+    "tr": "Vegan Burger"
+  }
+}

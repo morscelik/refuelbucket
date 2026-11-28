@@ -1,0 +1,131 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqList from '../components/FaqList.astro';
+
+import { useTranslations } from '../i18n/ui';
+import { LANGS, path, blogPostPath, type Lang } from '../i18n/routes';
+import { postSlug, getPostLanguages, formatDate } from '../utils/content';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'blog'>;
+}
+
+const { lang, entry } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(entry);
+
+const slug = postSlug(entry.id);
+const pagePath = blogPostPath(slug, lang);
+
+/* Posts are not translated one-for-one, so only real translations are announced. */
+const availableLangs = await getPostLanguages(slug);
+const alternates = Object.fromEntries(
+  LANGS.filter((code) => availableLangs.includes(code)).map((code) => [
+    code,
+    blogPostPath(slug, code),
+  ]),
+) as Partial<Record<Lang, string>>;
+
+/*
+ * The visible switcher still offers every language. Where this post has no
+ * translation it goes to that language's blog index instead of a URL that
+ * would 404.
+ */
+const navAlternates = Object.fromEntries(
+  LANGS.map((code) => [
+    code,
+    availableLangs.includes(code) ? blogPostPath(slug, code) : path('blog', code),
+  ]),
+) as Partial<Record<Lang, string>>;
+
+const crumbs = [
+  { name: t.nav.home, href: path('home', lang) },
+  { name: t.nav.blog, href: path('blog', lang) },
+  { name: entry.data.title, href: pagePath },
+];
+---
+
+<Layout
+  lang={lang}
+  title={entry.data.metaTitle}
+  description={entry.data.metaDescription}
+  relCanonical={entry.data.canonicalUrl ?? pagePath}
+  pageType="article"
+  publishedDate={entry.data.publishedDate}
+  updatedDate={entry.data.updatedDate}
+  noindex={entry.data.noindex}
+  alternates={alternates}
+  navAlternates={navAlternates}
+  ogImage={entry.data.image.src}
+  ogImageAlt={entry.data.imageAlt}
+  schemas={[
+    breadcrumbSchema(crumbs),
+    articleSchema(entry.data, pagePath, lang),
+    ...(entry.data.faq?.length ? [faqSchema(entry.data.faq)] : []),
+  ]}
+>
+  <Breadcrumbs lang={lang} crumbs={crumbs} />
+
+  <Image
+    src={entry.data.image}
+    alt={entry.data.imageAlt}
+    widths={[768, 1200, 1600]}
+    sizes="(min-width: 1024px) 70vw, 100vw"
+    class="mt-6 aspect-video w-full object-cover sm:mt-8 lg:mx-auto lg:max-w-[70%]"
+    loading="eager"
+    fetchpriority="high"
+  />
+
+  <article class="mx-auto max-w-3xl px-4 pb-8 pt-10 sm:px-6">
+    <header class="border-b border-line pb-8">
+      <div class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+        <span class="kicker">
+          {t.blog.published}:{' '}
+          <time datetime={entry.data.publishedDate}>
+            {formatDate(entry.data.publishedDate, lang)}
+          </time>
+        </span>
+        {
+          entry.data.updatedDate && (
+            <span class="kicker">
+              {t.blog.updated}:{' '}
+              <time datetime={entry.data.updatedDate}>
+                {formatDate(entry.data.updatedDate, lang)}
+              </time>
+            </span>
+          )
+        }
+      </div>
+
+      <h1 class="display mt-4 text-[clamp(1.75rem,5vw,3rem)]">
+        {entry.data.title}
+      </h1>
+      <p class="mt-4 max-w-[66ch] text-sm leading-relaxed text-ink-2">{entry.data.summary}</p>
+    </header>
+
+    <div class="prose mt-10">
+      <Content />
+    </div>
+
+    {
+      entry.data.faq?.length && (
+        <section class="mt-14">
+          <h2 class="font-display text-sm font-bold uppercase tracking-widest text-ink">
+            {t.blog.faqTitle}
+          </h2>
+          <div class="mt-5">
+            <FaqList items={entry.data.faq} />
+          </div>
+        </section>
+      )
+    }
+
+    <a href={path('blog', lang)} class="btn btn--ghost mt-12">{t.blog.backToIndex}</a>
+  </article>
+</Layout>

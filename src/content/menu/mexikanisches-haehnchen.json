@@ -1,0 +1,26 @@
+{
+  "order": 42,
+  "category": "pfannen-gerichte",
+  "name": {
+    "de": "Mexikanisches Hähnchen",
+    "en": "Mexican Chicken",
+    "tr": "Meksika Usulü Tavuk"
+  },
+  "description": {
+    "de": "Hähnchenfleisch nach mexikanischer Art mit Gewürzen.",
+    "en": "Mexican-style chicken with spices.",
+    "tr": "Meksika usulü baharatlı tavuk."
+  },
+  "price": 13.9,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "pfannen-gerichte/mexikanisches-haehnchen.webp",
+  "imageAlt": {
+    "de": "Mexikanisches Hähnchen",
+    "en": "Mexican Chicken",
+    "tr": "Meksika Usulü Tavuk"
+  }
+}

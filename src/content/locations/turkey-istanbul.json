@@ -1,0 +1,20 @@
+{
+  "order": 10,
+  "slug": "istanbul",
+  "name": "Refuel Bucket İstanbul",
+  "country": "TR",
+  "isMain": false,
+  "hasDetailPage": false,
+  "streetAddress": "İstanbul",
+  "postalCode": "",
+  "addressLocality": "İstanbul",
+  "addressRegion": "İstanbul",
+  "addressCountry": "TR",
+  "geo": null,
+  "telephone": null,
+  "email": null,
+  "openingHours": [],
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Refuel+Bucket+%C4%B0stanbul",
+  "googleMapsEmbed": null,
+  "areaServed": []
+}

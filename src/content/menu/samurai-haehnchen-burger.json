@@ -1,0 +1,32 @@
+{
+  "order": 15,
+  "category": "burger",
+  "name": {
+    "de": "Samurai Hähnchen Burger",
+    "en": "Samurai Chicken Burger",
+    "tr": "Samurai Tavuk Burger"
+  },
+  "description": {
+    "de": "Hähnchenfleisch mit Samurai-Sauce auf einem Sesambrötchen.",
+    "en": "Chicken with Samurai sauce on a sesame bun.",
+    "tr": "Samurai soslu tavuk, susamlı ekmekte."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "sesam",
+    "eier",
+    "sojabohnen",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "burger/samurai-haehnchen-burger.webp",
+  "imageAlt": {
+    "de": "Samurai Hähnchen Burger",
+    "en": "Samurai Chicken Burger",
+    "tr": "Samurai Tavuk Burger"
+  }
+}

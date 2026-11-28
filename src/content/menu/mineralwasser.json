@@ -1,0 +1,20 @@
+{
+  "order": 103,
+  "category": "getraenke",
+  "name": {
+    "de": "Mineralwasser",
+    "en": "Mineral Water",
+    "tr": "Maden Suyu"
+  },
+  "description": {
+    "de": "Still oder mit Kohlensäure.",
+    "en": "Still or sparkling.",
+    "tr": "Sade veya gazlı."
+  },
+  "price": 2.5,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ]
+}

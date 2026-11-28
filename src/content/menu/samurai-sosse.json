@@ -1,0 +1,30 @@
+{
+  "order": 92,
+  "category": "sossen",
+  "name": {
+    "de": "Samurai",
+    "en": "Samurai Sauce",
+    "tr": "Samurai Sos"
+  },
+  "description": {
+    "de": "Würzige japanische Sauce.",
+    "en": "Spicy Japanese-style sauce.",
+    "tr": "Baharatlı Japon usulü sos."
+  },
+  "price": 0.8,
+  "allergens": [
+    "eier",
+    "sojabohnen",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "sossen/samurai-sosse.webp",
+  "imageAlt": {
+    "de": "Samurai",
+    "en": "Samurai Sauce",
+    "tr": "Samurai Sos"
+  }
+}

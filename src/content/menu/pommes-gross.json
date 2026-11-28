@@ -1,0 +1,26 @@
+{
+  "order": 84,
+  "category": "vorspeisen",
+  "name": {
+    "de": "Pommes groß (200 g)",
+    "en": "Fries large (200 g)",
+    "tr": "Patates Kızartması büyük (200 g)"
+  },
+  "description": {
+    "de": "Knusprig frittierte Pommes frites, 200 g.",
+    "en": "Crispy fried fries, 200 g.",
+    "tr": "Çıtır kızartılmış patates, 200 g."
+  },
+  "price": 4,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "vorspeisen/pommes-gross.webp",
+  "imageAlt": {
+    "de": "Pommes groß (200 g)",
+    "en": "Fries large (200 g)",
+    "tr": "Patates Kızartması büyük (200 g)"
+  }
+}

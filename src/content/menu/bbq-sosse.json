@@ -1,0 +1,28 @@
+{
+  "order": 94,
+  "category": "sossen",
+  "name": {
+    "de": "BBQ",
+    "en": "BBQ Sauce",
+    "tr": "BBQ Sos"
+  },
+  "description": {
+    "de": "Rauchige Barbecuesauce.",
+    "en": "Smoky barbecue sauce.",
+    "tr": "Dumanlı barbekü sos."
+  },
+  "price": 0.8,
+  "allergens": [
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "sossen/bbq-sosse.webp",
+  "imageAlt": {
+    "de": "BBQ",
+    "en": "BBQ Sauce",
+    "tr": "BBQ Sos"
+  }
+}

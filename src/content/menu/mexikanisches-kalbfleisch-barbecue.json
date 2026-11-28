@@ -1,0 +1,28 @@
+{
+  "order": 47,
+  "category": "pfannen-gerichte",
+  "name": {
+    "de": "Mexikanisches Kalbfleisch Barbecue",
+    "en": "Mexican Veal Barbecue",
+    "tr": "Meksika Usulü Dana Barbekü"
+  },
+  "description": {
+    "de": "Zartes Kalbfleisch nach mexikanischer Art mit Barbecuesauce.",
+    "en": "Tender veal, Mexican style, with barbecue sauce.",
+    "tr": "Meksika usulü, barbekü soslu dana eti."
+  },
+  "price": 17.9,
+  "allergens": [
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "pfannen-gerichte/mexikanisches-kalbfleisch-barbecue.webp",
+  "imageAlt": {
+    "de": "Mexikanisches Kalbfleisch Barbecue",
+    "en": "Mexican Veal Barbecue",
+    "tr": "Meksika Usulü Dana Barbekü"
+  }
+}

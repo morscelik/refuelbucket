@@ -1,0 +1,72 @@
+---
+import LegalPage from '../templates/LegalPage.astro';
+import { site } from '../data/site';
+import { deOnlyRoutes, path } from '../i18n/routes';
+---
+
+{/*
+  TODO: this page describes the situation as it stands — no contract is
+  concluded through this website. It must be replaced with proper terms
+  before any online ordering or online franchise contracting is switched on,
+  and it should be reviewed by a lawyer either way.
+*/}
+<LegalPage
+  title="Allgemeine Geschäftsbedingungen"
+  basis="Stand der Website"
+  description="Allgemeine Geschäftsbedingungen und Hinweise zur Nutzung der Website von Refuel Bucket Wiesbaden."
+  pagePath={deOnlyRoutes.agb}
+  updated="2026-08-15"
+>
+  <h2>Geltungsbereich</h2>
+  <p>
+    Diese Bedingungen gelten für die Nutzung der Website unter refuelbucket.de. Für Bestellungen
+    über Lieferplattformen wie Lieferando, Uber Eats oder Wolt gelten ausschließlich die
+    Bedingungen der jeweiligen Plattform; der Vertrag kommt dort und nicht über diese Website
+    zustande.
+  </p>
+
+  <h2>Kein Vertragsschluss über diese Website</h2>
+  <p>
+    Über diese Website können keine Bestellungen aufgegeben und keine Verträge geschlossen werden.
+    Die Darstellung des Menüs ist eine unverbindliche Information und kein Angebot im Rechtssinne.
+    Bestellungen nehmen wir telefonisch, vor Ort im Restaurant oder über die genannten
+    Lieferplattformen entgegen.
+  </p>
+
+  <h2>Preise</h2>
+  <p>
+    Alle auf dieser Website angegebenen Preise sind Endpreise in Euro und enthalten die gesetzliche
+    Umsatzsteuer. Bei Bestellungen über Lieferplattformen können abweichende Preise sowie
+    zusätzliche Liefer- und Servicegebühren der jeweiligen Plattform anfallen. Änderungen des
+    Angebots und der Preise behalten wir uns vor; maßgeblich ist der Aushang im Restaurant.
+  </p>
+
+  <h2>Angaben zu Speisen</h2>
+  <p>
+    Angaben zu Zutaten und Allergenen erfolgen nach bestem Wissen. Da in unserer Küche mit
+    verschiedenen Zutaten gearbeitet wird, können Spuren nicht vollständig ausgeschlossen werden.
+    Bei einer Allergie oder Unverträglichkeit sprechen Sie uns bitte vor der Bestellung an. Die
+    vollständigen Angaben finden Sie im
+    <a href={path('menu', 'de')}>Menü</a>.
+  </p>
+
+  <h2>Franchise-Anfragen</h2>
+  <p>
+    Informationen zum Franchise auf dieser Website sind allgemeine Darstellungen und kein Angebot
+    zum Abschluss eines Franchisevertrags. Verbindliche Angaben zu Investition, Gebühren und
+    Vertragsbedingungen erhalten Interessentinnen und Interessenten im Rahmen der vorvertraglichen
+    Aufklärung, rechtzeitig vor einem Vertragsschluss.
+  </p>
+
+  <h2>Urheberrecht</h2>
+  <p>
+    Texte, Bilder und Gestaltung dieser Website sind urheberrechtlich geschützt. Eine Verwendung
+    außerhalb der gesetzlich zulässigen Fälle bedarf unserer vorherigen Zustimmung.
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    Fragen zu diesen Bedingungen richten Sie bitte an
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</LegalPage>

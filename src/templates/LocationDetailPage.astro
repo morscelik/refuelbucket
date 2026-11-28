@@ -1,0 +1,109 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Datasheet from '../components/Datasheet.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import DeliveryButtons from '../components/DeliveryButtons.astro';
+
+import { useTranslations } from '../i18n/ui';
+import { path, locationPath, type Lang } from '../i18n/routes';
+import { groupOpeningHours } from '../utils/content';
+import { breadcrumbSchema, locationSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'locations'>;
+}
+
+const { lang, entry } = Astro.props;
+const t = useTranslations(lang);
+const location = entry.data;
+const pagePath = locationPath(location.slug, lang);
+
+const crumbs = [
+  { name: t.nav.home, href: path('home', lang) },
+  { name: t.nav.locations, href: path('locations', lang) },
+  { name: location.name, href: pagePath },
+];
+
+const hourRows = groupOpeningHours(location.openingHours, t.locations.days, t.locations.closed);
+---
+
+<Layout
+  lang={lang}
+  title={location.metaTitle?.[lang] ?? location.name}
+  description={location.metaDescription?.[lang] ?? location.intro?.[lang] ?? t.locations.metaDescription}
+  relCanonical={pagePath}
+  schemas={[breadcrumbSchema(crumbs), locationSchema(location, pagePath, lang)]}
+>
+  <Breadcrumbs lang={lang} crumbs={crumbs} />
+  <PageHeader title={location.name} lead={location.intro?.[lang]} />
+
+  <div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
+      <div class="card p-6 sm:p-8">
+        <h2 class="kicker">{t.locations.address}</h2>
+        <Datasheet
+          class="mt-4"
+          rows={[
+            { key: t.locations.address, value: location.streetAddress },
+            {
+              key: t.locations.address,
+              value: `${location.postalCode} ${location.addressLocality}`,
+            },
+            ...(location.telephone
+              ? [
+                  {
+                    key: t.locations.phone,
+                    value: location.telephone,
+                    href: `tel:${location.telephone.replace(/\s/g, '')}`,
+                  },
+                ]
+              : []),
+            ...(location.email
+              ? [
+                  {
+                    key: t.locations.email,
+                    value: location.email,
+                    href: `mailto:${location.email}`,
+                  },
+                ]
+              : []),
+            ...(location.areaServed.length
+              ? [{ key: t.locations.areaServed, value: location.areaServed.join(', ') }]
+              : []),
+          ]}
+        />
+
+        <h2 class="kicker mt-8 border-t border-line pt-8">{t.locations.hours}</h2>
+        <Datasheet class="mt-4" rows={hourRows} />
+
+        <a
+          href={location.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--ghost mt-8"
+        >
+          {t.locations.route}
+        </a>
+      </div>
+
+      <div>
+        <h2 class="kicker">{t.map.title}</h2>
+        <div class="mt-4">
+          <MapEmbed
+            lang={lang}
+            embedUrl={location.googleMapsEmbed}
+            mapsUrl={location.googleMapsUrl}
+            label={location.name}
+          />
+        </div>
+
+        <h2 class="kicker mt-10">{t.locations.orderHere}</h2>
+        <DeliveryButtons class="mt-4 sm:grid-cols-1" />
+      </div>
+    </div>
+  </div>
+</Layout>

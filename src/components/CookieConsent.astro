@@ -1,0 +1,145 @@
+---
+import { useTranslations } from '../i18n/ui';
+import { deOnlyRoutes, type Lang } from '../i18n/routes';
+import { CONSENT_STORAGE_KEY } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{/*
+  §25 TDDDG: consent is opt-in, nothing beyond strictly necessary storage runs
+  before a choice is made, and rejecting is exactly as easy as accepting —
+  the three actions are the same size and the same style.
+*/}
+<div
+  id="consent"
+  class="fixed inset-x-0 bottom-0 z-90 hidden border-t border-line-strong bg-surface"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="consent-title"
+  data-storage-key={CONSENT_STORAGE_KEY}
+>
+  <div class="mx-auto max-w-4xl px-4 py-7 sm:px-6">
+    <h2 id="consent-title" class="font-display text-base font-bold uppercase tracking-wide text-ink">
+      {t.cookie.title}
+    </h2>
+    <p class="mt-3 max-w-[70ch] text-sm leading-relaxed text-ink-2">{t.cookie.body}</p>
+
+    <div class="spec mt-5 rounded-xl border border-line px-4">
+      <div class="spec__row">
+        <div class="spec__key pt-0">
+          <label class="flex items-center gap-2 text-xs normal-case tracking-normal text-ink-3">
+            <input type="checkbox" checked disabled class="h-4 w-4 accent-amber" />
+            <span>{t.cookie.necessary}</span>
+          </label>
+        </div>
+        <p class="spec__val text-ink-3">{t.cookie.necessaryNote}</p>
+      </div>
+      <div class="spec__row">
+        <div class="spec__key pt-0">
+          <label class="flex cursor-pointer items-center gap-2 text-xs normal-case tracking-normal text-ink">
+            <input type="checkbox" id="consent-maps" class="h-4 w-4 accent-amber" />
+            <span>{t.cookie.maps}</span>
+          </label>
+        </div>
+        <p class="spec__val text-ink-2">{t.cookie.mapsNote}</p>
+      </div>
+      <div class="spec__row">
+        <div class="spec__key pt-0">
+          <label class="flex cursor-pointer items-center gap-2 text-xs normal-case tracking-normal text-ink">
+            <input type="checkbox" id="consent-analytics" class="h-4 w-4 accent-amber" />
+            <span>{t.cookie.analytics}</span>
+          </label>
+        </div>
+        <p class="spec__val text-ink-2">{t.cookie.analyticsNote}</p>
+      </div>
+    </div>
+
+    <div class="mt-5 flex flex-wrap gap-3">
+      <button type="button" class="btn btn--ghost grow sm:grow-0" data-consent-action="reject">
+        {t.cookie.reject}
+      </button>
+      <button type="button" class="btn btn--ghost grow sm:grow-0" data-consent-action="save">
+        {t.cookie.save}
+      </button>
+      <button type="button" class="btn btn--primary grow sm:grow-0" data-consent-action="accept">
+        {t.cookie.accept}
+      </button>
+      <a
+        href={deOnlyRoutes.datenschutz}
+        class="self-center text-xs text-ink-3 underline underline-offset-4 hover:text-amber"
+        >{t.cookie.privacyLink}</a
+      >
+    </div>
+  </div>
+</div>
+
+<script>
+  type Consent = { maps: boolean; analytics: boolean };
+
+  const banner = document.getElementById('consent');
+  if (banner) {
+    const storageKey = banner.dataset.storageKey ?? 'rfb-consent';
+    const mapsToggle = document.getElementById('consent-maps') as HTMLInputElement | null;
+    const analyticsToggle = document.getElementById('consent-analytics') as HTMLInputElement | null;
+
+    const read = (): Consent | null => {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        return raw ? (JSON.parse(raw) as Consent) : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const publish = (consent: Consent) => {
+      document.dispatchEvent(new CustomEvent<Consent>('rfb:consent', { detail: consent }));
+    };
+
+    const write = (consent: Consent) => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(consent));
+      } catch {
+        /* storage unavailable — the choice simply is not remembered */
+      }
+      banner.classList.add('hidden');
+      publish(consent);
+    };
+
+    const open = () => {
+      const stored = read();
+      if (mapsToggle) mapsToggle.checked = stored?.maps ?? false;
+      if (analyticsToggle) analyticsToggle.checked = stored?.analytics ?? false;
+      banner.classList.remove('hidden');
+    };
+
+    banner.querySelectorAll<HTMLButtonElement>('[data-consent-action]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const action = button.dataset.consentAction;
+        if (action === 'accept') write({ maps: true, analytics: true });
+        else if (action === 'reject') write({ maps: false, analytics: false });
+        else
+          write({
+            maps: mapsToggle?.checked ?? false,
+            analytics: analyticsToggle?.checked ?? false,
+          });
+      });
+    });
+
+    document.querySelectorAll('[data-consent-open]').forEach((trigger) => {
+      trigger.addEventListener('click', open);
+    });
+
+    const stored = read();
+    if (stored) {
+      publish(stored);
+    } else {
+      open();
+    }
+  }
+</script>

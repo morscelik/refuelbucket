@@ -1,0 +1,30 @@
+{
+  "order": 50,
+  "category": "knuspriges-haehnchen",
+  "name": {
+    "de": "Knuspriges Hähnchen (200 g) mit Pommes",
+    "en": "Crispy Chicken (200 g) with Fries",
+    "tr": "Çıtır Tavuk (200 g) ve Patates"
+  },
+  "description": {
+    "de": "200 g knusprig paniertes Hähnchen mit Pommes. Auf Wunsch auch scharf.",
+    "en": "200 g crispy breaded chicken with fries. Also available spicy on request.",
+    "tr": "200 g çıtır panelenmiş tavuk, patates kızartmasıyla. İstek üzerine acılı da yapılır."
+  },
+  "price": 10.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "knuspriges-haehnchen/knuspriges-haehnchen-200g.webp",
+  "imageAlt": {
+    "de": "Knuspriges Hähnchen (200 g) mit Pommes",
+    "en": "Crispy Chicken (200 g) with Fries",
+    "tr": "Çıtır Tavuk (200 g) ve Patates"
+  }
+}

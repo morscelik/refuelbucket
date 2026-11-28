@@ -1,0 +1,28 @@
+{
+  "order": 104,
+  "category": "getraenke",
+  "name": {
+    "de": "Ayran",
+    "en": "Ayran",
+    "tr": "Ayran"
+  },
+  "description": {
+    "de": "Türkisches Joghurtgetränk.",
+    "en": "Turkish yoghurt drink.",
+    "tr": "Türk yoğurt içeceği."
+  },
+  "price": 2.5,
+  "allergens": [
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "getraenke/ayran.webp",
+  "imageAlt": {
+    "de": "Ayran",
+    "en": "Ayran",
+    "tr": "Ayran"
+  }
+}

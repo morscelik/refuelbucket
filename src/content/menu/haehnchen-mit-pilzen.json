@@ -1,0 +1,29 @@
+{
+  "order": 44,
+  "category": "pfannen-gerichte",
+  "name": {
+    "de": "Hähnchen mit Pilzen",
+    "en": "Chicken with Mushrooms",
+    "tr": "Mantarlı Tavuk"
+  },
+  "description": {
+    "de": "Hähnchenbrustfilet mit Pilzsauce.",
+    "en": "Chicken breast fillet with mushroom sauce.",
+    "tr": "Mantar soslu tavuk göğsü fileto."
+  },
+  "price": 13.9,
+  "allergens": [
+    "milch",
+    "glutenhaltiges-getreide"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "pfannen-gerichte/haehnchen-mit-pilzen.webp",
+  "imageAlt": {
+    "de": "Hähnchen mit Pilzen",
+    "en": "Chicken with Mushrooms",
+    "tr": "Mantarlı Tavuk"
+  }
+}

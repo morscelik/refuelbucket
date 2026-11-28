@@ -1,0 +1,218 @@
+---
+/**
+ * Hero slider. The first slide is the original treatment — one photo darkened
+ * with a CSS filter plus the two-way gradient — and it is the only slide that
+ * carries the headline, CTAs and badges. The campaign slides that follow are
+ * the images alone: full brightness, no gradient, no text over them.
+ */
+import { Image } from 'astro:assets';
+import heroPhoto from '../assets/scene/slider-1.png';
+import heroPhotoMobile from '../assets/scene/slider-1-mobile.png';
+import heroSlide2 from '../assets/scene/slider-2.webp';
+import heroSlide2Mobile from '../assets/scene/slider-2-mobile.png';
+import heroSlide3 from '../assets/scene/slider-3.webp';
+import heroSlide3Mobile from '../assets/scene/slider-3-mobile.png';
+import { useTranslations } from '../i18n/ui';
+import { path, type Lang } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const [line1, line2] = t.home.h1.split('\n');
+
+const campaignSlides = [
+  { desktop: heroSlide2, mobile: heroSlide2Mobile },
+  { desktop: heroSlide3, mobile: heroSlide3Mobile },
+];
+---
+
+<section class="hero relative min-h-[92svh] overflow-hidden">
+  <div class="hero__slide hero__slide--1 absolute inset-0 flex items-end md:items-center">
+    <Image
+      src={heroPhoto}
+      alt=""
+      width={1920}
+      height={1080}
+      widths={[768, 1200, 1920]}
+      sizes="100vw"
+      format="webp"
+      class="hero__photo absolute inset-0 hidden h-full w-full object-cover object-[center_30%] md:block lg:object-center"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <Image
+      src={heroPhotoMobile}
+      alt=""
+      widths={[400, 600, 750]}
+      sizes="100vw"
+      format="webp"
+      class="hero__photo absolute inset-0 block h-full w-full object-cover object-top md:hidden"
+      loading="eager"
+      fetchpriority="high"
+    />
+
+    <div class="hero__overlay absolute inset-0" aria-hidden="true"></div>
+
+    <div class="relative mx-auto w-full max-w-7xl px-4 pb-14 pt-24 pointer-events-auto sm:px-6 md:py-28">
+      <div class="max-w-2xl">
+        <p class="kicker">{t.home.heroPlaces}</p>
+
+        <h1 class="display mt-6 text-[clamp(3rem,10vw,7.5rem)]">
+          {line1}
+          <span class="hero__accent">{line2}</span>
+        </h1>
+
+        <p class="mt-7 max-w-[46ch] text-base leading-relaxed text-ink-2 sm:text-lg">
+          {t.home.lead}
+        </p>
+
+        <div class="mt-10 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
+          <a href="#bestellen" class="btn btn--primary">{t.home.ctaOrder}</a>
+          <a href={path('menu', lang)} class="btn btn--ghost">{t.home.ctaMenu}</a>
+        </div>
+
+        <ul class="mt-8 flex flex-wrap gap-2.5">
+          {
+            t.home.heroBadges.map((badge) => (
+              <li class="flex items-center gap-1.5 rounded-full border border-line-strong bg-white/6 px-3.5 py-1.5 text-xs font-medium text-ink-2 backdrop-blur-sm">
+                <span aria-hidden="true">{badge.icon}</span>
+                {badge.label}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  {
+    campaignSlides.map(({ desktop, mobile }, i) => (
+      <div class={`hero__slide hero__slide--${i + 2} absolute inset-0`}>
+        <Image
+          src={desktop}
+          alt=""
+          width={1920}
+          height={1080}
+          widths={[768, 1280, 1920]}
+          sizes="100vw"
+          format="webp"
+          class="absolute inset-0 hidden h-full w-full object-cover md:block"
+          loading="lazy"
+        />
+        <Image
+          src={mobile}
+          alt=""
+          widths={[400, 600, 750]}
+          sizes="100vw"
+          format="webp"
+          class="absolute inset-0 block h-full w-full object-cover md:hidden"
+          loading="lazy"
+        />
+      </div>
+    ))
+  }
+
+  <div
+    class="hero__topscrim pointer-events-none absolute inset-x-0 top-0 z-5 h-40"
+    aria-hidden="true"
+  >
+  </div>
+
+  <a
+    href="#warum"
+    class="absolute inset-x-0 bottom-8 z-10 mx-auto hidden w-fit items-center gap-3 text-[0.6875rem] uppercase tracking-[0.22em] text-ink-3 transition-colors hover:text-amber md:flex"
+  >
+    <span aria-hidden="true" class="h-px w-8 bg-line-strong"></span>
+    {t.home.scrollCue}
+    <span aria-hidden="true" class="h-px w-8 bg-line-strong"></span>
+  </a>
+</section>
+
+<style>
+  .hero__slide {
+    opacity: 0;
+    /* All three slides are absolutely positioned on top of one another.
+       Without this, whichever slide is later in the DOM (2 and 3) sits
+       above slide 1 for hit-testing purposes even while fully transparent,
+       silently swallowing every click on the CTA buttons underneath. */
+    pointer-events: none;
+    animation: heroSlides 21s linear infinite;
+  }
+
+  .hero__slide--1 {
+    opacity: 1;
+    animation-delay: 0s;
+  }
+
+  .hero__slide--2 {
+    animation-delay: 7s;
+  }
+
+  .hero__slide--3 {
+    animation-delay: 14s;
+  }
+
+  @keyframes heroSlides {
+    0% { opacity: 0; }
+    5% { opacity: 1; }
+    33% { opacity: 1; }
+    38% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* global.css collapses animation-duration to ~0 under reduced motion, which
+     would leave every slide on the keyframe's final opacity: 0. Drop the
+     animation here and pin the first slide instead. */
+  @media (prefers-reduced-motion: reduce) {
+    .hero__slide {
+      animation: none;
+      opacity: 0;
+    }
+
+    .hero__slide--1 {
+      opacity: 1;
+    }
+  }
+
+  /* Only the header strip, not the photo: the campaign slides run at full
+     brightness and the nav would otherwise sit on bright food. */
+  .hero__topscrim {
+    background: linear-gradient(
+      to bottom,
+      rgba(13, 9, 8, 0.72) 0%,
+      rgba(13, 9, 8, 0.34) 48%,
+      transparent 100%
+    );
+  }
+
+  .hero__photo {
+    filter: brightness(0.6) saturate(1.1);
+  }
+
+  .hero__overlay {
+    background:
+      linear-gradient(to bottom, rgba(13, 9, 8, 0.35) 0%, rgba(13, 9, 8, 0.2) 40%, rgba(13, 9, 8, 0.6) 100%),
+      linear-gradient(to right, rgba(13, 9, 8, 0.35) 0%, transparent 70%);
+  }
+
+  /* Moving gradient text on the hero's accent word only — the original
+     site's exact treatment, kept scoped here rather than promoted to a
+     site-wide token until asked to take it further. */
+  .hero__accent {
+    display: block;
+    background: linear-gradient(
+      135deg,
+      var(--color-hero-orange) 0%,
+      var(--color-hero-amber) 50%,
+      var(--color-hero-orange-light) 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+</style>

@@ -1,0 +1,28 @@
+{
+  "order": 43,
+  "category": "pfannen-gerichte",
+  "name": {
+    "de": "Curry-Hähnchen",
+    "en": "Curry Chicken",
+    "tr": "Köri Soslu Tavuk"
+  },
+  "description": {
+    "de": "Hähnchenfleisch in einer Currysauce.",
+    "en": "Chicken in a curry sauce.",
+    "tr": "Köri soslu tavuk."
+  },
+  "price": 13.9,
+  "allergens": [
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "pfannen-gerichte/curry-haehnchen.webp",
+  "imageAlt": {
+    "de": "Curry-Hähnchen",
+    "en": "Curry Chicken",
+    "tr": "Köri Soslu Tavuk"
+  }
+}

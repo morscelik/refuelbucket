@@ -1,0 +1,18 @@
+{
+  "order": 102,
+  "category": "getraenke",
+  "name": {
+    "de": "Red Bull",
+    "en": "Red Bull",
+    "tr": "Red Bull"
+  },
+  "description": {
+    "de": "Red Bull Energy Drink.",
+    "en": "Red Bull energy drink.",
+    "tr": "Red Bull enerji içeceği."
+  },
+  "price": 3.5,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": []
+}

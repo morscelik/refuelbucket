@@ -1,0 +1,28 @@
+{
+  "order": 63,
+  "category": "nudeln",
+  "name": {
+    "de": "Penne Arrabbiata",
+    "en": "Penne Arrabbiata",
+    "tr": "Penne Arrabbiata"
+  },
+  "description": {
+    "de": "Mit Arrabbiata-Sauce aus Tomaten, Knoblauch, roten Chiliflocken und Olivenöl.",
+    "en": "With an arrabbiata sauce of tomatoes, garlic, red chilli flakes and olive oil.",
+    "tr": "Domates, sarımsak, kırmızı pul biber ve zeytinyağından yapılan arrabbiata sos ile."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "scharf"
+  ],
+  "image": "nudeln/penne-arrabbiata.webp",
+  "imageAlt": {
+    "de": "Penne Arrabbiata",
+    "en": "Penne Arrabbiata",
+    "tr": "Penne Arrabbiata"
+  }
+}

@@ -1,0 +1,217 @@
+---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import GoogleTagManager from '../components/GoogleTagManager.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import SocialSidebar from '../components/SocialSidebar.astro';
+import ScrollToTop from '../components/ScrollToTop.astro';
+
+import { useTranslations } from '../i18n/ui';
+import {
+  DEFAULT_LANG,
+  LANGS,
+  SITE_URL,
+  absolute,
+  normaliseCanonical,
+  path,
+  resolveAlternates,
+  type Lang,
+} from '../i18n/routes';
+import { site } from '../data/site';
+import { getMainLocation } from '../utils/content';
+import { organisationSchema, websiteSchema } from '../utils/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  ogImage?: string;
+  ogImageAlt?: string;
+  relCanonical?: string;
+  pageType?: 'website' | 'article';
+  publishedDate?: string;
+  updatedDate?: string;
+  noindex?: boolean;
+  /** German-only pages (legal texts) advertise no EN/TR alternates. */
+  deOnly?: boolean;
+  /** hreflang targets. Only announce translations that really exist. */
+  alternates?: Partial<Record<Lang, string>>;
+  /**
+   * Where the visible language switcher points. Separate from `alternates`
+   * because a page without a translation still needs a working switcher —
+   * it falls back to the nearest page in that language rather than linking
+   * to a URL that does not exist.
+   */
+  navAlternates?: Partial<Record<Lang, string>>;
+  /** Page-level JSON-LD, emitted after the global organisation nodes. */
+  schemas?: unknown[];
+  bodyClass?: string;
+  /** True on pages that open with a full-bleed hero the header sits over. */
+  heroOverlay?: boolean;
+}
+
+const {
+  title,
+  description,
+  lang,
+  ogImage = '/og/default.jpg',
+  ogImageAlt,
+  relCanonical,
+  pageType = 'website',
+  publishedDate,
+  updatedDate,
+  noindex = false,
+  deOnly = false,
+  alternates,
+  navAlternates,
+  schemas = [],
+  bodyClass = '',
+  heroOverlay = false,
+} = Astro.props;
+
+const t = useTranslations(lang);
+
+const canonical = normaliseCanonical(
+  relCanonical ? absolute(relCanonical) : `${SITE_URL}${Astro.url.pathname}`,
+);
+
+const routeAlternates = resolveAlternates(lang, Astro.url.pathname) ?? undefined;
+const resolvedAlternates = alternates ?? routeAlternates;
+const resolvedNavAlternates = navAlternates ?? routeAlternates;
+
+const mainLocation = await getMainLocation();
+const globalSchemas = [
+  organisationSchema(mainLocation.data, path('menu', DEFAULT_LANG)),
+  websiteSchema(),
+];
+---
+
+<!doctype html>
+<html lang={t.meta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : (
+        <meta
+          name="robots"
+          content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+        />
+      )
+    }
+
+    {
+      deOnly || !resolvedAlternates ? (
+        <>
+          <link rel="alternate" hreflang="de" href={canonical} />
+          <link rel="alternate" hreflang="x-default" href={canonical} />
+        </>
+      ) : (
+        <>
+          {LANGS.filter((code) => resolvedAlternates[code]).map((code) => (
+            <link
+              rel="alternate"
+              hreflang={code}
+              href={normaliseCanonical(absolute(resolvedAlternates[code]!))}
+            />
+          ))}
+          {resolvedAlternates.de && (
+            <link
+              rel="alternate"
+              hreflang="x-default"
+              href={normaliseCanonical(absolute(resolvedAlternates.de))}
+            />
+          )}
+        </>
+      )
+    }
+
+    <meta property="og:type" content={pageType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={absolute(ogImage)} />
+    <meta property="og:image:alt" content={ogImageAlt ?? title} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={t.meta.locale} />
+    <meta property="og:site_name" content={site.name} />
+
+    {publishedDate && <meta property="article:published_time" content={publishedDate} />}
+    {updatedDate && <meta property="article:modified_time" content={updatedDate} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absolute(ogImage)} />
+    <meta name="twitter:image:alt" content={ogImageAlt ?? title} />
+
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={site.themeColor} />
+    <meta name="color-scheme" content="dark" />
+
+    {
+      [...globalSchemas, ...schemas].map((schema) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+
+  <body class={bodyClass}>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-full focus:bg-amber focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest focus:text-bg"
+      >{t.nav.skipToContent}</a
+    >
+
+    <GoogleTagManager />
+    <Header lang={lang} alternates={resolvedNavAlternates} overlay={heroOverlay} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+    <CookieConsent lang={lang} />
+    <WhatsAppButton lang={lang} />
+    <SocialSidebar />
+    <ScrollToTop lang={lang} />
+
+    <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const targets = document.querySelectorAll('.reveal');
+
+      if (reduceMotion.matches) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "order": 21,
+  "category": "burger",
+  "name": {
+    "de": "Kinder Menü",
+    "en": "Kids' Menu",
+    "tr": "Çocuk Menüsü"
+  },
+  "description": {
+    "de": "Nuggets mit Pommes und einer Capri Sun.",
+    "en": "Nuggets with fries and a Capri Sun.",
+    "tr": "Patates kızartması ve bir Capri Sun ile nugget."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [],
+  "image": "burger/kinder-menue.webp",
+  "imageAlt": {
+    "de": "Kinder Menü",
+    "en": "Kids' Menu",
+    "tr": "Çocuk Menüsü"
+  }
+}

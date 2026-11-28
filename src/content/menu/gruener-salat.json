@@ -1,0 +1,20 @@
+{
+  "order": 75,
+  "category": "salate",
+  "name": {
+    "de": "Grüner Salat",
+    "en": "Green Salad",
+    "tr": "Yeşil Salata"
+  },
+  "description": {
+    "de": "Mischung aus drei Salatsorten, Rotkohl, Karotten, Mais und Dressing.",
+    "en": "A mix of three lettuce varieties, red cabbage, carrots, corn and dressing.",
+    "tr": "Üç çeşit yeşillik karışımı, kırmızı lahana, havuç, mısır ve sosla."
+  },
+  "price": 5.5,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ]
+}

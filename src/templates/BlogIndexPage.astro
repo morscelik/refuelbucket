@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+import { useTranslations } from '../i18n/ui';
+import { path, blogPostPath, type Lang } from '../i18n/routes';
+import { getPosts, postSlug, formatDate } from '../utils/content';
+import { breadcrumbSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const posts = await getPosts(lang);
+
+const crumbs = [
+  { name: t.nav.home, href: path('home', lang) },
+  { name: t.nav.blog, href: path('blog', lang) },
+];
+---
+
+<Layout
+  lang={lang}
+  title={t.blog.metaTitle}
+  description={t.blog.metaDescription}
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <Breadcrumbs lang={lang} crumbs={crumbs} />
+  <PageHeader title={t.blog.h1} lead={t.blog.lead} />
+
+  <div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+    {
+      posts.length === 0 ? (
+        <p class="text-sm text-ink-2">{t.blog.empty}</p>
+      ) : (
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post) => {
+            const slug = postSlug(post.id);
+            return (
+              <li class="h-full">
+                <a href={blogPostPath(slug, lang)} class="card card--hover group flex h-full flex-col overflow-hidden">
+                  <Image
+                    src={post.data.image}
+                    alt={post.data.imageAlt}
+                    widths={[400, 600, 800]}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 46vw, 92vw"
+                    loading="lazy"
+                    class="aspect-4/3 w-full shrink-0 object-cover"
+                  />
+                  <div class="flex flex-1 flex-col p-6">
+                    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <time datetime={post.data.publishedDate} class="text-[0.6875rem] uppercase tracking-widest text-ink-3">
+                        {formatDate(post.data.publishedDate, lang)}
+                      </time>
+                      {post.data.updatedDate && (
+                        <span class="text-[0.6875rem] uppercase tracking-widest text-ink-3">
+                          · {t.blog.updated}: {formatDate(post.data.updatedDate, lang)}
+                        </span>
+                      )}
+                    </div>
+                    <h2 class="mt-2 font-display text-lg font-bold leading-snug text-ink group-hover:text-amber">
+                      {post.data.title}
+                    </h2>
+                    <p class="mt-2 text-sm leading-relaxed text-ink-2">{post.data.summary}</p>
+                    <span class="mt-auto inline-block pt-4 text-xs font-semibold uppercase tracking-widest text-amber">
+                      {t.blog.readMore} →
+                    </span>
+                  </div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+  </div>
+</Layout>

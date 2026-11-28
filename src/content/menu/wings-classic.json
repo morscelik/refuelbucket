@@ -1,0 +1,30 @@
+{
+  "order": 51,
+  "category": "knuspriges-haehnchen",
+  "name": {
+    "de": "Wings Classic mit Pommes (6 Stk.)",
+    "en": "Wings Classic with Fries (6 pcs)",
+    "tr": "Klasik Kanat ve Patates (6 adet)"
+  },
+  "description": {
+    "de": "6 knusprige Chicken Wings mit Pommes. Auf Wunsch auch scharf.",
+    "en": "6 crispy chicken wings with fries. Also available spicy on request.",
+    "tr": "6 çıtır tavuk kanadı, patates kızartmasıyla. İstek üzerine acılı da yapılır."
+  },
+  "price": 10.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "knuspriges-haehnchen/wings-classic.webp",
+  "imageAlt": {
+    "de": "Wings Classic mit Pommes (6 Stk.)",
+    "en": "Wings Classic with Fries (6 pcs)",
+    "tr": "Klasik Kanat ve Patates (6 adet)"
+  }
+}

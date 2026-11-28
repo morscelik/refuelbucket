@@ -1,0 +1,27 @@
+{
+  "order": 110,
+  "category": "getraenke",
+  "name": {
+    "de": "Caffe Crema",
+    "en": "Caffè Crema",
+    "tr": "Caffe Crema"
+  },
+  "description": {
+    "de": "Milder Filterkaffee mit feiner Crema.",
+    "en": "Mild filter coffee with a fine crema.",
+    "tr": "İnce kremalı yumuşak filtre kahve."
+  },
+  "price": 2.5,
+  "priceLarge": 3.0,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "getraenke/caffe-crema.webp",
+  "imageAlt": {
+    "de": "Caffe Crema",
+    "en": "Caffè Crema",
+    "tr": "Caffe Crema"
+  }
+}

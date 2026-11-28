@@ -1,0 +1,29 @@
+{
+  "order": 31,
+  "category": "wraps",
+  "name": {
+    "de": "Wrap Hamburger Style mit Pommes",
+    "en": "Hamburger-Style Wrap with Fries",
+    "tr": "Hamburger Tarzı Wrap ve Patates"
+  },
+  "description": {
+    "de": "Rinderpatty und geschmolzener Käse im Tortilla, mit Pommes.",
+    "en": "Beef patty and melted cheese in a tortilla, with fries.",
+    "tr": "Köfte ve eritilmiş peynir tortillada, patates kızartmasıyla."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "wraps/wrap-hamburger-style.webp",
+  "imageAlt": {
+    "de": "Wrap Hamburger Style mit Pommes",
+    "en": "Hamburger-Style Wrap with Fries",
+    "tr": "Hamburger Tarzı Wrap ve Patates"
+  }
+}

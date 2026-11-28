@@ -1,0 +1,28 @@
+{
+  "order": 46,
+  "category": "pfannen-gerichte",
+  "name": {
+    "de": "Zitronen-Hähnchen",
+    "en": "Lemon Chicken",
+    "tr": "Limonlu Tavuk"
+  },
+  "description": {
+    "de": "Gebratenes Hähnchenfleisch in Zitronensauce.",
+    "en": "Pan-fried chicken in a lemon sauce.",
+    "tr": "Limon soslu, tavada pişirilmiş tavuk."
+  },
+  "price": 13.9,
+  "allergens": [
+    "glutenhaltiges-getreide"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "pfannen-gerichte/zitronen-haehnchen.webp",
+  "imageAlt": {
+    "de": "Zitronen-Hähnchen",
+    "en": "Lemon Chicken",
+    "tr": "Limonlu Tavuk"
+  }
+}

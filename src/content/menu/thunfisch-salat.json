@@ -1,0 +1,26 @@
+{
+  "order": 73,
+  "category": "salate",
+  "name": {
+    "de": "Thunfisch Salat",
+    "en": "Tuna Salad",
+    "tr": "Ton Balıklı Salata"
+  },
+  "description": {
+    "de": "Gemischtes Grünzeug mit Thunfischflocken.",
+    "en": "Mixed greens topped with tuna flakes.",
+    "tr": "Ton balığı ile karışık yeşillik."
+  },
+  "price": 7.9,
+  "allergens": [
+    "fische"
+  ],
+  "allergensVerified": false,
+  "labels": [],
+  "image": "salate/thunfisch-salat.webp",
+  "imageAlt": {
+    "de": "Thunfisch Salat",
+    "en": "Tuna Salad",
+    "tr": "Ton Balıklı Salata"
+  }
+}

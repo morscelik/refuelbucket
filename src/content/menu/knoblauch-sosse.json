@@ -1,0 +1,30 @@
+{
+  "order": 96,
+  "category": "sossen",
+  "name": {
+    "de": "Knoblauch",
+    "en": "Garlic Sauce",
+    "tr": "Sarımsak Sos"
+  },
+  "description": {
+    "de": "Cremige Knoblauchsauce.",
+    "en": "Creamy garlic sauce.",
+    "tr": "Kremalı sarımsak sos."
+  },
+  "price": 0.8,
+  "allergens": [
+    "eier",
+    "milch",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "sossen/knoblauch-sosse.webp",
+  "imageAlt": {
+    "de": "Knoblauch",
+    "en": "Garlic Sauce",
+    "tr": "Sarımsak Sos"
+  }
+}

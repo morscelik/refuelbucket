@@ -1,0 +1,43 @@
+---
+import { site } from '../data/site';
+---
+
+{/*
+  Same consent-gating rule as MapEmbed: nothing from Google loads before the
+  visitor opts in (§25 TDDDG). The container script is only requested after
+  `rfb:consent` fires with `analytics: true` — never on page load, and never
+  via a <noscript> fallback (that would run unconditionally and defeat the
+  gate). Rendered before <Header> in Layout.astro so this listener attaches
+  before CookieConsent's script re-publishes a stored choice.
+*/}
+{
+  site.gtmId && (
+    <span class="hidden" data-gtm-loader data-gtm-id={site.gtmId} aria-hidden="true" />
+  )
+}
+
+<script>
+  const marker = document.querySelector<HTMLElement>('[data-gtm-loader]');
+  if (marker) {
+    const gtmId = marker.dataset.gtmId;
+    let loaded = false;
+
+    const load = () => {
+      if (loaded || !gtmId) return;
+      loaded = true;
+
+      const w = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+      document.head.appendChild(script);
+    };
+
+    document.addEventListener('rfb:consent', (event) => {
+      if ((event as CustomEvent<{ analytics: boolean }>).detail?.analytics) load();
+    });
+  }
+</script>

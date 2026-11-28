@@ -1,0 +1,42 @@
+{
+  "group": "franchise",
+  "lang": "tr",
+  "items": [
+    {
+      "question": "Hangi bölgelerde franchise veriyorsunuz?",
+      "answer": "Odağımız Wiesbaden, Rhein-Main bölgesi ve Hessen’deki diğer şehirler. Başka eyaletlerden gelen talepleri de değerlendiriyoruz, ancak Wiesbaden’dan düzgün destek verebileceğimiz lokasyonlara öncelik tanıyoruz."
+    },
+    {
+      "question": "Gastronomi deneyimi şart mı?",
+      "answer": "Deneyim işi kolaylaştırır ama şart değil. Belirleyici olan, şubeyi bizzat işletmek istemeniz ve süreçleri eğitim boyunca sıfırdan öğrenmeye açık olmanız. Operasyonda rol almayan, yalnızca sermaye koyan ortaklıklara franchise vermiyoruz."
+    },
+    {
+      "question": "Yatırım tutarı ne kadar?",
+      "answer": "Alana, mekânın durumuna, bölgeye ve tadilat seviyesine bağlı olduğu için web sitesinde toptan bir rakam vermiyoruz. Sözleşmeyle bağlanmadan önce kendi lokasyonunuz için tam bir hesap alırsınız."
+    },
+    {
+      "question": "Başvurudan açılışa kadar ne kadar sürer?",
+      "answer": "Süreyi ağırlıklı olarak mekân bulma ve izin süreçleri belirliyor, biz değil. Uygun bir alanınız hazırsa süre belirgin şekilde kısalır. Gerçekçi takvimi lokasyon değerlendirmesinden sonra birlikte belirliyoruz."
+    },
+    {
+      "question": "Sözleşme süresi ne kadar?",
+      "answer": "Süreyi kira sözleşmenizin süresine ve yatırımın geri dönüş süresine göre belirliyoruz. Somut koşullar, imzadan önce değerlendirmeniz için yeterli süreyle elinize geçen sözleşme taslağında yer alıyor."
+    },
+    {
+      "question": "Alan ne kadar büyük olmalı?",
+      "answer": "Konsept, gel-al ve teslimat ağırlıklı kompakt alanlar için kurgulandı; büyük bir salon gerekmiyor. Metrekareden çok mutfak kurgusu, havalandırma ve konum belirleyici."
+    },
+    {
+      "question": "Lokasyon bulmada destek veriyor musunuz?",
+      "answer": "Önerdiğiniz alanları konum, sirkülasyon ve rekabet açısından sizinle birlikte değerlendiriyoruz. Arama ve mal sahibiyle pazarlığı siz yürütüyorsunuz; yerel bilgi burada sizin avantajınız."
+    },
+    {
+      "question": "Birden fazla şube alabilir miyim?",
+      "answer": "Evet, ancak başlangıç olarak değil. İlk şube istikrarlı çalıştığında ve günlük işleyişe hâkim olduğunuzda yeni lokasyonları konuşuruz."
+    },
+    {
+      "question": "Ürünlerin tamamı helal mi?",
+      "answer": "Evet. Tüm et ürünleri helal sertifikalı ve işletmede domuz eti işlenmiyor. Bu her franchise şubesi için geçerli ve pazarlık konusu değil."
+    }
+  ]
+}

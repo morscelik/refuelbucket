@@ -1,0 +1,30 @@
+{
+  "order": 81,
+  "category": "vorspeisen",
+  "name": {
+    "de": "Mozzarella Stick (4 Stk.)",
+    "en": "Mozzarella Sticks (4 pieces)",
+    "tr": "Mozzarella Çubuk (4 adet)"
+  },
+  "description": {
+    "de": "Knusprig panierte Mozzarella-Sticks, 4 Stück.",
+    "en": "Crispy breaded mozzarella sticks, 4 pieces.",
+    "tr": "Çıtır panelenmiş mozzarella çubuk, 4 adet."
+  },
+  "price": 4.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "milch",
+    "eier"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "vorspeisen/mozzarella-stick.webp",
+  "imageAlt": {
+    "de": "Mozzarella Stick (4 Stk.)",
+    "en": "Mozzarella Sticks (4 pieces)",
+    "tr": "Mozzarella Çubuk (4 adet)"
+  }
+}

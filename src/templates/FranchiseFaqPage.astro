@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FaqList from '../components/FaqList.astro';
+
+import { useTranslations } from '../i18n/ui';
+import { path, type Lang } from '../i18n/routes';
+import { getFaq } from '../utils/content';
+import { breadcrumbSchema, faqSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items = await getFaq('franchise', lang);
+
+const crumbs = [
+  { name: t.nav.home, href: path('home', lang) },
+  { name: t.nav.franchise, href: path('franchise', lang) },
+  { name: t.franchise.subpages.faq, href: path('franchiseFaq', lang) },
+];
+---
+
+<Layout
+  lang={lang}
+  title={t.franchiseFaq.metaTitle}
+  description={t.franchiseFaq.metaDescription}
+  schemas={[breadcrumbSchema(crumbs), ...(items.length ? [faqSchema(items)] : [])]}
+>
+  <Breadcrumbs lang={lang} crumbs={crumbs} />
+  <PageHeader title={t.franchiseFaq.h1} lead={t.franchiseFaq.lead} />
+
+  <div class="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
+    <FaqList items={items} />
+
+    <div class="mt-10 text-center">
+      <a href={path('franchiseApply', lang)} class="btn btn--primary">
+        {t.franchise.ctaApply}
+      </a>
+    </div>
+  </div>
+</Layout>

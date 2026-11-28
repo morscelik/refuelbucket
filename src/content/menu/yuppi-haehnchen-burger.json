@@ -1,0 +1,30 @@
+{
+  "order": 12,
+  "category": "burger",
+  "name": {
+    "de": "Yuppi Hähnchen Burger",
+    "en": "Yuppi Chicken Burger",
+    "tr": "Yuppi Tavuk Burger"
+  },
+  "description": {
+    "de": "Hähnchenfleisch, geschmolzener Käse, Salat, Tomate und Yuppi-Sauce.",
+    "en": "Chicken, melted cheese, lettuce, tomato and Yuppi sauce.",
+    "tr": "Tavuk eti, eritilmiş peynir, marul, domates ve Yuppi sos."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "milch",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "burger/yuppi-haehnchen-burger.webp",
+  "imageAlt": {
+    "de": "Yuppi Hähnchen Burger",
+    "en": "Yuppi Chicken Burger",
+    "tr": "Yuppi Tavuk Burger"
+  }
+}

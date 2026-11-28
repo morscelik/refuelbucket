@@ -1,0 +1,30 @@
+{
+  "order": 32,
+  "category": "wraps",
+  "name": {
+    "de": "Wrap Vegan mit Pommes",
+    "en": "Vegan Wrap with Fries",
+    "tr": "Vegan Wrap ve Patates"
+  },
+  "description": {
+    "de": "Veganes Patty und frisches Gemüse im Tortilla, mit Pommes.",
+    "en": "Vegan patty and fresh vegetables in a tortilla, with fries.",
+    "tr": "Vegan köfte ve taze sebzeler tortillada, patates kızartmasıyla."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "sojabohnen",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "wraps/wrap-vegan.webp",
+  "imageAlt": {
+    "de": "Wrap Vegan mit Pommes",
+    "en": "Vegan Wrap with Fries",
+    "tr": "Vegan Wrap ve Patates"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "order": 83,
+  "category": "vorspeisen",
+  "name": {
+    "de": "Pommes klein (100 g)",
+    "en": "Fries small (100 g)",
+    "tr": "Patates Kızartması küçük (100 g)"
+  },
+  "description": {
+    "de": "Knusprig frittierte Pommes frites, 100 g.",
+    "en": "Crispy fried fries, 100 g.",
+    "tr": "Çıtır kızartılmış patates, 100 g."
+  },
+  "price": 2.9,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "vorspeisen/pommes-klein.webp",
+  "imageAlt": {
+    "de": "Pommes klein (100 g)",
+    "en": "Fries small (100 g)",
+    "tr": "Patates Kızartması küçük (100 g)"
+  }
+}

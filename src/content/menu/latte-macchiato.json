@@ -1,0 +1,28 @@
+{
+  "order": 113,
+  "category": "getraenke",
+  "name": {
+    "de": "Latte Macchiato",
+    "en": "Latte Macchiato",
+    "tr": "Latte Macchiato"
+  },
+  "description": {
+    "de": "Geschichtet im Glas: Milch, Espresso, Schaum.",
+    "en": "Layered in the glass: milk, espresso, foam.",
+    "tr": "Bardakta katmanlı: süt, espresso, köpük."
+  },
+  "price": 3.2,
+  "allergens": [
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "getraenke/latte-macchiato.webp",
+  "imageAlt": {
+    "de": "Latte Macchiato",
+    "en": "Latte Macchiato",
+    "tr": "Latte Macchiato"
+  }
+}

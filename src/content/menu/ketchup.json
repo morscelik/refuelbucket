@@ -1,0 +1,26 @@
+{
+  "order": 91,
+  "category": "sossen",
+  "name": {
+    "de": "Ketchup",
+    "en": "Ketchup",
+    "tr": "Ketçap"
+  },
+  "description": {
+    "de": "Ketchup, portioniert.",
+    "en": "Portioned ketchup.",
+    "tr": "Porsiyonluk ketçap."
+  },
+  "price": 0.5,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "sossen/ketchup.webp",
+  "imageAlt": {
+    "de": "Ketchup",
+    "en": "Ketchup",
+    "tr": "Ketçap"
+  }
+}

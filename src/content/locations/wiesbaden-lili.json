@@ -1,0 +1,48 @@
+{
+  "order": 2,
+  "slug": "wiesbaden-lili",
+  "name": "Refuel Bucket Lili Wiesbaden",
+  "country": "DE",
+  "isMain": false,
+  "hasDetailPage": true,
+  "streetAddress": "Bahnhofsplatz 3",
+  "postalCode": "65189",
+  "addressLocality": "Wiesbaden",
+  "addressRegion": "Hessen",
+  "addressCountry": "DE",
+  "geo": { "lat": 50.0706, "lng": 8.2414 },
+  "telephone": "+49 611 1234567",
+  "email": "refuel@refuelbucket.com",
+  "openingHours": [
+    { "day": "monday", "opens": "10:30", "closes": "21:00" },
+    { "day": "tuesday", "opens": "10:30", "closes": "21:00" },
+    { "day": "wednesday", "opens": "10:30", "closes": "21:00" },
+    { "day": "thursday", "opens": "10:30", "closes": "21:00" },
+    { "day": "friday", "opens": "10:30", "closes": "21:00" },
+    { "day": "saturday", "opens": "10:30", "closes": "21:00" },
+    { "day": "sunday", "opens": null, "closes": null }
+  ],
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Lili+Wiesbaden+Bahnhofsplatz+3+65189+Wiesbaden",
+  "googleMapsEmbed": "https://www.google.com/maps?q=Bahnhofsplatz+3%2C+65189+Wiesbaden&output=embed",
+  "areaServed": [
+    "Wiesbaden-Mitte",
+    "Wiesbaden Hauptbahnhof",
+    "Rheingauviertel",
+    "Wiesbaden-Westend"
+  ],
+  "intro": {
+    "de": "Unsere zweite Filiale liegt im Lili Wiesbaden (ehemals Lilien-Carré), direkt am Hauptbahnhof — ideal zum Mitnehmen vor oder nach der Zugfahrt.",
+    "en": "Our second branch is inside Lili Wiesbaden (formerly Lilien-Carré), right at the main train station — ideal for takeaway before or after your train.",
+    "tr": "İkinci şubemiz, Wiesbaden Hauptbahnhof'un hemen yanındaki Lili Wiesbaden (eski adıyla Lilien-Carré) alışveriş merkezinde — trenden önce veya sonra paket almak için ideal."
+  },
+  "metaTitle": {
+    "de": "Refuel Bucket Lili Wiesbaden | Bahnhofsplatz 3",
+    "en": "Refuel Bucket at Lili Wiesbaden | Bahnhofsplatz 3",
+    "tr": "Lili Wiesbaden'de Refuel Bucket | Bahnhofsplatz 3"
+  },
+  "metaDescription": {
+    "de": "Refuel Bucket im Einkaufszentrum Lili Wiesbaden, Bahnhofsplatz 3: Crispy Chicken und Burger, 100 % halal. Mo–Sa 10:30–21:00 Uhr, direkt am Hauptbahnhof.",
+    "en": "Refuel Bucket inside the Lili Wiesbaden shopping centre, Bahnhofsplatz 3: crispy chicken and burgers, 100% halal. Mon–Sat 10:30–21:00, right at the main station.",
+    "tr": "Lili Wiesbaden alışveriş merkezinde Refuel Bucket, Bahnhofsplatz 3: çıtır tavuk ve burger, %100 helal. Pzt–Cmt 10:30–21:00, tren garının hemen yanında."
+  }
+}

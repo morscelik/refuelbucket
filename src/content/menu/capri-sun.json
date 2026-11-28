@@ -1,0 +1,20 @@
+{
+  "order": 105,
+  "category": "getraenke",
+  "name": {
+    "de": "Capri Sun",
+    "en": "Capri Sun",
+    "tr": "Capri Sun"
+  },
+  "description": {
+    "de": "Fruchtsaftgetränk im Beutel.",
+    "en": "Fruit juice drink pouch.",
+    "tr": "Poşet meyve suyu içeceği."
+  },
+  "price": 2,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ]
+}

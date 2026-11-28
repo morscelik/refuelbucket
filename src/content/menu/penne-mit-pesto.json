@@ -1,0 +1,28 @@
+{
+  "order": 60,
+  "category": "nudeln",
+  "name": {
+    "de": "Penne mit Pesto",
+    "en": "Penne with Pesto",
+    "tr": "Pesto Soslu Penne"
+  },
+  "description": {
+    "de": "Pestosauce aus frischem Basilikum, Pinienkernen, Parmesan und Olivenöl.",
+    "en": "Pesto sauce made from fresh basil, pine nuts, parmesan and olive oil.",
+    "tr": "Taze fesleğen, çam fıstığı, parmesan ve zeytinyağından yapılan pesto sos."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "schalenfruechte",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [],
+  "image": "nudeln/penne-mit-pesto.webp",
+  "imageAlt": {
+    "de": "Penne mit Pesto",
+    "en": "Penne with Pesto",
+    "tr": "Pesto Soslu Penne"
+  }
+}

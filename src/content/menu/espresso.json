@@ -1,0 +1,26 @@
+{
+  "order": 114,
+  "category": "getraenke",
+  "name": {
+    "de": "Espresso",
+    "en": "Espresso",
+    "tr": "Espresso"
+  },
+  "description": {
+    "de": "Kurz und kräftig.",
+    "en": "Short and strong.",
+    "tr": "Kısa ve sert."
+  },
+  "price": 2.5,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "getraenke/espresso.webp",
+  "imageAlt": {
+    "de": "Espresso",
+    "en": "Espresso",
+    "tr": "Espresso"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "order": 100,
+  "category": "getraenke",
+  "name": {
+    "de": "Limonade",
+    "en": "Lemonade",
+    "tr": "Limonata"
+  },
+  "description": {
+    "de": "Hausgemachte Limonade.",
+    "en": "House-made lemonade.",
+    "tr": "Ev yapımı limonata."
+  },
+  "price": 4,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "getraenke/limonade.webp",
+  "imageAlt": {
+    "de": "Limonade",
+    "en": "Lemonade",
+    "tr": "Limonata"
+  }
+}

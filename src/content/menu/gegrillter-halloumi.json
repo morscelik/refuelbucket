@@ -1,0 +1,28 @@
+{
+  "order": 74,
+  "category": "salate",
+  "name": {
+    "de": "Gegrillter Halloumi",
+    "en": "Grilled Halloumi",
+    "tr": "Izgara Halloumi"
+  },
+  "description": {
+    "de": "Gegrillte Halloumi-Stücken auf einer Mischung aus drei Salatsorten.",
+    "en": "Grilled halloumi pieces on a mix of three lettuce varieties.",
+    "tr": "Üç çeşit yeşillik karışımı üzerinde ızgara halloumi."
+  },
+  "price": 9.9,
+  "allergens": [
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "vegetarisch"
+  ],
+  "image": "salate/gegrillter-halloumi.webp",
+  "imageAlt": {
+    "de": "Gegrillter Halloumi",
+    "en": "Grilled Halloumi",
+    "tr": "Izgara Halloumi"
+  }
+}

@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BlogDetailPage from '../../../templates/BlogDetailPage.astro';
+import { postLang, postSlug } from '../../../utils/content';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const posts = await getCollection('blog');
+  return posts
+    .filter((entry) => postLang(entry.id) === 'tr')
+    .map((entry) => ({ params: { slug: postSlug(entry.id) }, props: { entry } }));
+};
+
+type Props = { entry: CollectionEntry<'blog'> };
+
+const { entry } = Astro.props;
+---
+
+<BlogDetailPage lang="tr" entry={entry} />

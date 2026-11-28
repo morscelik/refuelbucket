@@ -1,0 +1,20 @@
+{
+  "order": 76,
+  "category": "salate",
+  "name": {
+    "de": "Kräuter Salat",
+    "en": "Herb Salad",
+    "tr": "Otlu Salata"
+  },
+  "description": {
+    "de": "Frische Kräuter und Blattsalate mit Dressing.",
+    "en": "Fresh herbs and leafy greens with dressing.",
+    "tr": "Taze otlar ve yapraklı yeşilliklerle, sosla."
+  },
+  "price": 3.5,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "order": 34,
+  "category": "wraps",
+  "name": {
+    "de": "Wrap mit knusprigem Hähnchen und Pommes",
+    "en": "Crispy Chicken Wrap with Fries",
+    "tr": "Çıtır Tavuklu Wrap ve Patates"
+  },
+  "description": {
+    "de": "Knuspriges Hähnchen im weichen Tortilla, mit Pommes.",
+    "en": "Crispy chicken in a soft tortilla, with fries.",
+    "tr": "Çıtır tavuk yumuşak tortillada, patates kızartmasıyla."
+  },
+  "price": 7.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "wraps/wrap-knuspriges-haehnchen.webp",
+  "imageAlt": {
+    "de": "Wrap mit knusprigem Hähnchen und Pommes",
+    "en": "Crispy Chicken Wrap with Fries",
+    "tr": "Çıtır Tavuklu Wrap ve Patates"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "order": 20,
+  "category": "burger",
+  "name": {
+    "de": "Refuel Spezialburger",
+    "en": "Refuel Special Burger",
+    "tr": "Refuel Spezialburger"
+  },
+  "description": {
+    "de": "Doppeltes Rinderpatty, geschmolzener Käse, Salat, Tomate und geheime Sauce.",
+    "en": "Double beef patty, melted cheese, lettuce, tomato and secret sauce.",
+    "tr": "Çift köfte, eritilmiş peynir, marul, domates ve gizli sos."
+  },
+  "price": 13.5,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "milch",
+    "eier",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "burger/refuel-spezialburger.webp",
+  "imageAlt": {
+    "de": "Refuel Spezialburger",
+    "en": "Refuel Special Burger",
+    "tr": "Refuel Spezialburger"
+  }
+}

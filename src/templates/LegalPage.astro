@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { useTranslations } from '../i18n/ui';
+import { path } from '../i18n/routes';
+import { breadcrumbSchema } from '../utils/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  basis?: string;
+  pagePath: string;
+  updated?: string;
+}
+
+const { title, description, basis, pagePath, updated } = Astro.props;
+const t = useTranslations('de');
+
+const crumbs = [
+  { name: t.nav.home, href: path('home', 'de') },
+  { name: title, href: pagePath },
+];
+
+/*
+ * Legal texts exist only in German, so there is no translated page to send
+ * the switcher to. Without this, Layout's own alternates lookup finds
+ * nothing for a deOnly route and the switcher disappears from the header
+ * entirely — this keeps it visible and sends EN/TR to their homepage
+ * instead of a URL that does not exist.
+ */
+const navAlternates = {
+  de: pagePath,
+  en: path('home', 'en'),
+  tr: path('home', 'tr'),
+};
+---
+
+<Layout
+  lang="de"
+  title={`${title} | Refuel Bucket`}
+  description={description}
+  relCanonical={pagePath}
+  deOnly
+  navAlternates={navAlternates}
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <Breadcrumbs lang="de" crumbs={crumbs} />
+
+  <div class="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6">
+    <header class="border-b border-line pb-6">
+      <h1 class="display text-[clamp(1.75rem,5vw,3rem)]">{title}</h1>
+      {basis && <p class="mt-3 text-xs uppercase tracking-widest text-ink-3">{basis}</p>}
+      {
+        updated && (
+          <p class="mt-2 text-xs text-ink-3">
+            Stand: <time datetime={updated}>{updated}</time>
+          </p>
+        )
+      }
+    </header>
+
+    <div class="prose mt-8">
+      <slot />
+    </div>
+  </div>
+</Layout>

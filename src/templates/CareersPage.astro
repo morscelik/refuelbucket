@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+import { useTranslations } from '../i18n/ui';
+import { path, type Lang } from '../i18n/routes';
+import { site } from '../data/site';
+import { breadcrumbSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const crumbs = [
+  { name: t.nav.home, href: path('home', lang) },
+  { name: t.nav.careers, href: path('careers', lang) },
+];
+
+/*
+ * TODO: no vacancy is confirmed, so no JobPosting structured data is emitted.
+ * Publishing JobPosting markup for a role that does not exist risks a manual
+ * action in Google for Jobs. Add real openings here, then emit the schema.
+ */
+const openings: Array<{ title: string; type: string }> = [];
+---
+
+<Layout
+  lang={lang}
+  title={t.careers.metaTitle}
+  description={t.careers.metaDescription}
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <Breadcrumbs lang={lang} crumbs={crumbs} />
+  <PageHeader title={t.careers.h1} lead={t.careers.lead} />
+
+  <div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+    <div class="grid gap-8 lg:grid-cols-2">
+      <section class="card p-6 sm:p-8">
+        <h2 class="kicker">{t.careers.openingsTitle}</h2>
+        {
+          openings.length === 0 ? (
+            <p class="mt-5 max-w-[62ch] text-sm leading-relaxed text-ink-2">
+              {t.careers.noOpenings}
+            </p>
+          ) : (
+            <ul class="mt-4 divide-y divide-line">
+              {openings.map((opening) => (
+                <li class="flex items-center justify-between gap-4 py-4">
+                  <span class="text-sm text-ink">{opening.title}</span>
+                  <span class="text-xs text-ink-3">{opening.type}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+
+        <a
+          href={`mailto:${site.careersEmail}?subject=${encodeURIComponent(t.careers.applyCta)}`}
+          class="btn btn--primary mt-8"
+        >
+          {t.careers.applyCta}
+        </a>
+      </section>
+
+      <section class="card p-6 sm:p-8">
+        <h2 class="kicker">{t.careers.whatWeOfferTitle}</h2>
+        <ul class="mt-4 divide-y divide-line">
+          {
+            t.careers.whatWeOffer.map((item) => (
+              <li class="flex items-start gap-4 py-4 text-sm text-ink-2">
+                <span aria-hidden="true" class="mt-2.5 h-0.5 w-4 shrink-0 bg-amber" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+</Layout>

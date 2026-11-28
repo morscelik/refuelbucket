@@ -1,0 +1,20 @@
+{
+  "order": 11,
+  "slug": "izmir",
+  "name": "Refuel Bucket İzmir",
+  "country": "TR",
+  "isMain": false,
+  "hasDetailPage": false,
+  "streetAddress": "İzmir",
+  "postalCode": "",
+  "addressLocality": "İzmir",
+  "addressRegion": "İzmir",
+  "addressCountry": "TR",
+  "geo": null,
+  "telephone": null,
+  "email": null,
+  "openingHours": [],
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Refuel+Bucket+%C4%B0zmir",
+  "googleMapsEmbed": null,
+  "areaServed": []
+}

@@ -1,0 +1,26 @@
+{
+  "order": 85,
+  "category": "vorspeisen",
+  "name": {
+    "de": "Näturlich Box",
+    "en": "Näturlich Box",
+    "tr": "Näturlich Box"
+  },
+  "description": {
+    "de": "Beschreibung folgt.",
+    "en": "Description coming soon.",
+    "tr": "Açıklama yakında."
+  },
+  "price": 4.9,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "vorspeisen/naeturlich-box.webp",
+  "imageAlt": {
+    "de": "Näturlich Box",
+    "en": "Näturlich Box",
+    "tr": "Näturlich Box"
+  }
+}

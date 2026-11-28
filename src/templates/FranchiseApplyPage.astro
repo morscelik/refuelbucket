@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHeader from '../components/PageHeader.astro';
+import EnquiryForm, { type Field } from '../components/EnquiryForm.astro';
+
+import { useTranslations } from '../i18n/ui';
+import { path, type Lang } from '../i18n/routes';
+import { site } from '../data/site';
+import { breadcrumbSchema } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const crumbs = [
+  { name: t.nav.home, href: path('home', lang) },
+  { name: t.nav.franchise, href: path('franchise', lang) },
+  { name: t.franchise.subpages.apply, href: path('franchiseApply', lang) },
+];
+
+const fields: Field[] = [
+  { name: 'name', label: t.franchiseApply.fields.name, type: 'text', required: true, autocomplete: 'name' },
+  { name: 'email', label: t.franchiseApply.fields.email, type: 'email', required: true, autocomplete: 'email' },
+  { name: 'phone', label: t.franchiseApply.fields.phone, type: 'tel', autocomplete: 'tel' },
+  { name: 'city', label: t.franchiseApply.fields.city, type: 'text', required: true },
+  {
+    name: 'experience',
+    label: t.franchiseApply.fields.experience,
+    type: 'select',
+    required: true,
+    options: [
+      { value: 'none', label: t.franchiseApply.experienceOptions.none },
+      { value: 'some', label: t.franchiseApply.experienceOptions.some },
+      { value: 'owner', label: t.franchiseApply.experienceOptions.owner },
+    ],
+  },
+  { name: 'capital', label: t.franchiseApply.fields.capital, type: 'text' },
+  { name: 'message', label: t.franchiseApply.fields.message, type: 'textarea', required: true },
+];
+---
+
+<Layout
+  lang={lang}
+  title={t.franchiseApply.metaTitle}
+  description={t.franchiseApply.metaDescription}
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <Breadcrumbs lang={lang} crumbs={crumbs} />
+  <PageHeader title={t.franchiseApply.h1} lead={t.franchiseApply.lead} />
+
+  <div class="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
+    <div class="card p-6 sm:p-8">
+      <h2 class="kicker">{t.franchiseApply.formTitle}</h2>
+      <div class="mt-6">
+        <EnquiryForm
+          lang={lang}
+          formName="franchise"
+          fields={fields}
+          submitLabel={t.franchiseApply.submit}
+          privacyLabel={t.franchiseApply.fields.privacy}
+          privacyNote={t.franchiseApply.privacyNote}
+          fallbackEmail={site.franchiseEmail}
+          fallbackSubject="Franchise"
+        />
+      </div>
+    </div>
+
+    <p class="mt-10 rounded-2xl border border-amber/30 bg-surface-3 p-5 text-sm leading-relaxed text-ink-2">
+      {t.franchise.notAnOffer}
+    </p>
+  </div>
+</Layout>

@@ -1,0 +1,29 @@
+{
+  "order": 61,
+  "category": "nudeln",
+  "name": {
+    "de": "Penne Alfredo",
+    "en": "Penne Alfredo",
+    "tr": "Penne Alfredo"
+  },
+  "description": {
+    "de": "Mit Hähnchen, Pilzen, Parmesan und Alfredo-Sauce zubereitet.",
+    "en": "Made with chicken, mushrooms, parmesan and Alfredo sauce.",
+    "tr": "Tavuk, mantar, parmesan ve Alfredo sos ile hazırlanır."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "nudeln/penne-alfredo.webp",
+  "imageAlt": {
+    "de": "Penne Alfredo",
+    "en": "Penne Alfredo",
+    "tr": "Penne Alfredo"
+  }
+}

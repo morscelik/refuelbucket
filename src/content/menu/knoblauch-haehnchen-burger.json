@@ -1,0 +1,31 @@
+{
+  "order": 13,
+  "category": "burger",
+  "name": {
+    "de": "Knoblauch Hähnchen Burger",
+    "en": "Garlic Chicken Burger",
+    "tr": "Sarımsaklı Tavuk Burger"
+  },
+  "description": {
+    "de": "Hähnchenfleisch mit Knoblauch, karamellisierten Zwiebeln, Käse und Knoblauchsauce.",
+    "en": "Chicken with garlic, caramelised onions, cheese and garlic sauce.",
+    "tr": "Sarımsaklı tavuk, karamelize soğan, peynir ve sarımsak sos."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "milch",
+    "eier",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "burger/knoblauch-haehnchen-burger.webp",
+  "imageAlt": {
+    "de": "Knoblauch Hähnchen Burger",
+    "en": "Garlic Chicken Burger",
+    "tr": "Sarımsaklı Tavuk Burger"
+  }
+}

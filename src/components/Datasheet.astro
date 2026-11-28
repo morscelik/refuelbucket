@@ -1,0 +1,35 @@
+---
+export interface Row {
+  key: string;
+  value: string;
+  /** Renders the value dimmed and italic — used for facts we cannot publish yet. */
+  pending?: boolean;
+  href?: string;
+}
+
+interface Props {
+  rows: Row[];
+  class?: string;
+}
+
+const { rows, class: className = '' } = Astro.props;
+---
+
+<dl class:list={['spec', className]}>
+  {
+    rows.map((row) => (
+      <div class="spec__row">
+        <dt class="spec__key">{row.key}</dt>
+        <dd class:list={['spec__val', row.pending && 'spec__val--pending']}>
+          {row.href ? (
+            <a href={row.href} class="text-amber underline underline-offset-4 hover:text-ink">
+              {row.value}
+            </a>
+          ) : (
+            row.value
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>

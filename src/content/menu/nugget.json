@@ -1,0 +1,30 @@
+{
+  "order": 82,
+  "category": "vorspeisen",
+  "name": {
+    "de": "Nugget (5 Stk.)",
+    "en": "Chicken Nuggets (5 pieces)",
+    "tr": "Nugget (5 adet)"
+  },
+  "description": {
+    "de": "Panierte Hähnchen-Nuggets, 5 Stück.",
+    "en": "Breaded chicken nuggets, 5 pieces.",
+    "tr": "Panelenmiş tavuk nugget, 5 adet."
+  },
+  "price": 4.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "vorspeisen/nugget.webp",
+  "imageAlt": {
+    "de": "Nugget (5 Stk.)",
+    "en": "Chicken Nuggets (5 pieces)",
+    "tr": "Nugget (5 adet)"
+  }
+}

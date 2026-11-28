@@ -1,0 +1,29 @@
+{
+  "order": 33,
+  "category": "wraps",
+  "name": {
+    "de": "Wrap Fishburger Style mit Pommes",
+    "en": "Fish Burger-Style Wrap with Fries",
+    "tr": "Balık Burger Tarzı Wrap ve Patates"
+  },
+  "description": {
+    "de": "Knuspriges Fischfilet im Tortilla, mit Pommes.",
+    "en": "Crispy fish fillet in a tortilla, with fries.",
+    "tr": "Çıtır balık fileto tortillada, patates kızartmasıyla."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "fische",
+    "eier",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [],
+  "image": "wraps/wrap-fishburger-style.webp",
+  "imageAlt": {
+    "de": "Wrap Fishburger Style mit Pommes",
+    "en": "Fish Burger-Style Wrap with Fries",
+    "tr": "Balık Burger Tarzı Wrap ve Patates"
+  }
+}

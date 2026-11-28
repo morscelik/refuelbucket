@@ -1,0 +1,41 @@
+---
+import { useTranslations } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+import type { Crumb } from '../utils/schema';
+
+interface Props {
+  lang: Lang;
+  crumbs: Crumb[];
+}
+
+const { lang, crumbs } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<nav aria-label={t.nav.breadcrumb} class="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem] uppercase tracking-[0.14em] text-ink-3">
+    {
+      crumbs.map((crumb, index) => {
+        const isLast = index === crumbs.length - 1;
+        return (
+          <li class:list={['flex min-w-0 items-center gap-2', isLast && 'basis-full sm:basis-auto']}>
+            {index > 0 && (
+              <span aria-hidden="true" class="shrink-0 text-line-strong">
+                /
+              </span>
+            )}
+            {isLast ? (
+              <span aria-current="page" class="truncate text-amber">
+                {crumb.name}
+              </span>
+            ) : (
+              <a href={crumb.href} class="shrink-0 transition-colors hover:text-ink">
+                {crumb.name}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

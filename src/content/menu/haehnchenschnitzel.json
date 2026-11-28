@@ -1,0 +1,30 @@
+{
+  "order": 53,
+  "category": "knuspriges-haehnchen",
+  "name": {
+    "de": "Hähnchenschnitzel mit Pommes und Salat",
+    "en": "Chicken Schnitzel with Fries and Salad",
+    "tr": "Patates ve Salatalı Tavuk Şnitzel"
+  },
+  "description": {
+    "de": "Knusprig gebratenes Hähnchenschnitzel mit Pommes und Salat.",
+    "en": "Crispy fried chicken schnitzel with fries and salad.",
+    "tr": "Çıtır kızartılmış tavuk şnitzel, patates ve salatayla."
+  },
+  "price": 9.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "knuspriges-haehnchen/haehnchenschnitzel.webp",
+  "imageAlt": {
+    "de": "Hähnchenschnitzel mit Pommes und Salat",
+    "en": "Chicken Schnitzel with Fries and Salad",
+    "tr": "Patates ve Salatalı Tavuk Şnitzel"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "order": 45,
+  "category": "pfannen-gerichte",
+  "name": {
+    "de": "Süß-Scharfes Hähnchen",
+    "en": "Sweet & Spicy Chicken",
+    "tr": "Tatlı-Acı Tavuk"
+  },
+  "description": {
+    "de": "Hähnchenpfanne in süß-scharfer Glasur.",
+    "en": "Pan-fried chicken in a sweet-and-spicy glaze.",
+    "tr": "Tatlı-acı sos ile tava tavuğu."
+  },
+  "price": 13.9,
+  "allergens": [
+    "sojabohnen",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal",
+    "scharf"
+  ],
+  "image": "pfannen-gerichte/suess-scharfes-haehnchen.webp",
+  "imageAlt": {
+    "de": "Süß-Scharfes Hähnchen",
+    "en": "Sweet & Spicy Chicken",
+    "tr": "Tatlı-Acı Tavuk"
+  }
+}

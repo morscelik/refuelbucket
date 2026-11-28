@@ -1,0 +1,26 @@
+{
+  "order": 101,
+  "category": "getraenke",
+  "name": {
+    "de": "Softgetränk",
+    "en": "Soft Drink",
+    "tr": "Meşrubat"
+  },
+  "description": {
+    "de": "Cola, Fanta, Sprite, Eistee oder Apfelschorle.",
+    "en": "Cola, Fanta, Sprite, iced tea or apple spritzer.",
+    "tr": "Cola, Fanta, Sprite, buzlu çay veya elma sodası."
+  },
+  "price": 3,
+  "allergens": [],
+  "allergensVerified": false,
+  "labels": [
+    "vegan"
+  ],
+  "image": "getraenke/softgetraenke.webp",
+  "imageAlt": {
+    "de": "Softgetränk",
+    "en": "Soft Drink",
+    "tr": "Meşrubat"
+  }
+}

@@ -1,0 +1,68 @@
+---
+import type { Lang } from '../i18n/routes';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+
+const labels: Record<Lang, string> = {
+  de: 'Nach oben scrollen',
+  en: 'Scroll to top',
+  tr: 'Yukarı kaydır',
+};
+---
+
+<div class="scroll-top fixed bottom-6 right-6 z-50" id="scroll-top">
+  <button type="button" class="group flex h-14 w-14 items-center justify-center rounded-full border border-line-strong bg-surface-2 text-ink shadow-lg transition-all duration-300 hover:border-amber hover:text-amber hover:-translate-y-0.5" aria-label={labels[lang]}>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+</div>
+
+<style>
+  .scroll-top {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+
+  .scroll-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-top {
+      transition: opacity 0.2s linear, visibility 0.2s;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const wrapper = document.getElementById('scroll-top');
+  const button = wrapper?.querySelector('button');
+
+  if (wrapper && button) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SHOW_AFTER = 600;
+
+    const updateVisibility = () => {
+      wrapper.classList.toggle('is-visible', window.scrollY > SHOW_AFTER);
+    };
+
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    updateVisibility();
+
+    button.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+</script>

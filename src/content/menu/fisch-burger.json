@@ -1,0 +1,29 @@
+{
+  "order": 17,
+  "category": "burger",
+  "name": {
+    "de": "Fisch Burger",
+    "en": "Fish Burger",
+    "tr": "Balık Burger"
+  },
+  "description": {
+    "de": "Knuspriges Fischfilet, Salat, Tomate und Sauce im Brötchen.",
+    "en": "Crispy fish fillet, lettuce, tomato and sauce in a bun.",
+    "tr": "Çıtır balık fileto, marul, domates ve sosla ekmekte."
+  },
+  "price": 10.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "fische",
+    "eier",
+    "senf"
+  ],
+  "allergensVerified": false,
+  "labels": [],
+  "image": "burger/fisch-burger.webp",
+  "imageAlt": {
+    "de": "Fisch Burger",
+    "en": "Fish Burger",
+    "tr": "Balık Burger"
+  }
+}

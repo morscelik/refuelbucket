@@ -1,0 +1,30 @@
+{
+  "order": 52,
+  "category": "knuspriges-haehnchen",
+  "name": {
+    "de": "Wasabi Knuspriges Hähnchen (200 g) mit Pommes",
+    "en": "Wasabi Crispy Chicken (200 g) with Fries",
+    "tr": "Wasabili Çıtır Tavuk (200 g) ve Patates"
+  },
+  "description": {
+    "de": "200 g knusprig paniertes Hähnchen mit Wasabi-Sauce und Pommes.",
+    "en": "200 g crispy breaded chicken with wasabi sauce and fries.",
+    "tr": "200 g çıtır panelenmiş tavuk, wasabi sos ve patates kızartmasıyla."
+  },
+  "price": 10.9,
+  "allergens": [
+    "glutenhaltiges-getreide",
+    "eier",
+    "milch"
+  ],
+  "allergensVerified": false,
+  "labels": [
+    "halal"
+  ],
+  "image": "knuspriges-haehnchen/wasabi-knuspriges-haehnchen.webp",
+  "imageAlt": {
+    "de": "Wasabi Knuspriges Hähnchen (200 g) mit Pommes",
+    "en": "Wasabi Crispy Chicken (200 g) with Fries",
+    "tr": "Wasabili Çıtır Tavuk (200 g) ve Patates"
+  }
+}

@@ -1,0 +1,219 @@
+---
+import { useTranslations } from '../i18n/ui';
+import { deOnlyRoutes, path, type Lang } from '../i18n/routes';
+import { site } from '../data/site';
+
+export interface Field {
+  name: string;
+  label: string;
+  type: 'text' | 'email' | 'tel' | 'textarea' | 'select';
+  required?: boolean;
+  options?: Array<{ value: string; label: string }>;
+  autocomplete?: string;
+}
+
+interface Props {
+  lang: Lang;
+  formName: string;
+  fields: Field[];
+  submitLabel: string;
+  privacyLabel: string;
+  privacyNote: string;
+  /** Address used for the fallback while no endpoint is configured. */
+  fallbackEmail: string;
+  fallbackSubject: string;
+}
+
+const {
+  lang,
+  formName,
+  fields,
+  submitLabel,
+  privacyLabel,
+  privacyNote,
+  fallbackEmail,
+  fallbackSubject,
+} = Astro.props;
+
+const t = useTranslations(lang);
+const endpoint = site.formEndpoint;
+const inputClass =
+  'w-full border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:border-amber focus:outline-none aria-[invalid=true]:border-amber';
+---
+
+{
+  endpoint ? (
+    <form
+      method="post"
+      action={endpoint}
+      novalidate
+      data-enquiry-form
+      data-error-required={t.form.errorRequired}
+      data-error-email={t.form.errorEmail}
+      data-error-privacy={t.form.errorPrivacy}
+    >
+      <input type="hidden" name="_form" value={formName} />
+      <input type="hidden" name="_redirect" value={path('thanks', lang)} />
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        {fields.map((field) => {
+          const id = `${formName}-${field.name}`;
+          const errorId = `${id}-error`;
+          const wide = field.type === 'textarea';
+          return (
+            <div class:list={[wide && 'sm:col-span-2']}>
+              <label for={id} class="block text-xs uppercase tracking-widest text-ink-3">
+                {field.label}
+                {!field.required && <span class="ml-2 normal-case tracking-normal">({t.form.optional})</span>}
+              </label>
+
+              {field.type === 'textarea' ? (
+                <textarea
+                  id={id}
+                  name={field.name}
+                  rows="5"
+                  required={field.required}
+                  aria-describedby={errorId}
+                  class:list={['mt-2', inputClass]}
+                />
+              ) : field.type === 'select' ? (
+                <select
+                  id={id}
+                  name={field.name}
+                  required={field.required}
+                  aria-describedby={errorId}
+                  class:list={['mt-2', inputClass]}
+                >
+                  {field.options?.map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  id={id}
+                  name={field.name}
+                  type={field.type}
+                  required={field.required}
+                  autocomplete={field.autocomplete}
+                  aria-describedby={errorId}
+                  class:list={['mt-2', inputClass]}
+                />
+              )}
+
+              <p id={errorId} class="mt-1.5 hidden text-xs text-red" data-field-error />
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="mt-6 border-t border-line pt-5">
+        <label class="flex items-start gap-3 text-xs leading-relaxed text-ink-2">
+          <input
+            type="checkbox"
+            name="privacy"
+            required
+            id={`${formName}-privacy`}
+            aria-describedby={`${formName}-privacy-error`}
+            class="mt-0.5 h-4 w-4 shrink-0 accent-amber"
+          />
+          <span>{privacyLabel}</span>
+        </label>
+        <p id={`${formName}-privacy-error`} class="mt-1.5 hidden text-xs text-red" data-field-error />
+
+        <p class="mt-4 max-w-[66ch] text-xs leading-relaxed text-ink-3">
+          {privacyNote}{' '}
+          <a href={deOnlyRoutes.datenschutz} class="underline underline-offset-4 hover:text-red">
+            {t.cookie.privacyLink}
+          </a>
+        </p>
+
+        <button type="submit" class="btn btn--primary mt-6">
+          {submitLabel}
+        </button>
+      </div>
+    </form>
+  ) : (
+    <div class="card p-6">
+      <p class="max-w-[66ch] text-xs leading-relaxed text-ink-2">{t.form.notConfigured}</p>
+      <div class="mt-5 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
+        <a
+          href={`mailto:${fallbackEmail}?subject=${encodeURIComponent(fallbackSubject)}`}
+          class="btn btn--primary normal-case"
+        >
+          {fallbackEmail}
+        </a>
+        <a href={`tel:${site.phoneHref}`} class="btn btn--ghost">
+          {site.phone}
+        </a>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach((form) => {
+    const messages = {
+      required: form.dataset.errorRequired ?? '',
+      email: form.dataset.errorEmail ?? '',
+      privacy: form.dataset.errorPrivacy ?? '',
+    };
+
+    const errorFor = (field: HTMLElement) => {
+      const id = field.getAttribute('aria-describedby');
+      return id ? document.getElementById(id) : null;
+    };
+
+    const setError = (field: HTMLElement, message: string | null) => {
+      const target = errorFor(field);
+      if (message) {
+        field.setAttribute('aria-invalid', 'true');
+        if (target) {
+          target.textContent = message;
+          target.classList.remove('hidden');
+        }
+      } else {
+        field.removeAttribute('aria-invalid');
+        if (target) {
+          target.textContent = '';
+          target.classList.add('hidden');
+        }
+      }
+    };
+
+    const validate = (field: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
+      if (field.type === 'checkbox') {
+        const ok = (field as HTMLInputElement).checked;
+        setError(field, ok ? null : messages.privacy);
+        return ok;
+      }
+      if (field.required && !field.value.trim()) {
+        setError(field, messages.required);
+        return false;
+      }
+      if (field.type === 'email' && field.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
+        setError(field, messages.email);
+        return false;
+      }
+      setError(field, null);
+      return true;
+    };
+
+    const fields = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+        'input, textarea, select',
+      ),
+    ).filter((field) => field.type !== 'hidden');
+
+    fields.forEach((field) => {
+      field.addEventListener('blur', () => validate(field));
+    });
+
+    form.addEventListener('submit', (event) => {
+      const results = fields.map(validate);
+      if (results.includes(false)) {
+        event.preventDefault();
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      }
+    });
+  });
+</script>

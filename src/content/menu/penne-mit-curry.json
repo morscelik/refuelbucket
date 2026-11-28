@@ -1,0 +1,26 @@
+{
+  "order": 62,
+  "category": "nudeln",
+  "name": {
+    "de": "Penne mit Curry",
+    "en": "Penne with Curry",
+    "tr": "Köri Soslu Penne"
+  },
+  "description": {
+    "de": "Mit Currysauce, Gewürzen, frischem Koriander und Knoblauch.",
+    "en": "With curry sauce, spices, fresh coriander and garlic.",
+    "tr": "Köri sos, baharatlar, taze kişniş ve sarımsakla."
+  },
+  "price": 8.9,
+  "allergens": [
+    "glutenhaltiges-getreide"
+  ],
+  "allergensVerified": false,
+  "labels": [],
+  "image": "nudeln/penne-mit-curry.webp",
+  "imageAlt": {
+    "de": "Penne mit Curry",
+    "en": "Penne with Curry",
+    "tr": "Köri Soslu Penne"
+  }
+}
