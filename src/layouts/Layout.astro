@@ -32,6 +32,13 @@ interface Props {
   lang: Lang;
   ogImage?: string;
   ogImageAlt?: string;
+  /**
+   * Real pixel size of `ogImage`. Facebook and LinkedIn lay the card out
+   * from these numbers before the image loads, so a value that does not
+   * match the file makes them reserve the wrong box and crop the picture.
+   */
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   relCanonical?: string;
   pageType?: 'website' | 'article';
   publishedDate?: string;
@@ -61,6 +68,8 @@ const {
   lang,
   ogImage = '/og/default.jpg',
   ogImageAlt,
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
   relCanonical,
   pageType = 'website',
   publishedDate,
@@ -145,8 +154,8 @@ const globalSchemas = [
     <meta property="og:description" content={description} />
     <meta property="og:image" content={absolute(ogImage)} />
     <meta property="og:image:alt" content={ogImageAlt ?? title} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
     <meta property="og:locale" content={t.meta.locale} />
     <meta property="og:site_name" content={site.name} />
 
