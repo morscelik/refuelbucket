@@ -11,7 +11,7 @@ export const site = {
   url: 'https://refuelbucket.de',
   themeColor: '#ca3526',
 
-  legalName: 'Refuel Bucket',
+  legalName: 'Kova Europa',
   legalForm: 'GmbH',
   representative: 'Mikail Akar',
   registerCourt: '[Registergericht bitte ergänzen]',
@@ -20,13 +20,13 @@ export const site = {
   chamber: '[Zuständige IHK bitte ergänzen]',
   foodAuthority: '[Zuständige Lebensmittelüberwachungsbehörde bitte ergänzen]',
 
-  phone: '+49 611 1234567',
-  phoneHref: '+496111234567',
+  phone: '+49 177 8225196',
+  phoneHref: '+491778225196',
   email: 'refuel@refuelbucket.com',
 
   // Confirmed WhatsApp-capable; same number as `phone`. Enables the
   // floating WhatsApp button (`WhatsAppButton.astro`).
-  whatsapp: '496111234567' as string | null,
+  whatsapp: '491778225196' as string | null,
   franchiseEmail: 'franchise@refuelbucket.de',
   careersEmail: 'jobs@refuelbucket.de',
 
