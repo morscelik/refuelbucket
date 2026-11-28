@@ -2,9 +2,7 @@
 import LegalPage from '../templates/LegalPage.astro';
 import { site } from '../data/site';
 import { deOnlyRoutes } from '../i18n/routes';
-import { getMainLocation } from '../utils/content';
 
-const main = (await getMainLocation()).data;
 ---
 
 {/*
@@ -25,7 +23,7 @@ const main = (await getMainLocation()).data;
   <p>
     Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br />
     <strong>{`${site.legalName} ${site.legalForm}`}</strong><br />
-    {main.streetAddress}, {`${main.postalCode} ${main.addressLocality}`}<br />
+    {site.legalAddress.streetAddress}, {`${site.legalAddress.postalCode} ${site.legalAddress.addressLocality}`}<br />
     E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />
     Telefon: <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
   </p>

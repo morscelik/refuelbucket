@@ -2,9 +2,7 @@
 import LegalPage from '../templates/LegalPage.astro';
 import { site } from '../data/site';
 import { deOnlyRoutes } from '../i18n/routes';
-import { getMainLocation } from '../utils/content';
 
-const main = (await getMainLocation()).data;
 ---
 
 {/*
@@ -19,15 +17,15 @@ const main = (await getMainLocation()).data;
 <LegalPage
   title="Impressum"
   basis="Angaben gemäß § 5 DDG"
-  description="Impressum von Refuel Bucket, Äppelallee 69, 65203 Wiesbaden — Anbieterkennzeichnung nach § 5 DDG."
+  description="Impressum von Refuel Bucket, Bahnhofsplatz 3, 65189 Wiesbaden — Anbieterkennzeichnung nach § 5 DDG."
   pagePath={deOnlyRoutes.impressum}
   updated="2026-08-15"
 >
   <h2>Diensteanbieter</h2>
   <p>
     <strong>{`${site.legalName} ${site.legalForm}`}</strong><br />
-    {main.streetAddress}<br />
-    {`${main.postalCode} ${main.addressLocality}`}<br />
+    {site.legalAddress.streetAddress}<br />
+    {`${site.legalAddress.postalCode} ${site.legalAddress.addressLocality}`}<br />
     Deutschland
   </p>
 

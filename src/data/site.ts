@@ -11,14 +11,26 @@ export const site = {
   url: 'https://refuelbucket.de',
   themeColor: '#ca3526',
 
-  legalName: 'Kova Europa',
+  legalName: 'Mein Wilhelm',
   legalForm: 'GmbH',
-  representative: 'Mikail Akar',
-  registerCourt: '[Registergericht bitte ergänzen]',
-  registerNumber: '[Registernummer bitte ergänzen]',
+  representative: 'Hasan Altuntaç',
+  registerCourt: 'Amtsgericht Wiesbaden',
+  registerNumber: 'HRB 36342',
   vatId: '[USt-IdNr. bitte ergänzen]',
   chamber: '[Zuständige IHK bitte ergänzen]',
   foodAuthority: '[Zuständige Lebensmittelüberwachungsbehörde bitte ergänzen]',
+
+  /**
+   * Registered business address from the Handelsregister (HRB 36342).
+   * Deliberately separate from `address` below, which is the Biebrich
+   * restaurant. The Impressum must name where the company is established,
+   * not where a branch happens to trade.
+   */
+  legalAddress: {
+    streetAddress: 'Bahnhofsplatz 3',
+    postalCode: '65189',
+    addressLocality: 'Wiesbaden',
+  },
 
   phone: '+49 177 8225196',
   phoneHref: '+491778225196',
