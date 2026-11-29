@@ -11,24 +11,38 @@ export const site = {
   url: 'https://refuelbucket.de',
   themeColor: '#ca3526',
 
-  legalName: 'Mein Wilhelm',
+  legalName: 'Kova Europa',
   legalForm: 'GmbH',
-  representative: 'Hasan Altuntaç',
+  representative: 'Erdal Yunay',
   registerCourt: 'Amtsgericht Wiesbaden',
-  registerNumber: 'HRB 36342',
-  vatId: '[USt-IdNr. bitte ergänzen]',
-  chamber: '[Zuständige IHK bitte ergänzen]',
-  foodAuthority: '[Zuständige Lebensmittelüberwachungsbehörde bitte ergänzen]',
+  registerNumber: 'HRB 35305',
+  /**
+   * A USt-IdNr. is a DE + 9 digits number from the BZSt. The company has a
+   * Steuernummer (Finanzamt Wiesbaden) but that is a different thing and
+   * must not be published here. § 5 Abs. 1 Nr. 6 DDG only asks for the
+   * USt-IdNr. "soweit vorhanden", so while this is null the Impressum
+   * leaves the section out rather than showing an empty heading.
+   */
+  vatId: null as string | null,
+
+  /** Compulsory IHK membership follows from § 2 IHKG: a GmbH entered in the
+   *  Handelsregister and seated in Wiesbaden belongs to IHK Wiesbaden. */
+  chamber: 'IHK Wiesbaden',
+
+  /** Wiesbaden is kreisfrei, so food supervision sits with the city itself —
+   *  the same authority that took the Gewerbeanmeldung. */
+  foodAuthority: 'Landeshauptstadt Wiesbaden',
 
   /**
-   * Registered business address from the Handelsregister (HRB 36342).
-   * Deliberately separate from `address` below, which is the Biebrich
-   * restaurant. The Impressum must name where the company is established,
-   * not where a branch happens to trade.
+   * Registered seat of the operating company (Gewerbeanmeldung GewA 1,
+   * Stadt Wiesbaden; Finanzamt Wiesbaden correspondence). It happens to
+   * match the Biebrich restaurant today, but it is a separate fact: the
+   * Impressum must name where the company is established, which would not
+   * follow `address` below if the main branch ever moved.
    */
   legalAddress: {
-    streetAddress: 'Bahnhofsplatz 3',
-    postalCode: '65189',
+    streetAddress: 'Äppelallee 69',
+    postalCode: '65203',
     addressLocality: 'Wiesbaden',
   },
 

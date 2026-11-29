@@ -17,7 +17,7 @@ import { deOnlyRoutes } from '../i18n/routes';
 <LegalPage
   title="Impressum"
   basis="Angaben gemäß § 5 DDG"
-  description="Impressum von Refuel Bucket, Bahnhofsplatz 3, 65189 Wiesbaden — Anbieterkennzeichnung nach § 5 DDG."
+  description="Impressum von Refuel Bucket, Äppelallee 69, 65203 Wiesbaden — Anbieterkennzeichnung nach § 5 DDG."
   pagePath={deOnlyRoutes.impressum}
   updated="2026-08-15"
 >
@@ -44,11 +44,18 @@ import { deOnlyRoutes } from '../i18n/routes';
     Registernummer: {site.registerNumber}
   </p>
 
-  <h2>Umsatzsteuer-Identifikationsnummer</h2>
-  <p>
-    Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
-    {site.vatId}
-  </p>
+  {
+    site.vatId && (
+      <Fragment>
+        <h2>Umsatzsteuer-Identifikationsnummer</h2>
+        <p>
+          Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:
+          <br />
+          {site.vatId}
+        </p>
+      </Fragment>
+    )
+  }
 
   <h2>Zuständige Kammer</h2>
   <p>{site.chamber}</p>
