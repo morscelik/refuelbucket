@@ -13,7 +13,14 @@ export const site = {
 
   legalName: 'Kova Europa',
   legalForm: 'GmbH',
-  representative: 'Erdal Yunay',
+  /**
+   * Must match the Geschäftsführer currently entered in the
+   * Handelsregister (HRB 35305). The Gewerbeanmeldung on file is from
+   * January 2025 and still named Erdal Yunay as sole representative; the
+   * operator confirmed Mikail Akar is the current one. Re-check against
+   * handelsregister.de whenever the register changes.
+   */
+  representative: 'Mikail Akar',
   registerCourt: 'Amtsgericht Wiesbaden',
   registerNumber: 'HRB 35305',
   /**
