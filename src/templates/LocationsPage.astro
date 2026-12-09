@@ -18,7 +18,6 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const locations = await getLocations();
 const german = locations.filter((entry) => entry.data.country === 'DE');
-const turkish = locations.filter((entry) => entry.data.country === 'TR');
 
 const crumbs = [
   { name: t.nav.home, href: path('home', lang) },
@@ -97,7 +96,7 @@ function hourRows(entry: (typeof locations)[number]) {
                   </a>
                 )}
                 <a
-                  href={entry.data.googleMapsUrl}
+                  href={entry.data.googleBusinessUrl ?? entry.data.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn--ghost"
@@ -109,19 +108,6 @@ function hourRows(entry: (typeof locations)[number]) {
           ))
         }
       </div>
-    </section>
-
-    <section class="mt-16">
-      <h2 class="kicker">{t.locations.inTurkey}</h2>
-      <ul class="mt-6 grid gap-4 sm:grid-cols-3">
-        {
-          turkish.map((entry) => (
-            <li class="card p-5">
-              <p class="font-display text-lg font-bold text-ink">{entry.data.name}</p>
-            </li>
-          ))
-        }
-      </ul>
     </section>
   </div>
 </Layout>

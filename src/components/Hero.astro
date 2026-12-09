@@ -6,12 +6,12 @@
  * the images alone: full brightness, no gradient, no text over them.
  */
 import { Image } from 'astro:assets';
-import heroPhoto from '../assets/scene/slider-1.png';
-import heroPhotoMobile from '../assets/scene/slider-1-mobile.png';
+import heroPhoto from '../assets/scene/slider-1.webp';
+import heroPhotoMobile from '../assets/scene/slider-1-mobile.webp';
 import heroSlide2 from '../assets/scene/slider-2.webp';
-import heroSlide2Mobile from '../assets/scene/slider-2-mobile.png';
+import heroSlide2Mobile from '../assets/scene/slider-2-mobile.webp';
 import heroSlide3 from '../assets/scene/slider-3.webp';
-import heroSlide3Mobile from '../assets/scene/slider-3-mobile.png';
+import heroSlide3Mobile from '../assets/scene/slider-3-mobile.webp';
 import { useTranslations } from '../i18n/ui';
 import { path, type Lang } from '../i18n/routes';
 
@@ -24,8 +24,8 @@ const t = useTranslations(lang);
 const [line1, line2] = t.home.h1.split('\n');
 
 const campaignSlides = [
-  { desktop: heroSlide2, mobile: heroSlide2Mobile },
-  { desktop: heroSlide3, mobile: heroSlide3Mobile },
+  { desktop: heroSlide2, mobile: heroSlide2Mobile, alt: t.home.imageAlt.wingsOffer },
+  { desktop: heroSlide3, mobile: heroSlide3Mobile, alt: t.home.imageAlt.naturlichBox },
 ];
 ---
 
@@ -33,7 +33,7 @@ const campaignSlides = [
   <div class="hero__slide hero__slide--1 absolute inset-0 flex items-end md:items-center">
     <Image
       src={heroPhoto}
-      alt=""
+      alt={t.home.imageAlt.counter}
       width={1920}
       height={1080}
       widths={[768, 1200, 1920]}
@@ -45,7 +45,7 @@ const campaignSlides = [
     />
     <Image
       src={heroPhotoMobile}
-      alt=""
+      alt={t.home.imageAlt.counter}
       widths={[400, 600, 750]}
       sizes="100vw"
       format="webp"
@@ -70,7 +70,7 @@ const campaignSlides = [
         </p>
 
         <div class="mt-10 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
-          <a href="#bestellen" class="btn btn--primary">{t.home.ctaOrder}</a>
+          <a href="#bestellen" data-order-open class="btn btn--primary">{t.home.ctaOrder}</a>
           <a href={path('menu', lang)} class="btn btn--ghost">{t.home.ctaMenu}</a>
         </div>
 
@@ -89,11 +89,11 @@ const campaignSlides = [
   </div>
 
   {
-    campaignSlides.map(({ desktop, mobile }, i) => (
+    campaignSlides.map(({ desktop, mobile, alt }, i) => (
       <div class={`hero__slide hero__slide--${i + 2} absolute inset-0`}>
         <Image
           src={desktop}
-          alt=""
+          alt={alt}
           width={1920}
           height={1080}
           widths={[768, 1280, 1920]}
@@ -104,7 +104,7 @@ const campaignSlides = [
         />
         <Image
           src={mobile}
-          alt=""
+          alt={alt}
           widths={[400, 600, 750]}
           sizes="100vw"
           format="webp"

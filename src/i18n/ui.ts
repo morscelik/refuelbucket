@@ -88,14 +88,13 @@ const de = {
       },
       {
         title: 'Allergene deklariert',
-        body: 'Für jedes Gericht sind die 14 kennzeichnungspflichtigen Allergene in der Karte hinterlegt und filterbar.',
+        body: 'Die Karte nennt die Allergene je Gericht und lässt sich nach allen 14 kennzeichnungspflichtigen Allergenen filtern. Die Angaben werden derzeit gegen die Rezepturen geprüft.',
       },
     ],
     orderKicker: 'Bestellen',
     orderTitle: 'Liefern lassen oder abholen',
     orderLead:
       'Wir liefern über die Plattformen unten. Zur Abholung rufen Sie am besten direkt in der Filiale an.',
-    orderCall: 'Abholung telefonisch bestellen',
     locationsKicker: 'Standorte',
     locationsTitle1: 'Unsere',
     locationsTitle2: 'Standorte',
@@ -114,6 +113,14 @@ const de = {
       'Angefangen in der Türkei und mittlerweile mit zwei Filialen in Wiesbaden, bringen wir unsere Leidenschaft für das perfekte knusprige Hähnchen direkt zu Ihnen. Unser Geheimnis? Keine Kompromisse bei der Qualität.',
     storyBullets: ['Täglich frische Zutaten', 'Hausgemachte Saucen & Marinaden', 'Zertifizierte Halal-Qualität'],
     storySignature: 'Ihr Refuel Bucket Team',
+    imageAlt: {
+      counter: 'Theke von Refuel Bucket mit beleuchteter Menütafel und Getränkekühlschränken',
+      wingsOffer:
+        'Aktion Wings Classic: Chicken Wings und Kartoffelspalten im Refuel-Bucket-Becher, 6 Stück für 7,90 € statt 10,90 €',
+      naturlichBox: 'Näturlich Box für 4,90 €: knusprige Hähnchenstreifen und Kartoffelspalten in der Refuel-Bucket-Box',
+      burgerMeal: 'Crispy-Chicken-Burger mit Käse, Tomate und Salat, dazu Pommes im Refuel-Bucket-Becher und eine Cola',
+      chickenBucket: 'Knusprig frittierte Hähnchenteile und Kartoffelspalten im Refuel-Bucket-Becher auf einem Holzbrett',
+    },
     contactKicker: '✉️ Schreiben Sie uns',
     contactTitle1: 'Nehmen Sie ',
     contactTitle2: 'Kontakt auf',
@@ -123,9 +130,9 @@ const de = {
   menu: {
     metaTitle: 'Menü | Refuel Bucket Wiesbaden — Preise & Allergene',
     metaDescription:
-      'Die vollständige Karte von Refuel Bucket Wiesbaden: Burger, Hähnchen, Pfannen-Gerichte, Nudeln, Wraps, Salate — Preise inkl. MwSt., alle Allergene angegeben.',
+      'Die vollständige Karte von Refuel Bucket Wiesbaden: Burger, Hähnchen, Pfannen-Gerichte, Nudeln, Wraps, Salate — Preise inkl. MwSt., Allergene je Gericht.',
     h1: 'Menü',
-    lead: 'Alle Preise sind Endpreise inklusive Mehrwertsteuer. Für jedes Gericht sind die kennzeichnungspflichtigen Allergene angegeben.',
+    lead: 'Alle Preise sind Endpreise inklusive Mehrwertsteuer. Allergenangaben finden Sie bei jedem Gericht.',
     answerQuestion: 'Was gibt es bei Refuel Bucket?',
     answerBody:
       'Refuel Bucket in Wiesbaden bietet Burger, Knuspriges Hähnchen, Pfannen-Gerichte, Nudeln, Wraps, Salate, Vorspeisen, Soßen und Getränke. Es gibt vegane und vegetarische Optionen, und die Preise liegen zwischen 0,50 € und 17,90 €.',
@@ -173,16 +180,15 @@ const de = {
   },
 
   locations: {
-    metaTitle: 'Standorte | Refuel Bucket in Wiesbaden und İzmir',
+    metaTitle: 'Standorte | Refuel Bucket Wiesbaden-Biebrich und Lili',
     metaDescription:
-      'Alle Refuel Bucket Standorte: unsere zwei Filialen in Wiesbaden (Biebrich und Lili) mit Öffnungszeiten und Anfahrt, dazu die Filialen in İzmir.',
+      'Refuel Bucket in Wiesbaden: unsere zwei Filialen in Biebrich (Äppelallee 69) und im Lili am Hauptbahnhof — mit Adressen, Öffnungszeiten und Anfahrt.',
     h1: 'Standorte',
-    lead: 'Unsere zwei Filialen in Wiesbaden und die Standorte in İzmir, wo die Marke gestartet ist.',
+    lead: 'Unsere zwei Filialen in Wiesbaden: in Biebrich und im Einkaufszentrum Lili am Hauptbahnhof.',
     answerQuestion: 'Wo ist Refuel Bucket in Wiesbaden?',
     answerBody:
       'Refuel Bucket hat zwei Filialen in Wiesbaden: Äppelallee 69 in Wiesbaden-Biebrich und im Einkaufszentrum Lili direkt am Hauptbahnhof (Bahnhofsplatz 3). Beide sind Montag bis Samstag von 10:30 bis 21:00 Uhr geöffnet, sonntags geschlossen.',
     inGermany: 'Deutschland',
-    inTurkey: 'Türkei',
     address: 'Adresse',
     phone: 'Telefon',
     email: 'E-Mail',
@@ -193,6 +199,7 @@ const de = {
     detail: 'Zur Filiale',
     mainBranch: 'Hauptfiliale',
     orderHere: 'Hier bestellen',
+    writeReview: 'Bewertung schreiben',
     days: {
       monday: 'Montag',
       tuesday: 'Dienstag',
@@ -473,6 +480,15 @@ const de = {
     accessibility: 'Barrierefreiheit',
   },
 
+  order: {
+    title: 'Jetzt bestellen',
+    chooseBranch: 'Bei welcher Filiale möchten Sie bestellen?',
+    changeBranch: 'Andere Filiale wählen',
+    byPhone: 'Telefonisch bestellen & abholen',
+    newTab: '(öffnet in neuem Tab)',
+    close: 'Schließen',
+  },
+
   allergens: {
     'glutenhaltiges-getreide': 'Glutenhaltiges Getreide',
     krebstiere: 'Krebstiere',
@@ -552,14 +568,13 @@ const en: Dict = {
       },
       {
         title: 'Allergens declared',
-        body: 'All 14 declarable allergens are recorded for every dish and can be filtered on the menu page.',
+        body: 'The menu lists allergens per dish and can be filtered by all 14 declarable allergens. The information is currently being checked against our recipes.',
       },
     ],
     orderKicker: 'Order',
     orderTitle: 'Delivery or collection',
     orderLead:
       'We deliver through the platforms below. For collection, calling the branch directly is fastest.',
-    orderCall: 'Call to order for collection',
     locationsKicker: 'Locations',
     locationsTitle1: 'Our',
     locationsTitle2: 'Locations',
@@ -578,6 +593,14 @@ const en: Dict = {
       'Starting in Turkey and now with two branches in Wiesbaden, we bring our passion for the perfect crispy chicken directly to you. Our secret? No compromises on quality.',
     storyBullets: ['Daily fresh ingredients', 'Homemade sauces & marinades', 'Certified Halal quality'],
     storySignature: 'Your Refuel Bucket Team',
+    imageAlt: {
+      counter: 'Refuel Bucket counter with an illuminated menu board and drinks fridges',
+      wingsOffer:
+        'Wings Classic offer: chicken wings and potato wedges in a Refuel Bucket cup, 6 pieces for €7.90 instead of €10.90',
+      naturlichBox: 'Näturlich Box for €4.90: crispy chicken strips and potato wedges in a Refuel Bucket box',
+      burgerMeal: 'Crispy chicken burger with cheese, tomato and lettuce, with fries in a Refuel Bucket cup and a cola',
+      chickenBucket: 'Crispy fried chicken pieces and potato wedges in a Refuel Bucket cup on a wooden board',
+    },
     contactKicker: '✉️ Write to Us',
     contactTitle1: 'Get in ',
     contactTitle2: 'Touch',
@@ -587,9 +610,9 @@ const en: Dict = {
   menu: {
     metaTitle: 'Menu | Refuel Bucket Wiesbaden — Prices & Allergens',
     metaDescription:
-      'The full Refuel Bucket Wiesbaden menu: burgers, crispy chicken, pan dishes, pasta, wraps, salads — prices include VAT, every allergen listed.',
+      'The full Refuel Bucket Wiesbaden menu: burgers, crispy chicken, pan dishes, pasta, wraps, salads — prices include VAT, allergens shown per dish.',
     h1: 'Menu',
-    lead: 'All prices are final prices including VAT. Declarable allergens are listed for every dish.',
+    lead: 'All prices are final prices including VAT. Allergen information is shown with each dish.',
     answerQuestion: 'What does Refuel Bucket serve?',
     answerBody:
       'Refuel Bucket in Wiesbaden serves burgers, crispy chicken, pan dishes, pasta, wraps, salads, starters, sauces and drinks. There are vegan and vegetarian options, and prices run from €0.50 to €17.90.',
@@ -637,16 +660,15 @@ const en: Dict = {
   },
 
   locations: {
-    metaTitle: 'Locations | Refuel Bucket in Wiesbaden and İzmir',
+    metaTitle: 'Locations | Refuel Bucket Wiesbaden-Biebrich and Lili',
     metaDescription:
-      'All Refuel Bucket locations: our two branches in Wiesbaden (Biebrich and Lili) with opening hours and directions, plus the branches in İzmir.',
+      'Refuel Bucket in Wiesbaden: our two branches in Biebrich (Äppelallee 69) and in the Lili centre by the main station — addresses, hours and directions.',
     h1: 'Locations',
-    lead: 'Our two branches in Wiesbaden and the locations in İzmir where the brand started.',
+    lead: 'Our two branches in Wiesbaden: in Biebrich and inside the Lili shopping centre by the main train station.',
     answerQuestion: 'Where is Refuel Bucket in Wiesbaden?',
     answerBody:
       'Refuel Bucket has two branches in Wiesbaden: Äppelallee 69 in Wiesbaden-Biebrich, and inside the Lili shopping centre right at the main train station (Bahnhofsplatz 3). Both are open Monday to Saturday from 10:30 to 21:00 and closed on Sundays.',
     inGermany: 'Germany',
-    inTurkey: 'Türkiye',
     address: 'Address',
     phone: 'Phone',
     email: 'Email',
@@ -657,6 +679,7 @@ const en: Dict = {
     detail: 'View branch',
     mainBranch: 'Main branch',
     orderHere: 'Order here',
+    writeReview: 'Write a review',
     days: {
       monday: 'Monday',
       tuesday: 'Tuesday',
@@ -937,6 +960,15 @@ const en: Dict = {
     accessibility: 'Accessibility',
   },
 
+  order: {
+    title: 'Order now',
+    chooseBranch: 'Which branch would you like to order from?',
+    changeBranch: 'Choose another branch',
+    byPhone: 'Order by phone & collect',
+    newTab: '(opens in a new tab)',
+    close: 'Close',
+  },
+
   allergens: {
     'glutenhaltiges-getreide': 'Cereals containing gluten',
     krebstiere: 'Crustaceans',
@@ -1020,14 +1052,13 @@ const tr: Dict = {
       },
       {
         title: 'Alerjen bildirimi',
-        body: 'Bildirimi zorunlu 14 alerjen her ürün için kayıtlı ve menü sayfasında filtrelenebiliyor.',
+        body: 'Menüde her ürünün alerjenleri yer alıyor ve 14 zorunlu alerjenin tamamına göre filtrelenebiliyor. Bilgiler şu anda reçetelerle karşılaştırılarak doğrulanıyor.',
       },
     ],
     orderKicker: 'Sipariş',
     orderTitle: 'Adrese teslim veya gel-al',
     orderLead:
       'Aşağıdaki platformlar üzerinden teslimat yapıyoruz. Gel-al için şubeyi doğrudan aramak en hızlısı.',
-    orderCall: 'Gel-al için telefonla sipariş',
     locationsKicker: 'Şubeler',
     locationsTitle1: 'Bizi',
     locationsTitle2: 'Bul',
@@ -1046,6 +1077,14 @@ const tr: Dict = {
       'Türkiye\'de başlayan ve şimdi Wiesbaden\'da iki şubeye uzanan yolculuğumuzda, mükemmel çıtır tavuk tutkumuzu doğrudan size getiriyoruz. Sırrımız mı? Kaliteden asla ödün vermemek.',
     storyBullets: ['Günlük taze malzemeler', 'Ev yapımı soslar ve marinasyon', 'Sertifikalı Helal kalite'],
     storySignature: 'Refuel Bucket Ekibiniz',
+    imageAlt: {
+      counter: 'Aydınlatmalı menü panosu ve içecek dolaplarıyla Refuel Bucket tezgâhı',
+      wingsOffer:
+        'Wings Classic kampanyası: Refuel Bucket kovasında tavuk kanatları ve elma dilim patates, 10,90 € yerine 6 adet 7,90 €',
+      naturlichBox: '4,90 € Näturlich Box: Refuel Bucket kutusunda çıtır tavuk şeritleri ve elma dilim patates',
+      burgerMeal: 'Peynir, domates ve marullu çıtır tavuk burger; yanında Refuel Bucket kovasında patates kızartması ve kola',
+      chickenBucket: 'Ahşap tahta üzerinde Refuel Bucket kovasında çıtır kızarmış tavuk parçaları ve elma dilim patates',
+    },
     contactKicker: '✉️ Bize Yazın',
     contactTitle1: 'İletişime ',
     contactTitle2: 'Geçin',
@@ -1055,9 +1094,9 @@ const tr: Dict = {
   menu: {
     metaTitle: 'Menü | Refuel Bucket Wiesbaden — Fiyatlar ve Alerjenler',
     metaDescription:
-      'Refuel Bucket Wiesbaden’ın tam menüsü: burger, çıtır tavuk, tava yemekleri, makarna, wrap, salata — KDV dahil fiyatlar, her gıdada alerjen bilgisi.',
+      'Refuel Bucket Wiesbaden’ın tam menüsü: burger, çıtır tavuk, tava yemekleri, makarna, wrap, salata — KDV dahil fiyatlar ve ürün bazında alerjen bilgisi.',
     h1: 'Menü',
-    lead: 'Tüm fiyatlar KDV dahil nihai fiyatlardır. Her ürün için bildirimi zorunlu alerjenler belirtilmiştir.',
+    lead: 'Tüm fiyatlar KDV dahil nihai fiyatlardır. Alerjen bilgileri her ürünün altında yer alır.',
     answerQuestion: 'Refuel Bucket’ta ne var?',
     answerBody:
       'Wiesbaden’daki Refuel Bucket burger, çıtır tavuk, tava yemekleri, makarna, wrap, salata, başlangıçlar, soslar ve içecekler sunuyor. Vegan ve vejetaryen seçenekler mevcut, fiyatlar 0,50 € ile 17,90 € arasında.',
@@ -1105,16 +1144,15 @@ const tr: Dict = {
   },
 
   locations: {
-    metaTitle: 'Şubeler | Refuel Bucket Wiesbaden ve İzmir',
+    metaTitle: 'Şubeler | Refuel Bucket Wiesbaden-Biebrich ve Lili',
     metaDescription:
-      'Tüm Refuel Bucket şubeleri: Wiesbaden’daki iki şubemiz (Biebrich ve Lili), çalışma saatleri ve yol tarifiyle, ayrıca İzmir şubeleri.',
+      'Wiesbaden’da Refuel Bucket: Biebrich (Äppelallee 69) ve Hauptbahnhof’taki Lili AVM şubelerimiz — adres, çalışma saatleri ve yol tarifi.',
     h1: 'Şubeler',
-    lead: 'Wiesbaden’daki iki şubemiz ve markanın başladığı İzmir lokasyonları.',
+    lead: 'Wiesbaden’daki iki şubemiz: Biebrich’te ve Hauptbahnhof’taki Lili alışveriş merkezinde.',
     answerQuestion: 'Wiesbaden’da Refuel Bucket nerede?',
     answerBody:
       'Refuel Bucket’ın Wiesbaden’da iki şubesi var: Wiesbaden-Biebrich’teki Äppelallee 69 ve tren garının hemen yanındaki Lili alışveriş merkezi içinde (Bahnhofsplatz 3). Her ikisi de Pazartesi–Cumartesi 10:30–21:00 arası açık, pazar günleri kapalı.',
     inGermany: 'Almanya',
-    inTurkey: 'Türkiye',
     address: 'Adres',
     phone: 'Telefon',
     email: 'E-posta',
@@ -1125,6 +1163,7 @@ const tr: Dict = {
     detail: 'Şubeye git',
     mainBranch: 'Merkez şube',
     orderHere: 'Buradan sipariş ver',
+    writeReview: 'Yorum yaz',
     days: {
       monday: 'Pazartesi',
       tuesday: 'Salı',
@@ -1403,6 +1442,15 @@ const tr: Dict = {
     datenschutz: 'Gizlilik politikası',
     agb: 'Koşullar',
     accessibility: 'Erişilebilirlik',
+  },
+
+  order: {
+    title: 'Sipariş ver',
+    chooseBranch: 'Hangi şubeden sipariş vermek istersiniz?',
+    changeBranch: 'Başka şube seç',
+    byPhone: 'Telefonla sipariş ver, gel al',
+    newTab: '(yeni sekmede açılır)',
+    close: 'Kapat',
   },
 
   allergens: {

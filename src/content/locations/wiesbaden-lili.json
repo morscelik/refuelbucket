@@ -24,6 +24,13 @@
   ],
   "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Lili+Wiesbaden+Bahnhofsplatz+3+65189+Wiesbaden",
   "googleMapsEmbed": "https://www.google.com/maps?q=Bahnhofsplatz+3%2C+65189+Wiesbaden&output=embed",
+  "googleBusinessUrl": null,
+  "googleReviewUrl": null,
+  "orderLinks": {
+    "wolt": null,
+    "lieferando": null,
+    "uberEats": null
+  },
   "areaServed": [
     "Wiesbaden-Mitte",
     "Wiesbaden Hauptbahnhof",

@@ -1,6 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { site } from '../data/site';
-import { SITE_URL, absolute, type Lang } from '../i18n/routes';
+import { DEFAULT_LANG, SITE_URL, absolute, locationPath, path, type Lang } from '../i18n/routes';
+import { branchOrderOptions } from './content';
 
 const DAY_URI: Record<string, string> = {
   monday: 'Monday',
@@ -53,40 +54,33 @@ function postalAddress(location: Location) {
   };
 }
 
+const LOGO_URL = `${SITE_URL}/og/logo.png`;
+const DEFAULT_IMAGE_URL = `${SITE_URL}/og/default.jpg`;
+
+/** The @id a branch page gives its restaurant node. */
+function branchId(location: Location) {
+  return `${absolute(locationPath(location.slug, DEFAULT_LANG))}#restaurant`;
+}
+
 /**
- * The brand-level entity, referenced by @id from every other node.
+ * The brand itself, referenced by @id from every other node. Address and
+ * hours belong to the branches, which point back here via parentOrganization.
  *
  * No aggregateRating is emitted: we have no verifiable review data, and
  * inventing one violates Google's structured data policy.
  */
-export function organisationSchema(main: Location, menuUrl: string) {
+export function organisationSchema(branches: Location[]) {
   return {
     '@context': 'https://schema.org',
-    '@type': ['FastFoodRestaurant', 'LocalBusiness'],
+    '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: site.name,
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/og/logo.png`,
-    image: `${SITE_URL}/og/default.jpg`,
-    telephone: main.telephone ?? site.phone,
-    email: main.email ?? site.email,
-    priceRange: site.priceRange,
-    servesCuisine: [...site.servesCuisine],
-    currenciesAccepted: 'EUR',
-    address: postalAddress(main),
-    ...(main.geo
-      ? {
-          geo: {
-            '@type': 'GeoCoordinates',
-            latitude: main.geo.lat,
-            longitude: main.geo.lng,
-          },
-        }
-      : {}),
-    openingHoursSpecification: openingHoursSpecification(main.openingHours),
-    hasMap: main.googleMapsUrl,
-    menu: absolute(menuUrl),
-    areaServed: main.areaServed.map((name) => ({ '@type': 'Place', name })),
+    logo: LOGO_URL,
+    image: DEFAULT_IMAGE_URL,
+    email: site.email,
+    telephone: site.phone,
+    ...(branches.length ? { subOrganization: branches.map((branch) => ({ '@id': branchId(branch) })) } : {}),
     ...(site.sameAs.length ? { sameAs: [...site.sameAs] } : {}),
   };
 }
@@ -120,13 +114,38 @@ export function breadcrumbSchema(crumbs: Crumb[]) {
 
 /** A branch page describes its own restaurant, tied back to the brand entity. */
 export function locationSchema(location: Location, pagePath: string, lang: Lang) {
+  const orderOptions = branchOrderOptions(location);
+  const sameAs = [...(location.googleBusinessUrl ? [location.googleBusinessUrl] : []), ...site.sameAs];
+
   return {
     '@context': 'https://schema.org',
     '@type': 'FastFoodRestaurant',
-    '@id': `${absolute(pagePath)}#restaurant`,
+    // One entity across all three language versions of the page.
+    '@id': branchId(location),
     name: location.name,
     url: absolute(pagePath),
+    image: DEFAULT_IMAGE_URL,
+    logo: LOGO_URL,
     parentOrganization: { '@id': `${SITE_URL}/#organization` },
+    hasMenu: absolute(path('menu', lang)),
+    acceptsReservations: false,
+    currenciesAccepted: 'EUR',
+    ...(orderOptions.length
+      ? {
+          potentialAction: {
+            '@type': 'OrderAction',
+            target: orderOptions.map((option) => ({
+              '@type': 'EntryPoint',
+              urlTemplate: option.url,
+              actionPlatform: [
+                'https://schema.org/DesktopWebPlatform',
+                'https://schema.org/MobileWebPlatform',
+              ],
+            })),
+          },
+        }
+      : {}),
+    ...(sameAs.length ? { sameAs } : {}),
     address: postalAddress(location),
     ...(location.geo
       ? {
@@ -142,7 +161,7 @@ export function locationSchema(location: Location, pagePath: string, lang: Lang)
     priceRange: site.priceRange,
     servesCuisine: [...site.servesCuisine],
     openingHoursSpecification: openingHoursSpecification(location.openingHours),
-    hasMap: location.googleMapsUrl,
+    hasMap: location.googleBusinessUrl ?? location.googleMapsUrl,
     areaServed: location.areaServed.map((name) => ({ '@type': 'Place', name })),
     ...(location.intro ? { description: location.intro[lang] } : {}),
   };

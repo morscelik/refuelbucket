@@ -13,18 +13,20 @@ import { Image } from 'astro:assets';
 
 interface Props {
   image1: ImageMetadata;
+  image1Alt: string;
   image2: ImageMetadata;
+  image2Alt: string;
   class?: string;
 }
 
-const { image1, image2, class: className = '' } = Astro.props;
+const { image1, image1Alt, image2, image2Alt, class: className = '' } = Astro.props;
 ---
 
 <div class:list={['story-collage', className]}>
   <div class="story-collage__img story-collage__img--1">
     <Image
       src={image1}
-      alt=""
+      alt={image1Alt}
       width={900}
       height={900}
       widths={[480, 700, 900]}
@@ -36,7 +38,7 @@ const { image1, image2, class: className = '' } = Astro.props;
   <div class="story-collage__img story-collage__img--2">
     <Image
       src={image2}
-      alt=""
+      alt={image2Alt}
       width={800}
       height={800}
       widths={[400, 600, 800]}

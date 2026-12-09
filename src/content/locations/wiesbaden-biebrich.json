@@ -24,6 +24,13 @@
   ],
   "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%C3%84ppelallee+69%2C+65203+Wiesbaden",
   "googleMapsEmbed": "https://www.google.com/maps?q=%C3%84ppelallee+69%2C+65203+Wiesbaden&output=embed",
+  "googleBusinessUrl": null,
+  "googleReviewUrl": null,
+  "orderLinks": {
+    "wolt": "https://wolt.com/de/deu/wiesbaden/restaurant/refuel-bucket-wiesbaden",
+    "lieferando": "https://www.lieferando.de/en/menu/refuel-bucket",
+    "uberEats": "https://www.ubereats.com/de/store/refuel-bucket/"
+  },
   "areaServed": [
     "Wiesbaden-Biebrich",
     "Wiesbaden-Mitte",

@@ -1,0 +1,158 @@
+---
+/**
+ * The one order flow every "Bestellen" button opens: pick a branch (each runs
+ * its own platform accounts), then that branch's platforms and phone. Any
+ * element with `data-order-open` opens it; `data-order-branch="<slug>"` on the
+ * trigger skips straight to that branch.
+ */
+import { useTranslations } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+import { getGermanBranches } from '../utils/content';
+import DeliveryButtons from './DeliveryButtons.astro';
+
+interface Props {
+  lang: Lang;
+  /** On a branch page only that branch is offered, keeping its NAP data alone in the markup. */
+  branchSlug?: string;
+}
+
+const { lang, branchSlug } = Astro.props;
+const t = useTranslations(lang);
+const allBranches = await getGermanBranches();
+const pageBranch = allBranches.find((entry) => entry.data.slug === branchSlug);
+const branches = pageBranch ? [pageBranch] : allBranches;
+---
+
+<dialog
+  id="order-dialog"
+  class="m-auto max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100%-2rem))] overflow-y-auto rounded-2xl border border-line-strong bg-surface p-0 text-ink backdrop:bg-black/75"
+  aria-labelledby="order-dialog-title"
+>
+  <div class="p-6 sm:p-8">
+    <div class="flex items-start justify-between gap-4">
+      <h2 id="order-dialog-title" class="font-display text-2xl font-bold uppercase tracking-wide">
+        {t.order.title}
+      </h2>
+      <button
+        type="button"
+        data-order-close
+        aria-label={t.order.close}
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-amber hover:text-amber"
+      >
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 2l14 14M16 2L2 16" />
+        </svg>
+      </button>
+    </div>
+
+    <div data-order-step="branch" class="mt-6">
+      <p class="text-sm text-ink-2">{t.order.chooseBranch}</p>
+      <ul class="mt-4 grid gap-3">
+        {
+          branches.map((entry) => (
+            <li>
+              <button
+                type="button"
+                data-order-select={entry.data.slug}
+                data-branch={entry.data.slug}
+                class="w-full rounded-2xl border border-line-strong bg-surface-2 p-5 text-left transition-colors hover:border-amber"
+              >
+                <span class="block font-display text-lg font-bold text-ink">{entry.data.name}</span>
+                <span class="mt-1 block text-sm text-ink-2">
+                  {`${entry.data.streetAddress}, ${entry.data.postalCode} ${entry.data.addressLocality}`}
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    {
+      branches.map((entry) => (
+        <div data-order-panel={entry.data.slug} class="mt-6" hidden>
+          <p class="font-display text-lg font-bold text-ink">{entry.data.name}</p>
+          <p class="mt-1 text-sm text-ink-2">
+            {`${entry.data.streetAddress}, ${entry.data.postalCode} ${entry.data.addressLocality}`}
+          </p>
+          <DeliveryButtons lang={lang} branch={entry.data} stacked class="mt-5" />
+          {branches.length > 1 && (
+            <button
+              type="button"
+              data-order-change
+              class="mt-5 text-sm text-ink-2 underline underline-offset-4 transition-colors hover:text-amber"
+            >
+              {t.order.changeBranch}
+            </button>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</dialog>
+
+<div class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur-md sm:hidden">
+  <button type="button" data-order-open class="btn btn--primary w-full">{t.nav.order}</button>
+</div>
+<div class="h-[4.5rem] sm:hidden" aria-hidden="true"></div>
+
+<script>
+  const dialog = document.getElementById('order-dialog') as HTMLDialogElement | null;
+
+  if (dialog) {
+    const STORAGE_KEY = 'rfb-branch';
+    const branchStep = dialog.querySelector<HTMLElement>('[data-order-step="branch"]');
+    const panels = Array.from(dialog.querySelectorAll<HTMLElement>('[data-order-panel]'));
+
+    const remembered = () => {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch {
+        return null;
+      }
+    };
+
+    const remember = (slug: string) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, slug);
+      } catch {
+        /* storage blocked: the choice just isn't kept */
+      }
+    };
+
+    const show = (slug: string | null | undefined) => {
+      const panel =
+        panels.find((item) => item.dataset.orderPanel === slug) ?? (panels.length === 1 ? panels[0] : undefined);
+      panels.forEach((item) => (item.hidden = item !== panel));
+      if (branchStep) branchStep.hidden = Boolean(panel);
+      (panel ?? branchStep)?.querySelector<HTMLElement>('a, button')?.focus();
+    };
+
+    document.addEventListener('click', (event) => {
+      const trigger = (event.target as Element | null)?.closest<HTMLElement>('[data-order-open]');
+      if (!trigger) return;
+      event.preventDefault();
+      if (!dialog.open) dialog.showModal();
+      show(trigger.dataset.orderBranch ?? remembered());
+    });
+
+    dialog.querySelectorAll<HTMLElement>('[data-order-select]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const slug = button.dataset.orderSelect!;
+        remember(slug);
+        show(slug);
+      });
+    });
+
+    dialog.querySelectorAll('[data-order-change]').forEach((button) => {
+      button.addEventListener('click', () => show(null));
+    });
+
+    dialog.querySelector('[data-order-close]')?.addEventListener('click', () => dialog.close());
+
+    // A click whose target is the dialog element itself landed on the backdrop.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

@@ -4,16 +4,25 @@ import logo from '../assets/logos/logo.webp';
 import { useTranslations } from '../i18n/ui';
 import { deOnlyRoutes, path, type Lang } from '../i18n/routes';
 import { site } from '../data/site';
-import { getLocations, getMainLocation, groupOpeningHours } from '../utils/content';
+import { getGermanBranches, groupOpeningHours } from '../utils/content';
 
 interface Props {
   lang: Lang;
+  /** Restricts the contact block and hours bar to this branch. */
+  branchSlug?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, branchSlug } = Astro.props;
 const t = useTranslations(lang);
-const main = (await getMainLocation()).data;
-const germanBranches = (await getLocations()).filter((entry) => entry.data.country === 'DE');
+const allBranches = await getGermanBranches();
+const pageBranch = allBranches.find((entry) => entry.data.slug === branchSlug);
+
+/*
+ * A branch page must carry only that branch's NAP data — a second address in
+ * the footer reads to Google as an inconsistency. Elsewhere both branches are
+ * listed, each under its own name.
+ */
+const germanBranches = pageBranch ? [pageBranch] : allBranches;
 
 const pages = [
   { href: path('menu', lang), label: t.nav.menu },
@@ -149,22 +158,35 @@ const social = site.sameAs
 
       <div>
         <h2 class="kicker">{t.footer.contact}</h2>
-        <address class="mt-4 space-y-2.5 text-sm not-italic leading-relaxed text-ink-2">
-          <p>
-            {main.streetAddress}<br />
-            {`${main.postalCode} ${main.addressLocality}`}
-          </p>
-          <p>
-            <a href={`tel:${site.phoneHref}`} class="transition-colors hover:text-amber">
-              {site.phone}
-            </a>
-          </p>
-          <p>
-            <a href={`mailto:${site.email}`} class="transition-colors hover:text-amber">
+        <div class="mt-4 space-y-5">
+          {
+            germanBranches.map(({ data: branch }) => (
+              <address class="space-y-1 text-sm not-italic leading-relaxed text-ink-2">
+                <p class="font-semibold text-ink">{branch.name}</p>
+                <p>
+                  {branch.streetAddress}
+                  <br />
+                  {`${branch.postalCode} ${branch.addressLocality}`}
+                </p>
+                {branch.telephone && (
+                  <p>
+                    <a
+                      href={`tel:${branch.telephone.replace(/\s/g, '')}`}
+                      class="transition-colors hover:text-amber"
+                    >
+                      {branch.telephone}
+                    </a>
+                  </p>
+                )}
+              </address>
+            ))
+          }
+          <p class="text-sm">
+            <a href={`mailto:${site.email}`} class="text-ink-2 transition-colors hover:text-amber">
               {site.email}
             </a>
           </p>
-        </address>
+        </div>
       </div>
     </div>
 

@@ -2,9 +2,9 @@
   "order": 110,
   "category": "getraenke",
   "name": {
-    "de": "Caffe Crema",
+    "de": "Caffè Crema",
     "en": "Caffè Crema",
-    "tr": "Caffe Crema"
+    "tr": "Caffè Crema"
   },
   "description": {
     "de": "Milder Filterkaffee mit feiner Crema.",
@@ -20,8 +20,8 @@
   ],
   "image": "getraenke/caffe-crema.webp",
   "imageAlt": {
-    "de": "Caffe Crema",
+    "de": "Caffè Crema",
     "en": "Caffè Crema",
-    "tr": "Caffe Crema"
+    "tr": "Caffè Crema"
   }
 }

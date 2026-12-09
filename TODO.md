@@ -11,15 +11,16 @@ Almanya'da doğrudan Abmahnung riskidir.
 
 - [x] `legalForm` — `GmbH` olarak onaylandı.
 - [x] `representative` — `Mikail Akar` olarak onaylandı.
-- [ ] `registerCourt` + `registerNumber` — Handelsregister kaydı (varsa)
-- [ ] `vatId` — USt-IdNr.
-- [ ] `chamber` — yetkili IHK (Wiesbaden için IHK Wiesbaden)
-- [ ] `foodAuthority` — yetkili Lebensmittelüberwachungsbehörde
+- [x] `registerCourt` + `registerNumber` — Amtsgericht Wiesbaden, HRB 35305.
+- [ ] `vatId` — USt-IdNr. (ajans Mikail Bey'den alıp iletecek)
+- [x] `chamber` — IHK Wiesbaden.
+- [x] `foodAuthority` — Landeshauptstadt Wiesbaden.
 
 ## 2. Telefon numarası
 
-- [x] `site.phone` / `site.phoneHref` — `+49 611 1234567` gerçek numara olarak onaylandı.
-- [x] `src/content/locations/wiesbaden-biebrich.json` içindeki `telephone` alanı da aynı ve doğru.
+- [x] `site.phone` / `site.phoneHref` — `+49 177 8225196`; iki şubenin `telephone` alanı da şimdilik bu numara.
+- [ ] Şube başına ayrı numara gelirse `wiesbaden-*.json` → `telephone` güncellenmeli; sipariş penceresi,
+      footer ve şube sayfası numarayı oradan okuyor.
 
 ## 3. Datenschutzerklärung tamamlama
 
@@ -45,6 +46,7 @@ Almanya'da doğrudan Abmahnung riskidir.
       malzemelerden makul şekilde çıkarıldı (ör. "Sesambrötchen" → sesam,
       "Samurai" → soya).
 - [ ] Doğrulanan her üründe `allergensVerified: true` yapılmalı
+- [x] Alerjen filtresi menüde geçip geçmediğine bakmadan 14 alerjenin tamamını gösteriyor.
 - [ ] Hepsi doğrulandığında menü sayfasındaki "vorläufig" uyarısı otomatik kaybolur
 - [ ] `Näturlich Box` (`src/content/menu/naeturlich-box.json`) için açıklama
       metni tabelada yoktu — sadece "Beschreibung folgt." yazıyor, gerçek
@@ -63,9 +65,8 @@ Almanya'da doğrudan Abmahnung riskidir.
       yoğun, fiyatlı bir metin listesi olarak gösteriliyor (`MenuBillboard`).
       `src/content/menu/<slug>.json` içindeki `image`/`imageAlt` alanları şu
       an hiçbir yerde render edilmiyor — ileride tek tek ürün kartlarına
-      dönülürse diye duruyorlar; eski işlenmiş fotoğraflar ve ~30 ham DSCF
-      dosyası `src/menu/` klasöründe (bkz. madde 11 altındaki not), ek
-      olarak `products-pool/` klasöründe de bekletilen fotoğraflar var.
+      dönülürse diye duruyorlar. Kullanılmayan ham DSCF çekimleri ve eski
+      ürün fotoğrafları (`products-pool/`, 320 MB) projeden çıkarıldı (bkz. madde 11).
 
 Mevcut listeler makul varsayımlardır, reçeteden gelmemiştir. Menü sayfası bu durumu
 kullanıcıya görünür şekilde bildiriyor.
@@ -95,7 +96,7 @@ değer yayınlamak yerine boş bırakmak daha güvenli.
 - [x] Footer (`Footer.astro`) ve sağdaki `SocialSidebar.astro` ikisi de
       `site.sameAs`'tan otomatik besleniyor, hesaplar eklenince otomatik
       göründüler — ayrıca kod değişikliği gerekmedi.
-- [x] `site.whatsapp` — `496111234567` olarak ayarlandı (telefon numarasıyla aynı,
+- [x] `site.whatsapp` — `491778225196` olarak ayarlandı (telefon numarasıyla aynı,
       WhatsApp-capable olduğu onaylandı). Sol alttaki `WhatsAppButton.astro`
       artık render ediliyor.
 
@@ -117,7 +118,7 @@ değer yayınlamak yerine boş bırakmak daha güvenli.
       güncellendi — orijinal AVM kaynağı Mo–Sa 10:00–20:00 idi, restoranın
       kendi saatleri AVM'nin genel saatlerinden farklı olabileceği için bu
       bilinçli bir varsayım. `telephone` ve `email` şimdilik **geçici olarak**
-      Biebrich ile aynı (`+49 611 1234567` / `refuel@refuelbucket.com`) —
+      Biebrich ile aynı (`+49 177 8225196` / `refuel@refuelbucket.com`) —
       kullanıcı onayıyla girildi, şubeye özel gerçek numara/e-posta geldiğinde
       güncellenmeli.
       [x] `geo` eklendi — OpenStreetMap'te "Lili" AVM binasının merkezi
@@ -125,17 +126,24 @@ değer yayınlamak yerine boş bırakmak daha güvenli.
       gerçek GBP kaydı açılınca karşılaştırılmalı. Hâlâ eksik: AVM içindeki
       **kat/ünite numarası** (olmadan da sayfa çalışır, Google haritada pin
       hassasiyeti biraz düşük olur).
-- [ ] **Lili'nin detay sayfasındaki teslimat butonları** (Lieferando/Uber
-      Eats/Wolt) `site.deliveryPartners`'tan geliyor — bunlar Biebrich'in
-      kendi restoran listeleme sayfaları (`.../refuel-bucket-wiesbaden` vb.),
-      şubeye özel değil. Kullanıcı onayıyla **şimdilik bilinçli olarak aynı**
-      tutuluyor; Lili kendi platform listelerini açtığında
-      `DeliveryButtons.astro`'ya şube bazlı link desteği eklenip
-      `wiesbaden-lili.json` içine kendi linkleri girilmeli.
-- [ ] Türkiye şehirleri (İstanbul, İzmir, Manisa) sadece şehir adıyla, tam
-      adressiz eklendi — bilinçli olarak "küçük kart" seviyesinde tutuluyor.
-      Tam adres/telefon/saat gelirse `hasDetailPage: true` yapılıp kendi
-      sayfaları açılabilir.
+- [ ] **Şube bazlı sipariş linkleri** — iki şube ayrı firmalar adına, platform
+      hesapları ayrı. Linkler artık her şubenin `orderLinks` alanında
+      (`wolt` / `lieferando` / `uberEats`). Biebrich'te mevcut üç link duruyor;
+      **Lili'de üçü de `null`**: Lili'de Wolt/Lieferando/Uber Eats butonları
+      görünüyor ama şimdilik Lili'nin telefonunu arıyor (`data-fallback="phone"`),
+      schema'ya `OrderAction` olarak girmiyor. Ajans her şubenin kendi restoran linklerini iletince
+      JSON'a girilmesi yeterli (popup, şube sayfası, ana sayfa ve schema'daki
+      `OrderAction` otomatik güncellenir). Biebrich'teki Lieferando/Uber Eats
+      linklerinin de gerçekten Biebrich'e ait olduğu doğrulanmalı.
+- [ ] **Google İşletme Profili + yorum linkleri** — `googleBusinessUrl` ve
+      `googleReviewUrl` alanları hazır (`null`). Girilince harita butonu GBP'ye
+      gider, "Bewertung schreiben" butonu çıkar, GBP linki schema `sameAs`'a girer.
+- [ ] Şubeye özel metinler (150–250 kelime), şube fotoğrafları ve şubeye özel
+      OG görselleri — ajans iletecek.
+- [x] Türkiye şubeleri Standorte ve ana sayfadan kaldırıldı (kullanıcı kararı, 2026-12-09);
+      sadece "Über uns"ta marka hikâyesinin parçası olarak geçiyor. `turkey-*.json`
+      dosyaları duruyor ama hiçbir yerde render edilmiyor — tam adres/Google profili
+      gelirse `hasDetailPage: true` ile şube sayfası olarak geri açılabilir.
 - [ ] Kalori değerleri (`kcal`) — ölçülmediği için hiçbir üründe yok. Ölçülürse
       eklenince `NutritionInformation` şemasına da girer.
 - [ ] Açık pozisyon varsa `src/templates/CareersPage.astro` içindeki `openings`
@@ -163,22 +171,12 @@ değer yayınlamak yerine boş bırakmak daha güvenli.
       kova/paket üzerindeki "Bucket" yazısı bozuk çıkıyor ("3ucket"/"Sucket" ve
       anlamsız alt yazı) — kullanılmasına siz karar verdiniz ama not olarak
       duruyor, değiştirmek isterseniz `/menue/` üzerinden görebilirsiniz.
-- [ ] `src/menu/` altındaki **getraenke, knuspriges-haehnchen,
-      nudeln, pfannen-gerichte, salate, vorspeisen, wraps** klasörlerinde
-      henüz işlenmemiş ~30 adet ham DSCF fotoğrafı ve birkaç PNG duruyor
-      (WebP'e çevrilip isimlendirilmedi, menüye bağlanmadı) — "sırayla
-      yapacağız" dediğiniz için bekletiliyor, sırası geldikçe devam edilebilir.
-      **Önemli:** Bu klasör artık hiçbir glob/import tarafından taranmıyor
-      (madde 11'in üstündeki not), yani build'i şişirme riski kalmadı — ama
-      içindeki ham fotoğraflar başka hiçbir yerde kopyası olmayan tek nüsha,
-      bu yüzden silmedim. Kategori başına 9 işlenmiş fotoğraf zaten
-      `src/assets/menu/` içine kopyalandı; bu klasördeki geri kalanlar
-      (işlenmiş + ham karışık) sadece ileride tek tek ürün kartına
-      dönülürse işe yarayacak, isterseniz elle temizleyebilirsiniz.
-
-## 12. Blog kapsamı
-
-- [x] 6 Almanca blog yazısının kalan 4'ü (Allergene, Lieferung/Abholung,
+- [ ] `src/menu/` altındaki **getraenke, knuspriges-haehn- [x] Kullanılmayan görseller projeden çıkarıldı (2026-12-09): `products-pool/`
+      (ham DSCF çekimleri + eski ürün fotoğrafları, 320 MB), `rounded-logo.png`,
+      `story.jpg` ve WebP'ye çevrilen PNG orijinalleri proje dışındaki
+      `RFB/website/png-originals/` klasöründe duruyor. Tek tek ürün fotoğrafına
+      dönülürse ham çekimler oradan alınabilir; gerek kalmadığında klasör silinebilir.
+n 4'ü (Allergene, Lieferung/Abholung,
       Vegane Optionen, Auf Bestellung Frittiert) İngilizce ve Türkçe'ye
       çevrildi. Artık 6 yazının 6'sı da üç dilde mevcut. Çeviriler Almanca
       kaynağa sadık, yeni bilgi eklenmedi; tarihler ve görseller orijinaliyle
@@ -208,6 +206,11 @@ değer yayınlamak yerine boş bırakmak daha güvenli.
 
 ## 14. Google Tag Manager
 
+- [ ] Sitede `GTM-N4594WCB` yüklü (onaya bağlı). Ajans geri bildirimde yer tutucu
+      (`GTM-XXXXXXX`) yazdı — bu container'ın onlarınki olduğu teyit edilmeli;
+      farklıysa sadece `site.ts` → `gtmId` değişir.
+      Sipariş butonlarında GTM tıklama ölçümü için `data-platform`
+      (`wolt|lieferando|uber-eats|phone`) ve `data-branch` (şube slug'ı) var.
 - [x] Container `GTM-N4594WCB` eklendi (`site.ts` → `gtmId`). **Google'ın
       verdiği kodu olduğu gibi `<head>`'e yapıştırmadım** — bu, onay
       olmadan yüklenir ve §25 TDDDG'yi ihlal eder. Bunun yerine mevcut
@@ -226,3 +229,11 @@ değer yayınlamak yerine boş bırakmak daha güvenli.
       mekanizmasını anlatıyor; **container içine gerçek bir etiket
       eklediğinizde** (ör. GA4), bu bölüme o aracın adı, veri kategorileri,
       saklama süresi ve varsa AVV'si eklenmeli.
+
+## 15. Helal ifadeleri
+
+- [ ] Ajans, Mikail Bey'in helal bilgisinin sitede hiç geçmemesini istediğini hatırlıyor.
+      Kullanıcı kararı (2026-12-09): **şimdilik olduğu gibi kalıyor.** Kaldırılırsa
+      kapsam geniş: `ui.ts`'de 35+ geçiş (title/description, Hero rozetleri, footer
+      rozeti), menü ürünlerindeki `halal` etiketleri, `halal-fast-food-wiesbaden`
+      blog yazısı (3 dil) ve `llms.txt`.

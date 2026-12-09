@@ -36,6 +36,7 @@ const hourRows = groupOpeningHours(location.openingHours, t.locations.days, t.lo
   title={location.metaTitle?.[lang] ?? location.name}
   description={location.metaDescription?.[lang] ?? location.intro?.[lang] ?? t.locations.metaDescription}
   relCanonical={pagePath}
+  branchSlug={location.slug}
   schemas={[breadcrumbSchema(crumbs), locationSchema(location, pagePath, lang)]}
 >
   <Breadcrumbs lang={lang} crumbs={crumbs} />
@@ -80,14 +81,21 @@ const hourRows = groupOpeningHours(location.openingHours, t.locations.days, t.lo
         <h2 class="kicker mt-8 border-t border-line pt-8">{t.locations.hours}</h2>
         <Datasheet class="mt-4" rows={hourRows} />
 
-        <a
-          href={location.googleMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--ghost mt-8"
-        >
-          {t.locations.route}
-        </a>
+        <div class="mt-8 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
+          <a
+            href={location.googleBusinessUrl ?? location.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--ghost"
+          >
+            {t.locations.route}
+          </a>
+          {location.googleReviewUrl && (
+            <a href={location.googleReviewUrl} target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+              {t.locations.writeReview}
+            </a>
+          )}
+        </div>
       </div>
 
       <div>
@@ -96,13 +104,13 @@ const hourRows = groupOpeningHours(location.openingHours, t.locations.days, t.lo
           <MapEmbed
             lang={lang}
             embedUrl={location.googleMapsEmbed}
-            mapsUrl={location.googleMapsUrl}
+            mapsUrl={location.googleBusinessUrl ?? location.googleMapsUrl}
             label={location.name}
           />
         </div>
 
         <h2 class="kicker mt-10">{t.locations.orderHere}</h2>
-        <DeliveryButtons class="mt-4 sm:grid-cols-1" />
+        <DeliveryButtons lang={lang} branch={location} class="mt-4" />
       </div>
     </div>
   </div>

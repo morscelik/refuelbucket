@@ -1,12 +1,30 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
 import { site } from '../data/site';
 
 interface Props {
+  lang: Lang;
+  branch: CollectionEntry<'locations'>['data'];
+  /** One button per row — for narrow columns and the order dialog. */
+  stacked?: boolean;
   class?: string;
 }
 
-const { class: className = '' } = Astro.props;
-const partners = site.deliveryPartners;
+const { lang, branch, stacked = false, class: className = '' } = Astro.props;
+const t = useTranslations(lang);
+const phoneHref = branch.telephone ? `tel:${branch.telephone.replace(/\s/g, '')}` : null;
+
+/*
+ * Every platform button is shown for every branch. Until a branch has its own
+ * account on a platform, that button calls the branch instead.
+ */
+const options = site.orderPlatforms.flatMap((platform) => {
+  const url = branch.orderLinks[platform.key];
+  if (url) return [{ id: platform.id, name: platform.name, href: url, external: true }];
+  return phoneHref ? [{ id: platform.id, name: platform.name, href: phoneHref, external: false }] : [];
+});
 
 /*
  * Dark text on lieferando/wolt: both brand colors are too light for white
@@ -18,24 +36,45 @@ const style: Record<string, string> = {
   lieferando: 'bg-lieferando text-bg',
   wolt: 'bg-wolt text-bg',
 };
+
+const buttonClass =
+  'flex min-h-14 w-full items-center justify-center rounded-full px-6 text-center font-display text-base font-bold shadow-lift transition-transform hover:-translate-y-1';
 ---
 
-<ul class:list={['grid gap-4 sm:grid-cols-3', className]}>
-  {
-    partners.map((partner) => (
-      <li>
-        <a
-          href={partner.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class:list={[
-            'flex min-h-14 items-center justify-center rounded-full px-6 font-display text-base font-bold shadow-lift transition-transform hover:-translate-y-1',
-            style[partner.id] ?? 'bg-surface-2 text-ink',
-          ]}
-        >
-          {partner.name}
-        </a>
-      </li>
-    ))
-  }
-</ul>
+<div class={className}>
+  <ul class:list={['grid gap-3', !stacked && 'sm:grid-cols-2']}>
+    {
+      options.map((option) => (
+        <li>
+          <a
+            href={option.href}
+            target={option.external ? '_blank' : undefined}
+            rel={option.external ? 'noopener noreferrer' : undefined}
+            data-platform={option.id}
+            data-branch={branch.slug}
+            data-fallback={option.external ? undefined : 'phone'}
+            class:list={[buttonClass, style[option.id] ?? 'bg-surface-2 text-ink']}
+          >
+            {option.name}
+            {option.external && <span class="sr-only"> {t.order.newTab}</span>}
+          </a>
+        </li>
+      ))
+    }
+    {
+      phoneHref && (
+        <li>
+          <a
+            href={phoneHref}
+            data-platform="phone"
+            data-branch={branch.slug}
+            class:list={[buttonClass, 'flex-col gap-0 border border-line-strong bg-surface-2 text-ink']}
+          >
+            <span>{t.order.byPhone}</span>
+            <span class="text-xs font-medium text-ink-2">{branch.telephone}</span>
+          </a>
+        </li>
+      )
+    }
+  </ul>
+</div>

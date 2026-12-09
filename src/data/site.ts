@@ -88,18 +88,11 @@ export const site = {
    */
   gtmId: 'GTM-N4594WCB' as string | null,
 
-  deliveryPartners: [
-    {
-      id: 'lieferando',
-      name: 'Lieferando',
-      url: 'https://www.lieferando.de/en/menu/refuel-bucket',
-    },
-    { id: 'uber-eats', name: 'Uber Eats', url: 'https://www.ubereats.com/de/store/refuel-bucket/' },
-    {
-      id: 'wolt',
-      name: 'Wolt',
-      url: 'https://wolt.com/de/deu/wiesbaden/restaurant/refuel-bucket-wiesbaden',
-    },
+  /** Display order and names only; each branch's URLs live in its `orderLinks`. */
+  orderPlatforms: [
+    { id: 'wolt', key: 'wolt', name: 'Wolt' },
+    { id: 'lieferando', key: 'lieferando', name: 'Lieferando' },
+    { id: 'uber-eats', key: 'uberEats', name: 'Uber Eats' },
   ],
 
   /**

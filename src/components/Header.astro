@@ -88,7 +88,11 @@ const isCurrent = (href: string) => current === href;
         )
       }
 
-      <a href={path('menu', lang)} class="btn btn--primary hidden h-10 min-h-0 px-5 text-xs sm:inline-flex">
+      <a
+        href={`${path('home', lang)}#bestellen`}
+        data-order-open
+        class="btn btn--primary hidden h-10 min-h-0 px-5 text-xs sm:inline-flex"
+      >
         {t.nav.order}
       </a>
 
@@ -138,7 +142,9 @@ const isCurrent = (href: string) => current === href;
     </nav>
 
     <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 pb-6 sm:px-6">
-      <a href={path('menu', lang)} class="btn btn--primary grow">{t.nav.order}</a>
+      <a href={`${path('home', lang)}#bestellen`} data-order-open class="btn btn--primary grow">
+        {t.nav.order}
+      </a>
       {
         alternates && (
           <nav aria-label={t.nav.language} class="flex items-center gap-0.5 rounded-full border border-line p-0.5">

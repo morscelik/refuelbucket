@@ -1,5 +1,20 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n/routes';
+import { site } from '../data/site';
+
+export type OrderOption = { id: string; name: string; url: string };
+
+/** The platforms this branch actually has an account on, in display order. */
+export function branchOrderOptions(location: CollectionEntry<'locations'>['data']): OrderOption[] {
+  return site.orderPlatforms.flatMap((platform) => {
+    const url = location.orderLinks[platform.key];
+    return url ? [{ id: platform.id, name: platform.name, url }] : [];
+  });
+}
+
+export async function getGermanBranches(): Promise<CollectionEntry<'locations'>[]> {
+  return (await getLocations()).filter((entry) => entry.data.country === 'DE');
+}
 
 export async function getMenuItems(): Promise<CollectionEntry<'menu'>[]> {
   const items = await getCollection('menu');
@@ -9,15 +24,6 @@ export async function getMenuItems(): Promise<CollectionEntry<'menu'>[]> {
 export async function getLocations(): Promise<CollectionEntry<'locations'>[]> {
   const items = await getCollection('locations');
   return items.sort((a, b) => a.data.order - b.data.order);
-}
-
-export async function getMainLocation(): Promise<CollectionEntry<'locations'>> {
-  const locations = await getLocations();
-  const main = locations.find((entry) => entry.data.isMain);
-  if (!main) {
-    throw new Error('No location is marked isMain — global schema needs one.');
-  }
-  return main;
 }
 
 export async function getFaq(

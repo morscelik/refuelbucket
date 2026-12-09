@@ -99,6 +99,20 @@ const locations = defineCollection({
     openingHours: z.array(openingHours).default([]),
     googleMapsUrl: z.string(),
     googleMapsEmbed: z.string().nullable().default(null),
+    /** The branch's own Google Business Profile; preferred over the search link. */
+    googleBusinessUrl: z.string().url().nullable().default(null),
+    googleReviewUrl: z.string().url().nullable().default(null),
+    /**
+     * Each branch is run by its own company with its own platform accounts,
+     * so a null here hides that platform rather than borrowing another branch's.
+     */
+    orderLinks: z
+      .object({
+        wolt: z.string().url().nullable().default(null),
+        lieferando: z.string().url().nullable().default(null),
+        uberEats: z.string().url().nullable().default(null),
+      })
+      .default({ wolt: null, lieferando: null, uberEats: null }),
     areaServed: z.array(z.string()).default([]),
     intro: localised.optional(),
     metaTitle: localised.optional(),

@@ -2,13 +2,13 @@
   "order": 72,
   "category": "salate",
   "name": {
-    "de": "Ceaser Salat",
-    "en": "Ceaser Salad",
+    "de": "Caesar Salat",
+    "en": "Caesar Salad",
     "tr": "Sezar Salata"
   },
   "description": {
-    "de": "Römersalat mit Ceaser-Dressing und knusprigen Croutons.",
-    "en": "Romaine lettuce with Ceaser dressing and crispy croutons.",
+    "de": "Römersalat mit Caesar-Dressing und knusprigen Croutons.",
+    "en": "Romaine lettuce with Caesar dressing and crispy croutons.",
     "tr": "Marul, Sezar sos ve çıtır kruton ile."
   },
   "price": 9.9,
@@ -22,8 +22,8 @@
   "labels": [],
   "image": "salate/ceaser-salat.webp",
   "imageAlt": {
-    "de": "Ceaser Salat",
-    "en": "Ceaser Salad",
+    "de": "Caesar Salat",
+    "en": "Caesar Salad",
     "tr": "Sezar Salata"
   }
 }

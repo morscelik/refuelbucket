@@ -7,23 +7,15 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import GoogleTagManager from '../components/GoogleTagManager.astro';
+import OrderDialog from '../components/OrderDialog.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import SocialSidebar from '../components/SocialSidebar.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
 
 import { useTranslations } from '../i18n/ui';
-import {
-  DEFAULT_LANG,
-  LANGS,
-  SITE_URL,
-  absolute,
-  normaliseCanonical,
-  path,
-  resolveAlternates,
-  type Lang,
-} from '../i18n/routes';
+import { LANGS, SITE_URL, absolute, normaliseCanonical, resolveAlternates, type Lang } from '../i18n/routes';
 import { site } from '../data/site';
-import { getMainLocation } from '../utils/content';
+import { getGermanBranches } from '../utils/content';
 import { organisationSchema, websiteSchema } from '../utils/schema';
 
 interface Props {
@@ -60,6 +52,8 @@ interface Props {
   bodyClass?: string;
   /** True on pages that open with a full-bleed hero the header sits over. */
   heroOverlay?: boolean;
+  /** On a branch page the footer shows only that branch's NAP data. */
+  branchSlug?: string;
 }
 
 const {
@@ -81,6 +75,7 @@ const {
   schemas = [],
   bodyClass = '',
   heroOverlay = false,
+  branchSlug,
 } = Astro.props;
 
 const t = useTranslations(lang);
@@ -93,11 +88,8 @@ const routeAlternates = resolveAlternates(lang, Astro.url.pathname) ?? undefined
 const resolvedAlternates = alternates ?? routeAlternates;
 const resolvedNavAlternates = navAlternates ?? routeAlternates;
 
-const mainLocation = await getMainLocation();
-const globalSchemas = [
-  organisationSchema(mainLocation.data, path('menu', DEFAULT_LANG)),
-  websiteSchema(),
-];
+const branchesWithPages = (await getGermanBranches()).filter((entry) => entry.data.hasDetailPage);
+const globalSchemas = [organisationSchema(branchesWithPages.map((entry) => entry.data)), websiteSchema()];
 ---
 
 <!doctype html>
@@ -195,7 +187,8 @@ const globalSchemas = [
       <slot />
     </main>
 
-    <Footer lang={lang} />
+    <Footer lang={lang} branchSlug={branchSlug} />
+    <OrderDialog lang={lang} branchSlug={branchSlug} />
     <CookieConsent lang={lang} />
     <WhatsAppButton lang={lang} />
     <SocialSidebar />

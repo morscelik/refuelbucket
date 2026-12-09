@@ -21,7 +21,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { ALLERGEN_KEYS, useTranslations } from '../i18n/ui';
-import type { Lang } from '../i18n/routes';
+import { path, type Lang } from '../i18n/routes';
 import { formatPrice, CATEGORY_ICONS, getCategoryBillboardImage } from '../utils/content';
 
 const ALL_CATEGORIES = [
@@ -84,9 +84,7 @@ const blocks = categories
   .filter((block): block is NonNullable<typeof block> => block !== null);
 
 const filterItems = showFilter ? categories.flatMap((category) => items.filter((item) => item.data.category === category)) : [];
-const presentAllergens = showFilter
-  ? ALLERGEN_KEYS.filter((key) => filterItems.some((item) => item.data.allergens.includes(key)))
-  : [];
+const filterAllergens = showFilter ? ALLERGEN_KEYS : [];
 const anyUnverified = showFilter && filterItems.some((item) => !item.data.allergensVerified);
 ---
 
@@ -116,7 +114,7 @@ const anyUnverified = showFilter && filterItems.some((item) => !item.data.allerg
             <p class="mt-2 text-sm text-ink-3">{t.menu.filterHint}</p>
 
             <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
-              {presentAllergens.map((key) => (
+              {filterAllergens.map((key) => (
                 <label class="flex cursor-pointer items-center gap-2 text-sm text-ink-2 hover:text-ink">
                   <input type="checkbox" name="allergen" value={key} class="h-4 w-4 accent-amber" />
                   <span>{t.allergens[key]}</span>
@@ -211,6 +209,15 @@ const anyUnverified = showFilter && filterItems.some((item) => !item.data.allerg
                 </li>
               ))}
             </ul>
+
+            <a
+              href={`${path('home', lang)}#bestellen`}
+              data-order-open
+              data-category-order={block.category}
+              class="btn btn--primary mt-6"
+            >
+              {t.nav.order}
+            </a>
           </div>
         </div>
       ))
