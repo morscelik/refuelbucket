@@ -237,3 +237,23 @@ n 4'ü (Allergene, Lieferung/Abholung,
       kapsam geniş: `ui.ts`'de 35+ geçiş (title/description, Hero rozetleri, footer
       rozeti), menü ürünlerindeki `halal` etiketleri, `halal-fast-food-wiesbaden`
       blog yazısı (3 dil) ve `llms.txt`.
+
+## 16. Ajans takip listesi (2026-12-12)
+
+- [x] Lili: `openingNotice` ("Eröffnung im Januar 2027") ile saatler gizli, butonlar "bald verfügbar",
+  popup'ta seçilemez, üstte banner (`announcement`). **Açılış günü:** `wiesbaden-lili.json` içinden
+  `openingNotice` ve `announcement` alanlarını silmek yeterli; saatler (`openingHours`, şu an
+  Mo–Sa 10:30–21:00 planı — açılışta teyit edilmeli), yorum butonu ve schema saatleri kendiliğinden döner.
+  Lili sipariş linkleri (`orderLinks`) de o zaman girilmeli.
+- [x] Lili telefonu +49 162 9899322. WhatsApp butonu site genelinde Biebrich numarasıyla kalıyor.
+- [x] Biebrich Uber Eats linki mağaza ID'li; Google profil + yorum linkleri; puan alanı
+  (`googleRating`, elle güncellenir, schema'ya **konmaz**).
+- [x] Şube metinleri (`about`). Lili'deki kat cümlesi çıkarıldı; "Veggie Crunch Wrap" menüdeki adıyla
+  "Wrap Vegan" yazıldı; helal cümlesi metinlerden çıkarıldı.
+- [x] Natürlich Box; e-posta info@refuelbucket.de (posta kutusunun açık olduğu teyit edilmeli);
+  USt-IdNr DE464118792; Organization address (yalnızca ana sayfada); priceRange €10–20.
+- [x] Helal: ürün etiketleri, hero rozeti, footer rozeti, kayan yazı, ana sayfa title/description/giriş
+  cümlesi ve şube açıklamalarından çıkarıldı. Kalan: ana sayfa bilgi kartı, Über uns, franchise, SSS, blog.
+- [ ] Slider: kalite 90'a çıkarıldı ama kaynaklar küçük (masaüstü 1344–1672 px, mobil slider-3 **302 px**).
+  Tasarımcıdan ≥1920 px masaüstü / ≥1080 px mobil kaynak gerekli; görsellerdeki "Natürlich" yazımı da kontrol.
+- [ ] Wolt menü farkları (Zwiebelringe 6/10, Yuppi Burger, Barbecue Burger) — ajans teyidi bekleniyor.

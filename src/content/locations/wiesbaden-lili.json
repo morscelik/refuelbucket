@@ -10,22 +10,53 @@
   "addressLocality": "Wiesbaden",
   "addressRegion": "Hessen",
   "addressCountry": "DE",
-  "geo": { "lat": 50.0706, "lng": 8.2414 },
-  "telephone": "+49 177 8225196",
-  "email": "refuel@refuelbucket.com",
+  "geo": {
+    "lat": 50.0706,
+    "lng": 8.2414
+  },
+  "telephone": "+49 162 9899322",
+  "email": "info@refuelbucket.de",
   "openingHours": [
-    { "day": "monday", "opens": "10:30", "closes": "21:00" },
-    { "day": "tuesday", "opens": "10:30", "closes": "21:00" },
-    { "day": "wednesday", "opens": "10:30", "closes": "21:00" },
-    { "day": "thursday", "opens": "10:30", "closes": "21:00" },
-    { "day": "friday", "opens": "10:30", "closes": "21:00" },
-    { "day": "saturday", "opens": "10:30", "closes": "21:00" },
-    { "day": "sunday", "opens": null, "closes": null }
+    {
+      "day": "monday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "tuesday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "wednesday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "thursday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "friday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "saturday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "sunday",
+      "opens": null,
+      "closes": null
+    }
   ],
   "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Lili+Wiesbaden+Bahnhofsplatz+3+65189+Wiesbaden",
   "googleMapsEmbed": "https://www.google.com/maps?q=Bahnhofsplatz+3%2C+65189+Wiesbaden&output=embed",
-  "googleBusinessUrl": null,
-  "googleReviewUrl": null,
+  "googleBusinessUrl": "https://share.google/qnxtkvzB8F5pXks5k",
+  "googleReviewUrl": "https://g.page/r/Ca6hNXVantyCEBM/review",
   "orderLinks": {
     "wolt": null,
     "lieferando": null,
@@ -38,9 +69,9 @@
     "Wiesbaden-Westend"
   ],
   "intro": {
-    "de": "Unsere zweite Filiale liegt im Lili Wiesbaden (ehemals Lilien-Carré), direkt am Hauptbahnhof — ideal zum Mitnehmen vor oder nach der Zugfahrt.",
-    "en": "Our second branch is inside Lili Wiesbaden (formerly Lilien-Carré), right at the main train station — ideal for takeaway before or after your train.",
-    "tr": "İkinci şubemiz, Wiesbaden Hauptbahnhof'un hemen yanındaki Lili Wiesbaden (eski adıyla Lilien-Carré) alışveriş merkezinde — trenden önce veya sonra paket almak için ideal."
+    "de": "Ab Januar 2027 finden Sie Refuel Bucket auch im Lili Wiesbaden (ehemals Lilien-Carré), direkt am Hauptbahnhof — ideal zum Mitnehmen vor oder nach der Zugfahrt.",
+    "en": "From January 2027 you will also find Refuel Bucket inside Lili Wiesbaden (formerly Lilien-Carré), right at the main station — ideal for takeaway before or after your train.",
+    "tr": "Ocak 2027'den itibaren Refuel Bucket'ı Wiesbaden Hauptbahnhof'un hemen yanındaki Lili Wiesbaden'da (eski adıyla Lilien-Carré) da bulabilirsiniz — trenden önce veya sonra paket almak için ideal."
   },
   "metaTitle": {
     "de": "Refuel Bucket Lili Wiesbaden | Bahnhofsplatz 3",
@@ -48,8 +79,53 @@
     "tr": "Lili Wiesbaden'de Refuel Bucket | Bahnhofsplatz 3"
   },
   "metaDescription": {
-    "de": "Refuel Bucket im Einkaufszentrum Lili Wiesbaden, Bahnhofsplatz 3: Crispy Chicken und Burger, 100 % halal. Mo–Sa 10:30–21:00 Uhr, direkt am Hauptbahnhof.",
-    "en": "Refuel Bucket inside the Lili Wiesbaden shopping centre, Bahnhofsplatz 3: crispy chicken and burgers, 100% halal. Mon–Sat 10:30–21:00, right at the main station.",
-    "tr": "Lili Wiesbaden alışveriş merkezinde Refuel Bucket, Bahnhofsplatz 3: çıtır tavuk ve burger, %100 helal. Pzt–Cmt 10:30–21:00, tren garının hemen yanında."
+    "de": "Bald neu: Refuel Bucket im Lili Wiesbaden, Bahnhofsplatz 3, direkt am Hauptbahnhof. Crispy Chicken und Burger zum Mitnehmen – Eröffnung im Januar 2027.",
+    "en": "Coming soon: Refuel Bucket at Lili Wiesbaden, Bahnhofsplatz 3, right by the main station. Crispy chicken and burgers to go – opening in January 2027.",
+    "tr": "Yakında: Lili Wiesbaden, Bahnhofsplatz 3'te Refuel Bucket, tren garının hemen yanında. Paket çıtır tavuk ve burger – Ocak 2027'de açılıyor."
+  },
+  "openingNotice": {
+    "de": "Eröffnung im Januar 2027",
+    "en": "Opening in January 2027",
+    "tr": "Ocak 2027'de açılıyor"
+  },
+  "about": {
+    "de": {
+      "heading": "Crispy Chicken & Burger direkt am Wiesbadener Hauptbahnhof",
+      "paragraphs": [
+        "Ab Januar 2027 finden Sie Refuel Bucket auch im Lili Wiesbaden (ehemals Lilien-Carré), Bahnhofsplatz 3 – nur wenige Schritte vom Wiesbadener Hauptbahnhof entfernt.",
+        "Perfekt, wenn es schnell gehen muss: vor oder nach der Zugfahrt, in der Mittagspause oder beim Einkaufsbummel im Lili. Bestellen Sie direkt an der Theke oder rufen Sie vorab an und holen Sie Ihr Essen ohne Wartezeit ab.",
+        "Mit dem Auto erreichen Sie uns bequem über das Parkhaus (Einfahrt Klingholzstraße) oder die Tiefgarage (Einfahrt Kaiser-Friedrich-Ring) im Lili – zusammen über 1.100 Stellplätze, inklusive barrierefreier Plätze und E-Ladesäulen.",
+        "Wie in Biebrich wird jedes Hähnchen erst nach Ihrer Bestellung frisch paniert und frittiert – ohne Wärmelampe und ohne Vorkochen. Mit dem Wrap Vegan gibt es auch eine rein pflanzliche Option.",
+        "Nach der Eröffnung liefern wir über Wolt, Lieferando und Uber Eats nach Wiesbaden-Mitte, ins Westend und ins Rheingauviertel.",
+        "Öffnungszeiten: werden zur Eröffnung bekanntgegeben."
+      ]
+    },
+    "en": {
+      "heading": "Crispy Chicken & Burgers right next to Wiesbaden Central Station",
+      "paragraphs": [
+        "From January 2027, you'll also find Refuel Bucket at Lili Wiesbaden (formerly Lilien-Carré), Bahnhofsplatz 3 – just a few steps from Wiesbaden Hauptbahnhof.",
+        "Perfect when you're in a hurry: before or after your train, during your lunch break or while shopping at Lili. Order at the counter, or call ahead and pick up your food without waiting.",
+        "Coming by car? Use the multi-storey car park (entrance Klingholzstraße) or the underground car park (entrance Kaiser-Friedrich-Ring) at Lili – more than 1,100 spaces in total, including accessible spaces and EV charging points.",
+        "Just like in Biebrich, every piece of chicken is breaded and fried fresh only after you order – no heat lamps, no pre-cooking. The Vegan Wrap is a fully plant-based option.",
+        "After opening, we'll deliver via Wolt, Lieferando and Uber Eats to Wiesbaden-Mitte, Westend and Rheingauviertel.",
+        "Opening hours: to be announced at opening."
+      ]
+    },
+    "tr": {
+      "heading": "Wiesbaden Merkez İstasyonu'nun hemen yanında Crispy Chicken & Burger",
+      "paragraphs": [
+        "Ocak 2027'den itibaren Refuel Bucket'ı Lili Wiesbaden'da (eski adıyla Lilien-Carré), Bahnhofsplatz 3'te de bulabilirsiniz; Wiesbaden Hauptbahnhof'a yalnızca birkaç adım.",
+        "Acele ettiğinizde tam size göre: tren yolculuğundan önce ya da sonra, öğle arasında veya Lili'de alışveriş yaparken. Tezgâhtan sipariş verebilir ya da önceden arayıp yemeğinizi beklemeden alabilirsiniz.",
+        "Arabayla mı geliyorsunuz? Lili'nin katlı otoparkını (giriş: Klingholzstraße) ya da yeraltı otoparkını (giriş: Kaiser-Friedrich-Ring) kullanabilirsiniz; toplamda 1.100'ü aşkın park yeri, engelli park yerleri ve elektrikli araç şarj noktaları mevcut.",
+        "Biebrich'te olduğu gibi her tavuk parçası siparişinizden sonra taze olarak panelenip kızartılır; ısıtma lambası yok, önceden pişirme yok. Vegan Wrap ise tamamen bitkisel bir seçenek.",
+        "Açılıştan sonra Wolt, Lieferando ve Uber Eats üzerinden Wiesbaden-Mitte, Westend ve Rheingauviertel'e teslimat yapacağız.",
+        "Çalışma saatleri: Açılışta duyurulacak."
+      ]
+    }
+  },
+  "announcement": {
+    "de": "Bald neu: Refuel Bucket im Lili Wiesbaden am Hauptbahnhof",
+    "en": "Coming soon: Refuel Bucket at Lili Wiesbaden by the main station",
+    "tr": "Yakında: Lili Wiesbaden'da, tren garının yanında Refuel Bucket"
   }
 }

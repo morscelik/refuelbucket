@@ -17,9 +17,7 @@
     "eier"
   ],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "salate/salat-knuspriges-haehnchen.webp",
   "imageAlt": {
     "de": "Salat mit Knusprigem Hähnchen",

@@ -1,0 +1,46 @@
+---
+/**
+ * "4,9 ★ bei Google – 313 Bewertungen", linking to the branch's Google profile.
+ * Plain text by design: the numbers are updated by hand in the branch JSON and
+ * are not marked up as aggregateRating (see `organisationSchema`).
+ */
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  branch: CollectionEntry<'locations'>['data'];
+  class?: string;
+}
+
+const { lang, branch, class: className = '' } = Astro.props;
+const t = useTranslations(lang);
+const rating = branch.googleRating;
+const href = branch.googleBusinessUrl ?? branch.googleMapsUrl;
+
+const locale = lang === 'en' ? 'en-GB' : lang === 'tr' ? 'tr-TR' : 'de-DE';
+const text = rating
+  ? t.locations.googleRating
+      .replace('{rating}', new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(rating.rating))
+      .replace('{count}', new Intl.NumberFormat(locale).format(rating.count))
+  : null;
+---
+
+{
+  text && (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class:list={[
+        'inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface-2 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-amber',
+        className,
+      ]}
+    >
+      <span class="text-amber" aria-hidden="true">★</span>
+      <span>{text}</span>
+      <span class="sr-only"> {t.order.newTab}</span>
+    </a>
+  )
+}

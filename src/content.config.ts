@@ -114,6 +114,29 @@ const locations = defineCollection({
       })
       .default({ wolt: null, lieferando: null, uberEats: null }),
     areaServed: z.array(z.string()).default([]),
+    /**
+     * Set while a branch is announced but not yet open: the text replaces its
+     * opening hours everywhere, order buttons show as "bald verfügbar", the
+     * site-wide banner announces it, and no hours go into structured data.
+     * Remove the field on opening day — `openingHours` then takes over.
+     */
+    openingNotice: localised.optional(),
+    /** Site-wide banner text while `openingNotice` is set; the notice is appended. */
+    announcement: localised.optional(),
+    /**
+     * Shown as a plain "4,9 ★ bei Google" line linking to the profile.
+     * Updated by hand; deliberately NOT emitted as aggregateRating, since
+     * Google treats a business marking up its own rating as self-serving.
+     */
+    googleRating: z.object({ rating: z.number(), count: z.number() }).nullable().default(null),
+    /** The long branch description on its own page (heading + paragraphs). */
+    about: z
+      .object({
+        de: z.object({ heading: z.string(), paragraphs: z.array(z.string()) }),
+        en: z.object({ heading: z.string(), paragraphs: z.array(z.string()) }),
+        tr: z.object({ heading: z.string(), paragraphs: z.array(z.string()) }),
+      })
+      .optional(),
     intro: localised.optional(),
     metaTitle: localised.optional(),
     metaDescription: localised.optional(),

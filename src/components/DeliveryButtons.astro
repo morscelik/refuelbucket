@@ -15,6 +15,8 @@ interface Props {
 const { lang, branch, stacked = false, class: className = '' } = Astro.props;
 const t = useTranslations(lang);
 const phoneHref = branch.telephone ? `tel:${branch.telephone.replace(/\s/g, '')}` : null;
+/* Not open yet: platforms show as "bald verfügbar" and there is nothing to call ahead for. */
+const notice = branch.openingNotice?.[lang] ?? null;
 
 /*
  * Every platform button is shown for every branch. Until a branch has its own
@@ -42,6 +44,24 @@ const buttonClass =
 ---
 
 <div class={className}>
+  {notice && <p class="mb-4 inline-block rounded-full bg-amber px-4 py-1.5 text-sm font-bold text-bg">{notice}</p>}
+  {notice ? (
+    <ul class:list={['grid gap-3', !stacked && 'sm:grid-cols-2']}>
+      {site.orderPlatforms.map((platform) => (
+        <li>
+          <span
+            aria-disabled="true"
+            data-platform={platform.id}
+            data-branch={branch.slug}
+            class:list={[buttonClass, 'flex-col gap-0 border border-dashed border-line-strong bg-surface-2 text-ink-2 hover:translate-y-0']}
+          >
+            <span>{platform.name}</span>
+            <span class="text-xs font-medium">{t.order.soon}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  ) : (
   <ul class:list={['grid gap-3', !stacked && 'sm:grid-cols-2']}>
     {
       options.map((option) => (
@@ -77,4 +97,5 @@ const buttonClass =
       )
     }
   </ul>
+  )}
 </div>

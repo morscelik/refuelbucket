@@ -30,7 +30,7 @@ export const site = {
    * USt-IdNr. "soweit vorhanden", so while this is null the Impressum
    * leaves the section out rather than showing an empty heading.
    */
-  vatId: null as string | null,
+  vatId: 'DE464118792' as string | null,
 
   /** Compulsory IHK membership follows from § 2 IHKG: a GmbH entered in the
    *  Handelsregister and seated in Wiesbaden belongs to IHK Wiesbaden. */
@@ -55,13 +55,13 @@ export const site = {
 
   phone: '+49 177 8225196',
   phoneHref: '+491778225196',
-  email: 'refuel@refuelbucket.com',
+  email: 'info@refuelbucket.de',
 
   // Confirmed WhatsApp-capable; same number as `phone`. Enables the
   // floating WhatsApp button (`WhatsAppButton.astro`).
   whatsapp: '491778225196' as string | null,
-  franchiseEmail: 'refuel@refuelbucket.com',
-  careersEmail: 'refuel@refuelbucket.com',
+  franchiseEmail: 'info@refuelbucket.de',
+  careersEmail: 'info@refuelbucket.de',
 
   address: {
     streetAddress: 'Äppelallee 69',
@@ -71,7 +71,8 @@ export const site = {
     addressCountry: 'DE',
   },
 
-  priceRange: '€',
+  // Matches the range shown on the branches' Google Business Profiles.
+  priceRange: '€10–20',
   servesCuisine: ['Fried Chicken', 'Burger', 'Fast Food'],
 
   sameAs: [

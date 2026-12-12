@@ -6,6 +6,7 @@ import MarqueeStrip from '../components/MarqueeStrip.astro';
 import Section from '../components/Section.astro';
 import Datasheet from '../components/Datasheet.astro';
 import DeliveryButtons from '../components/DeliveryButtons.astro';
+import GoogleRating from '../components/GoogleRating.astro';
 import MenuBillboard from '../components/MenuBillboard.astro';
 import StoryCollage from '../components/StoryCollage.astro';
 import QuickContactForm from '../components/QuickContactForm.astro';
@@ -16,7 +17,7 @@ import storyImage2 from '../assets/scene/story-collage-2.webp';
 import { useTranslations } from '../i18n/ui';
 import { path, locationPath, type Lang } from '../i18n/routes';
 import { site } from '../data/site';
-import { getMenuItems, getLocations, groupOpeningHours } from '../utils/content';
+import { getMenuItems, getLocations, branchHourRows } from '../utils/content';
 
 interface Props {
   lang: Lang;
@@ -144,6 +145,7 @@ const principleIcons = ['⚡', '☪', '🌱', '✅'];
         germanLocations.map((entry) => (
           <article class="card p-6 sm:p-8">
             <h3 class="font-display text-xl font-bold text-ink">{entry.data.name}</h3>
+            {entry.data.googleRating && <GoogleRating lang={lang} branch={entry.data} class="mt-4" />}
 
             <Datasheet
               class="mt-5"
@@ -152,7 +154,7 @@ const principleIcons = ['⚡', '☪', '🌱', '✅'];
                   key: t.locations.address,
                   value: `${entry.data.streetAddress}, ${entry.data.postalCode} ${entry.data.addressLocality}`,
                 },
-                ...groupOpeningHours(entry.data.openingHours, t.locations.dayShort, t.locations.closed),
+                ...branchHourRows(entry.data, lang, t.locations.dayShort, t.locations.closed, t.locations.hours),
               ]}
             />
 

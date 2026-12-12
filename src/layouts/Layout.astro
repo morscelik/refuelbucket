@@ -13,7 +13,7 @@ import SocialSidebar from '../components/SocialSidebar.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
 
 import { useTranslations } from '../i18n/ui';
-import { LANGS, SITE_URL, absolute, normaliseCanonical, resolveAlternates, type Lang } from '../i18n/routes';
+import { LANGS, SITE_URL, absolute, normaliseCanonical, path, resolveAlternates, type Lang } from '../i18n/routes';
 import { site } from '../data/site';
 import { getGermanBranches } from '../utils/content';
 import { organisationSchema, websiteSchema } from '../utils/schema';
@@ -89,7 +89,16 @@ const resolvedAlternates = alternates ?? routeAlternates;
 const resolvedNavAlternates = navAlternates ?? routeAlternates;
 
 const branchesWithPages = (await getGermanBranches()).filter((entry) => entry.data.hasDetailPage);
-const globalSchemas = [organisationSchema(branchesWithPages.map((entry) => entry.data)), websiteSchema()];
+/*
+ * The Organization node (with the company's registered seat) only goes on the
+ * homepage: on a branch page it would put a second address next to the
+ * branch's own. Other pages still reference it by @id.
+ */
+const isHome = Astro.url.pathname === path('home', lang);
+const globalSchemas = [
+  ...(isHome ? [organisationSchema(branchesWithPages.map((entry) => entry.data))] : []),
+  websiteSchema(),
+];
 ---
 
 <!doctype html>

@@ -20,9 +20,7 @@
     "senf"
   ],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "burger/samurai-haehnchen-burger.webp",
   "imageAlt": {
     "de": "Samurai Hähnchen Burger",

@@ -17,9 +17,7 @@
     "milch"
   ],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "burger/mexikanischer-haehnchenburger.webp",
   "imageAlt": {
     "de": "Mexikanischer Hähnchenburger",

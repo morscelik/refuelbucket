@@ -18,9 +18,7 @@
     "milch"
   ],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "knuspriges-haehnchen/haehnchenschnitzel.webp",
   "imageAlt": {
     "de": "Hähnchenschnitzel mit Pommes und Salat",

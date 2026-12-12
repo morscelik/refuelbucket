@@ -17,9 +17,7 @@
     "milch"
   ],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "wraps/wrap-hamburger-style.webp",
   "imageAlt": {
     "de": "Wrap Hamburger Style mit Pommes",

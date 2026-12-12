@@ -44,22 +44,20 @@ const de = {
   },
 
   home: {
-    metaTitle: 'Refuel Bucket Wiesbaden | Crispy Chicken & Burger, 100 % Halal',
+    metaTitle: 'Refuel Bucket Wiesbaden | Crispy Chicken & Burger',
     metaDescription:
-      'Knuspriges Hähnchen, Burger und Wraps in Wiesbaden — 100 % halal, frisch auf Bestellung zubereitet. Zwei Filialen, Mo–Sa 10:30–21:00 Uhr.',
+      'Knuspriges Hähnchen, Burger und Wraps in Wiesbaden — frisch auf Bestellung paniert und frittiert, ohne Wärmelampe. Mo–Sa 10:30–21:00 Uhr.',
     h1: 'TASTE THE\nCRUNCH',
-    lead: 'Frisch auf Bestellung frittiert. 100 % halal. Kein Wärmelampen-Essen.',
+    lead: 'Frisch auf Bestellung frittiert. Kein Wärmelampen-Essen.',
     ctaOrder: 'Jetzt bestellen',
     heroPlaces: 'Wiesbaden',
     scrollCue: 'Scrollen',
     heroBadges: [
-      { icon: '☪', label: 'Halal' },
       { icon: '⚡', label: 'Frisch' },
       { icon: '🌱', label: 'Vegan' },
     ],
     ctaMenu: 'Menü ansehen',
     marquee: [
-      '100 % HALAL',
       'FRISCH FRITTIERT',
       'CRISPY CHICKEN',
       'VEGANE OPTIONEN',
@@ -84,7 +82,7 @@ const de = {
       },
       {
         title: 'Vegane Optionen',
-        body: 'Der Veggie Crunch Wrap ist rein pflanzlich. Alle veganen und vegetarischen Gerichte sind in der Karte gekennzeichnet.',
+        body: 'Der Wrap Vegan ist rein pflanzlich. Alle veganen und vegetarischen Gerichte sind in der Karte gekennzeichnet.',
       },
       {
         title: 'Allergene deklariert',
@@ -111,13 +109,13 @@ const de = {
       'Bei <strong>Refuel Bucket</strong> glauben wir, dass Fast Food mehr als nur schnell sein sollte — es muss vor allem eines sein: <strong>außergewöhnlich lecker</strong>.',
     storyP2:
       'Angefangen in der Türkei und mittlerweile mit zwei Filialen in Wiesbaden, bringen wir unsere Leidenschaft für das perfekte knusprige Hähnchen direkt zu Ihnen. Unser Geheimnis? Keine Kompromisse bei der Qualität.',
-    storyBullets: ['Täglich frische Zutaten', 'Hausgemachte Saucen & Marinaden', 'Zertifizierte Halal-Qualität'],
+    storyBullets: ['Täglich frische Zutaten', 'Hausgemachte Saucen & Marinaden', 'Frisch auf Bestellung zubereitet'],
     storySignature: 'Ihr Refuel Bucket Team',
     imageAlt: {
       counter: 'Theke von Refuel Bucket mit beleuchteter Menütafel und Getränkekühlschränken',
       wingsOffer:
         'Aktion Wings Classic: Chicken Wings und Kartoffelspalten im Refuel-Bucket-Becher, 6 Stück für 7,90 € statt 10,90 €',
-      naturlichBox: 'Näturlich Box für 4,90 €: knusprige Hähnchenstreifen und Kartoffelspalten in der Refuel-Bucket-Box',
+      naturlichBox: 'Natürlich Box für 4,90 €: knusprige Hähnchenstreifen und Kartoffelspalten in der Refuel-Bucket-Box',
       burgerMeal: 'Crispy-Chicken-Burger mit Käse, Tomate und Salat, dazu Pommes im Refuel-Bucket-Becher und eine Cola',
       chickenBucket: 'Knusprig frittierte Hähnchenteile und Kartoffelspalten im Refuel-Bucket-Becher auf einem Holzbrett',
     },
@@ -200,6 +198,7 @@ const de = {
     mainBranch: 'Hauptfiliale',
     orderHere: 'Hier bestellen',
     writeReview: 'Bewertung schreiben',
+    googleRating: '{rating} ★ bei Google – {count} Bewertungen',
     days: {
       monday: 'Montag',
       tuesday: 'Dienstag',
@@ -487,6 +486,8 @@ const de = {
     byPhone: 'Telefonisch bestellen & abholen',
     newTab: '(öffnet in neuem Tab)',
     close: 'Schließen',
+    soon: 'bald verfügbar',
+    meanwhile: 'Bis dahin bestellen bei',
   },
 
   allergens: {
@@ -530,21 +531,20 @@ const en: Dict = {
   },
 
   home: {
-    metaTitle: 'Refuel Bucket Wiesbaden | Crispy Chicken & Burgers, 100% Halal',
+    metaTitle: 'Refuel Bucket Wiesbaden | Crispy Chicken & Burgers',
     metaDescription:
-      'Crispy fried chicken, burgers and wraps in Wiesbaden — 100% halal, made fresh to order. Two branches, Mon–Sat 10:30–21:00.',
+      'Crispy fried chicken, burgers and wraps in Wiesbaden — breaded and fried fresh to order, no heat lamps. Mon–Sat 10:30–21:00.',
     h1: 'TASTE THE\nCRUNCH',
-    lead: 'Fried after you order. 100% halal. Nothing sitting under a heat lamp.',
+    lead: 'Fried after you order. Nothing sitting under a heat lamp.',
     ctaOrder: 'Order now',
     heroPlaces: 'Wiesbaden',
     scrollCue: 'Scroll',
     heroBadges: [
-      { icon: '☪', label: 'Halal' },
       { icon: '⚡', label: 'Fresh' },
       { icon: '🌱', label: 'Vegan' },
     ],
     ctaMenu: 'View menu',
-    marquee: ['100% HALAL', 'FRIED TO ORDER', 'CRISPY CHICKEN', 'VEGAN OPTIONS', 'WIESBADEN'],
+    marquee: ['FRIED TO ORDER', 'CRISPY CHICKEN', 'VEGAN OPTIONS', 'WIESBADEN'],
     highlightsKicker: 'From the menu',
     highlightsLead: 'What leaves the counter most often.',
     highlightsTitle1: 'Our',
@@ -564,7 +564,7 @@ const en: Dict = {
       },
       {
         title: 'Vegan options',
-        body: 'The Veggie Crunch Wrap is fully plant-based. Every vegan and vegetarian dish is marked on the menu.',
+        body: 'The Vegan Wrap is fully plant-based. Every vegan and vegetarian dish is marked on the menu.',
       },
       {
         title: 'Allergens declared',
@@ -591,13 +591,13 @@ const en: Dict = {
       'At <strong>Refuel Bucket</strong>, we believe fast food should be more than just fast — above all, it must be <strong>exceptionally delicious</strong>.',
     storyP2:
       'Starting in Turkey and now with two branches in Wiesbaden, we bring our passion for the perfect crispy chicken directly to you. Our secret? No compromises on quality.',
-    storyBullets: ['Daily fresh ingredients', 'Homemade sauces & marinades', 'Certified Halal quality'],
+    storyBullets: ['Daily fresh ingredients', 'Homemade sauces & marinades', 'Made fresh to order'],
     storySignature: 'Your Refuel Bucket Team',
     imageAlt: {
       counter: 'Refuel Bucket counter with an illuminated menu board and drinks fridges',
       wingsOffer:
         'Wings Classic offer: chicken wings and potato wedges in a Refuel Bucket cup, 6 pieces for €7.90 instead of €10.90',
-      naturlichBox: 'Näturlich Box for €4.90: crispy chicken strips and potato wedges in a Refuel Bucket box',
+      naturlichBox: 'Natürlich Box for €4.90: crispy chicken strips and potato wedges in a Refuel Bucket box',
       burgerMeal: 'Crispy chicken burger with cheese, tomato and lettuce, with fries in a Refuel Bucket cup and a cola',
       chickenBucket: 'Crispy fried chicken pieces and potato wedges in a Refuel Bucket cup on a wooden board',
     },
@@ -680,6 +680,7 @@ const en: Dict = {
     mainBranch: 'Main branch',
     orderHere: 'Order here',
     writeReview: 'Write a review',
+    googleRating: '{rating} ★ on Google – {count} reviews',
     days: {
       monday: 'Monday',
       tuesday: 'Tuesday',
@@ -967,6 +968,8 @@ const en: Dict = {
     byPhone: 'Order by phone & collect',
     newTab: '(opens in a new tab)',
     close: 'Close',
+    soon: 'coming soon',
+    meanwhile: 'Until then, order from',
   },
 
   allergens: {
@@ -1008,22 +1011,20 @@ const tr: Dict = {
   },
 
   home: {
-    metaTitle: 'Refuel Bucket Wiesbaden | Çıtır Tavuk ve Burger, %100 Helal',
+    metaTitle: 'Refuel Bucket Wiesbaden | Çıtır Tavuk ve Burger',
     metaDescription:
-      'Wiesbaden’da çıtır kızarmış tavuk, burger ve wrap — %100 helal, sipariş üzerine taze hazırlanır. İki şube, Pzt–Cmt 10:30–21:00.',
+      'Wiesbaden’da çıtır kızarmış tavuk, burger ve wrap — sipariş üzerine taze panelenip kızartılır, ısıtıcı lamba yok. Pzt–Cmt 10:30–21:00.',
     h1: 'TASTE THE\nCRUNCH',
-    lead: 'Sipariş verildikten sonra kızartılır. %100 helal. Isıtıcı lamba altında bekleyen yemek yok.',
+    lead: 'Sipariş verildikten sonra kızartılır. Isıtıcı lamba altında bekleyen yemek yok.',
     ctaOrder: 'Sipariş ver',
     heroPlaces: 'Wiesbaden',
     scrollCue: 'Kaydır',
     heroBadges: [
-      { icon: '☪', label: 'Helal' },
       { icon: '⚡', label: 'Taze' },
       { icon: '🌱', label: 'Vegan' },
     ],
     ctaMenu: 'Menüyü gör',
     marquee: [
-      '%100 HELAL',
       'SİPARİŞ ÜZERİNE KIZARTILIR',
       'ÇITIR TAVUK',
       'VEGAN SEÇENEK',
@@ -1048,7 +1049,7 @@ const tr: Dict = {
       },
       {
         title: 'Vegan seçenek',
-        body: 'Veggie Crunch Wrap tamamen bitkisel. Vegan ve vejetaryen ürünlerin hepsi menüde işaretli.',
+        body: 'Vegan Wrap tamamen bitkisel. Vegan ve vejetaryen ürünlerin hepsi menüde işaretli.',
       },
       {
         title: 'Alerjen bildirimi',
@@ -1075,13 +1076,13 @@ const tr: Dict = {
       '<strong>Refuel Bucket</strong> olarak, fast food\'un sadece hızlı olmaktan öteye geçmesi gerektiğine inanıyoruz — her şeyden önce <strong>olağanüstü lezzetli</strong> olmalı.',
     storyP2:
       'Türkiye\'de başlayan ve şimdi Wiesbaden\'da iki şubeye uzanan yolculuğumuzda, mükemmel çıtır tavuk tutkumuzu doğrudan size getiriyoruz. Sırrımız mı? Kaliteden asla ödün vermemek.',
-    storyBullets: ['Günlük taze malzemeler', 'Ev yapımı soslar ve marinasyon', 'Sertifikalı Helal kalite'],
+    storyBullets: ['Günlük taze malzemeler', 'Ev yapımı soslar ve marinasyon', 'Sipariş üzerine taze hazırlanır'],
     storySignature: 'Refuel Bucket Ekibiniz',
     imageAlt: {
       counter: 'Aydınlatmalı menü panosu ve içecek dolaplarıyla Refuel Bucket tezgâhı',
       wingsOffer:
         'Wings Classic kampanyası: Refuel Bucket kovasında tavuk kanatları ve elma dilim patates, 10,90 € yerine 6 adet 7,90 €',
-      naturlichBox: '4,90 € Näturlich Box: Refuel Bucket kutusunda çıtır tavuk şeritleri ve elma dilim patates',
+      naturlichBox: '4,90 € Natürlich Box: Refuel Bucket kutusunda çıtır tavuk şeritleri ve elma dilim patates',
       burgerMeal: 'Peynir, domates ve marullu çıtır tavuk burger; yanında Refuel Bucket kovasında patates kızartması ve kola',
       chickenBucket: 'Ahşap tahta üzerinde Refuel Bucket kovasında çıtır kızarmış tavuk parçaları ve elma dilim patates',
     },
@@ -1164,6 +1165,7 @@ const tr: Dict = {
     mainBranch: 'Merkez şube',
     orderHere: 'Buradan sipariş ver',
     writeReview: 'Yorum yaz',
+    googleRating: "Google'da {rating} ★ – {count} yorum",
     days: {
       monday: 'Pazartesi',
       tuesday: 'Salı',
@@ -1451,6 +1453,8 @@ const tr: Dict = {
     byPhone: 'Telefonla sipariş ver, gel al',
     newTab: '(yeni sekmede açılır)',
     close: 'Kapat',
+    soon: 'yakında',
+    meanwhile: 'O zamana kadar sipariş için:',
   },
 
   allergens: {

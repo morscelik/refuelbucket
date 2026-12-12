@@ -18,9 +18,7 @@
     "milch"
   ],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "knuspriges-haehnchen/wings-classic.webp",
   "imageAlt": {
     "de": "Wings Classic mit Pommes (6 Stk.)",

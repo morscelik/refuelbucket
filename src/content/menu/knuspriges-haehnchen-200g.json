@@ -18,9 +18,7 @@
     "milch"
   ],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "knuspriges-haehnchen/knuspriges-haehnchen-200g.webp",
   "imageAlt": {
     "de": "Knuspriges Hähnchen (200 g) mit Pommes",

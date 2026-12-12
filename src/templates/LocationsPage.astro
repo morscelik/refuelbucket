@@ -7,7 +7,7 @@ import Datasheet from '../components/Datasheet.astro';
 
 import { useTranslations } from '../i18n/ui';
 import { path, locationPath, type Lang } from '../i18n/routes';
-import { getLocations, groupOpeningHours } from '../utils/content';
+import { getLocations, branchHourRows } from '../utils/content';
 import { breadcrumbSchema } from '../utils/schema';
 
 interface Props {
@@ -25,7 +25,7 @@ const crumbs = [
 ];
 
 function hourRows(entry: (typeof locations)[number]) {
-  return groupOpeningHours(entry.data.openingHours, t.locations.dayShort, t.locations.closed);
+  return branchHourRows(entry.data, lang, t.locations.dayShort, t.locations.closed, t.locations.hours);
 }
 ---
 

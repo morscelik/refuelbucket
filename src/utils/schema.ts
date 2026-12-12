@@ -63,11 +63,12 @@ function branchId(location: Location) {
 }
 
 /**
- * The brand itself, referenced by @id from every other node. Address and
- * hours belong to the branches, which point back here via parentOrganization.
+ * The brand itself, referenced by @id from every other node. Its address is
+ * the company's registered seat; restaurant addresses and hours belong to
+ * the branches, which point back here via parentOrganization.
  *
- * No aggregateRating is emitted: we have no verifiable review data, and
- * inventing one violates Google's structured data policy.
+ * No aggregateRating is emitted: Google treats a business marking up its own
+ * rating as self-serving, so the Google score is shown as plain text only.
  */
 export function organisationSchema(branches: Location[]) {
   return {
@@ -80,6 +81,15 @@ export function organisationSchema(branches: Location[]) {
     image: DEFAULT_IMAGE_URL,
     email: site.email,
     telephone: site.phone,
+    // The company's registered seat (Impressum), not a restaurant address.
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.legalAddress.streetAddress,
+      postalCode: site.legalAddress.postalCode,
+      addressLocality: site.legalAddress.addressLocality,
+      addressRegion: site.address.addressRegion,
+      addressCountry: site.address.addressCountry,
+    },
     ...(branches.length ? { subOrganization: branches.map((branch) => ({ '@id': branchId(branch) })) } : {}),
     ...(site.sameAs.length ? { sameAs: [...site.sameAs] } : {}),
   };
@@ -160,7 +170,8 @@ export function locationSchema(location: Location, pagePath: string, lang: Lang)
     ...(location.email ? { email: location.email } : {}),
     priceRange: site.priceRange,
     servesCuisine: [...site.servesCuisine],
-    openingHoursSpecification: openingHoursSpecification(location.openingHours),
+    // A branch that has not opened yet publishes no hours at all.
+    ...(location.openingNotice ? {} : { openingHoursSpecification: openingHoursSpecification(location.openingHours) }),
     hasMap: location.googleBusinessUrl ?? location.googleMapsUrl,
     areaServed: location.areaServed.map((name) => ({ '@type': 'Place', name })),
     ...(location.intro ? { description: location.intro[lang] } : {}),

@@ -14,9 +14,7 @@
   "price": 13.9,
   "allergens": [],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "pfannen-gerichte/mexikanisches-haehnchen.webp",
   "imageAlt": {
     "de": "Mexikanisches Hähnchen",

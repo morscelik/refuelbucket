@@ -16,9 +16,7 @@
     "milch"
   ],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "pfannen-gerichte/curry-haehnchen.webp",
   "imageAlt": {
     "de": "Curry-Hähnchen",

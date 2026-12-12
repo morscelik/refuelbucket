@@ -6,10 +6,11 @@ import PageHeader from '../components/PageHeader.astro';
 import Datasheet from '../components/Datasheet.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import DeliveryButtons from '../components/DeliveryButtons.astro';
+import GoogleRating from '../components/GoogleRating.astro';
 
 import { useTranslations } from '../i18n/ui';
 import { path, locationPath, type Lang } from '../i18n/routes';
-import { groupOpeningHours } from '../utils/content';
+import { branchHourRows } from '../utils/content';
 import { breadcrumbSchema, locationSchema } from '../utils/schema';
 
 interface Props {
@@ -28,7 +29,8 @@ const crumbs = [
   { name: location.name, href: pagePath },
 ];
 
-const hourRows = groupOpeningHours(location.openingHours, t.locations.days, t.locations.closed);
+const about = location.about?.[lang];
+const hourRows = branchHourRows(location, lang, t.locations.days, t.locations.closed, t.locations.hours);
 ---
 
 <Layout
@@ -40,9 +42,25 @@ const hourRows = groupOpeningHours(location.openingHours, t.locations.days, t.lo
   schemas={[breadcrumbSchema(crumbs), locationSchema(location, pagePath, lang)]}
 >
   <Breadcrumbs lang={lang} crumbs={crumbs} />
-  <PageHeader title={location.name} lead={location.intro?.[lang]} />
+  <PageHeader title={location.name} lead={about ? undefined : location.intro?.[lang]} />
 
   <div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+    {
+      (about || location.googleRating) && (
+        <section class="mb-12 max-w-[70ch]">
+          {location.googleRating && <GoogleRating lang={lang} branch={location} />}
+          {about && (
+            <>
+              <h2 class="mt-6 font-display text-2xl font-bold text-ink sm:text-3xl">{about.heading}</h2>
+              {about.paragraphs.map((paragraph) => (
+                <p class="mt-4 leading-relaxed text-ink-2">{paragraph}</p>
+              ))}
+            </>
+          )}
+        </section>
+      )
+    }
+
     <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
       <div class="card p-6 sm:p-8">
         <h2 class="kicker">{t.locations.address}</h2>
@@ -90,7 +108,7 @@ const hourRows = groupOpeningHours(location.openingHours, t.locations.days, t.lo
           >
             {t.locations.route}
           </a>
-          {location.googleReviewUrl && (
+          {location.googleReviewUrl && !location.openingNotice && (
             <a href={location.googleReviewUrl} target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
               {t.locations.writeReview}
             </a>

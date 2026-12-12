@@ -18,9 +18,7 @@
     "senf"
   ],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "burger/knuspriger-haehnchen-burger.webp",
   "imageAlt": {
     "de": "Knuspriger Hähnchen Burger",

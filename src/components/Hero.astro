@@ -39,6 +39,7 @@ const campaignSlides = [
       widths={[768, 1200, 1920]}
       sizes="100vw"
       format="webp"
+      quality={90}
       class="hero__photo absolute inset-0 hidden h-full w-full object-cover object-[center_30%] md:block lg:object-center"
       loading="eager"
       fetchpriority="high"
@@ -49,6 +50,7 @@ const campaignSlides = [
       widths={[400, 600, 750]}
       sizes="100vw"
       format="webp"
+      quality={90}
       class="hero__photo absolute inset-0 block h-full w-full object-cover object-top md:hidden"
       loading="eager"
       fetchpriority="high"
@@ -56,7 +58,7 @@ const campaignSlides = [
 
     <div class="hero__overlay absolute inset-0" aria-hidden="true"></div>
 
-    <div class="relative mx-auto w-full max-w-7xl px-4 pb-14 pt-24 pointer-events-auto sm:px-6 md:py-28">
+    <div class="hero__copy relative mx-auto w-full max-w-7xl px-4 pb-14 pt-24 pointer-events-auto sm:px-6 md:py-28">
       <div class="max-w-2xl">
         <p class="kicker">{t.home.heroPlaces}</p>
 
@@ -99,6 +101,7 @@ const campaignSlides = [
           widths={[768, 1280, 1920]}
           sizes="100vw"
           format="webp"
+          quality={90}
           class="absolute inset-0 hidden h-full w-full object-cover md:block"
           loading="lazy"
         />
@@ -108,6 +111,7 @@ const campaignSlides = [
           widths={[400, 600, 750]}
           sizes="100vw"
           format="webp"
+          quality={90}
           class="absolute inset-0 block h-full w-full object-cover md:hidden"
           loading="lazy"
         />
@@ -182,37 +186,34 @@ const campaignSlides = [
   .hero__topscrim {
     background: linear-gradient(
       to bottom,
-      rgba(13, 9, 8, 0.72) 0%,
-      rgba(13, 9, 8, 0.34) 48%,
+      rgba(13, 9, 8, 0.5) 0%,
+      rgba(13, 9, 8, 0.18) 48%,
       transparent 100%
     );
   }
 
   .hero__photo {
-    filter: brightness(0.6) saturate(1.1);
+    filter: brightness(0.9) saturate(1.1);
   }
 
   .hero__overlay {
     background:
-      linear-gradient(to bottom, rgba(13, 9, 8, 0.35) 0%, rgba(13, 9, 8, 0.2) 40%, rgba(13, 9, 8, 0.6) 100%),
-      linear-gradient(to right, rgba(13, 9, 8, 0.35) 0%, transparent 70%);
+      linear-gradient(to bottom, rgba(13, 9, 8, 0.1) 0%, transparent 40%, rgba(13, 9, 8, 0.35) 100%),
+      linear-gradient(to right, rgba(13, 9, 8, 0.45) 0%, transparent 55%);
   }
 
-  /* Moving gradient text on the hero's accent word only — the original
-     site's exact treatment, kept scoped here rather than promoted to a
-     site-wide token until asked to take it further. */
+  /* With the photo this light, a soft shadow keeps the headline readable. */
+  .hero__copy {
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  /* The accent word in the brand amber used by the buttons and kickers —
+     a solid colour, so the headline's shadow cannot show through the
+     letters the way it did through the old transparent gradient fill. */
   .hero__accent {
     display: block;
-    background: linear-gradient(
-      135deg,
-      var(--color-hero-orange) 0%,
-      var(--color-hero-amber) 50%,
-      var(--color-hero-orange-light) 100%
-    );
-    background-size: 200% auto;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shimmer 3s ease-in-out infinite;
+    color: var(--color-amber);
+    text-shadow: none;
+    filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.4));
   }
 </style>

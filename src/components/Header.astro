@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logos/logo.webp';
 import { useTranslations } from '../i18n/ui';
-import { LANGS, path, type Lang } from '../i18n/routes';
+import { LANGS, path, locationPath, type Lang } from '../i18n/routes';
+import { getGermanBranches } from '../utils/content';
 
 interface Props {
   lang: Lang;
@@ -15,6 +16,15 @@ interface Props {
 const { lang, alternates, overlay = false } = Astro.props;
 const t = useTranslations(lang);
 const current = Astro.url.pathname;
+
+/* An announced-but-not-open branch gets a one-line banner above the bar. */
+const upcoming = (await getGermanBranches()).find((entry) => entry.data.openingNotice && entry.data.announcement);
+const banner = upcoming
+  ? {
+      href: locationPath(upcoming.data.slug, lang),
+      text: `${upcoming.data.announcement![lang]} – ${upcoming.data.openingNotice![lang]}`,
+    }
+  : null;
 
 const nav = [
   { href: path('menu', lang), label: t.nav.menu },
@@ -36,6 +46,18 @@ const isCurrent = (href: string) => current === href;
   ]}
   data-overlay={overlay ? 'true' : 'false'}
 >
+  {
+    banner && (
+      <a
+        href={banner.href}
+        data-announcement
+        class="flex h-9 items-center justify-center bg-amber px-4 text-xs font-bold text-bg transition-colors hover:bg-amber-dark sm:text-sm"
+      >
+        <span class="truncate">{banner.text}</span>
+        <span aria-hidden="true" class="ml-2 shrink-0">→</span>
+      </a>
+    )
+  }
   <div class="mx-auto flex h-20 max-w-7xl items-center gap-6 px-4 sm:px-6">
     <a href={path('home', lang)} class="shrink-0" aria-label={t.nav.home}>
       <Image src={logo} alt="Refuel Bucket" width={220} height={75} class="h-12 w-auto" loading="eager" />
@@ -168,7 +190,14 @@ const isCurrent = (href: string) => current === href;
   </div>
 </header>
 
-{!overlay && <div class="h-20" aria-hidden="true"></div>}
+{
+  /* Spacer for the fixed bar; over a hero only the banner strip needs room. */
+  !overlay ? (
+    <div class:list={[banner ? 'h-29' : 'h-20']} aria-hidden="true"></div>
+  ) : (
+    banner && <div class="h-9" aria-hidden="true"></div>
+  )
+}
 
 <script>
   const header = document.getElementById('site-header');

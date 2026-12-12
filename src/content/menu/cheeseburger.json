@@ -19,9 +19,7 @@
     "senf"
   ],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "burger/cheeseburger.webp",
   "imageAlt": {
     "de": "Cheeseburger",

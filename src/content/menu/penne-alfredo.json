@@ -17,9 +17,7 @@
     "milch"
   ],
   "allergensVerified": false,
-  "labels": [
-    "halal"
-  ],
+  "labels": [],
   "image": "nudeln/penne-alfredo.webp",
   "imageAlt": {
     "de": "Penne Alfredo",

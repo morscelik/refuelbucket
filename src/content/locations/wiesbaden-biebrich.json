@@ -10,26 +10,57 @@
   "addressLocality": "Wiesbaden",
   "addressRegion": "Hessen",
   "addressCountry": "DE",
-  "geo": { "lat": 50.0472, "lng": 8.226 },
+  "geo": {
+    "lat": 50.0472,
+    "lng": 8.226
+  },
   "telephone": "+49 177 8225196",
-  "email": "refuel@refuelbucket.com",
+  "email": "info@refuelbucket.de",
   "openingHours": [
-    { "day": "monday", "opens": "10:30", "closes": "21:00" },
-    { "day": "tuesday", "opens": "10:30", "closes": "21:00" },
-    { "day": "wednesday", "opens": "10:30", "closes": "21:00" },
-    { "day": "thursday", "opens": "10:30", "closes": "21:00" },
-    { "day": "friday", "opens": "10:30", "closes": "21:00" },
-    { "day": "saturday", "opens": "10:30", "closes": "21:00" },
-    { "day": "sunday", "opens": null, "closes": null }
+    {
+      "day": "monday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "tuesday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "wednesday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "thursday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "friday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "saturday",
+      "opens": "10:30",
+      "closes": "21:00"
+    },
+    {
+      "day": "sunday",
+      "opens": null,
+      "closes": null
+    }
   ],
   "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%C3%84ppelallee+69%2C+65203+Wiesbaden",
   "googleMapsEmbed": "https://www.google.com/maps?q=%C3%84ppelallee+69%2C+65203+Wiesbaden&output=embed",
-  "googleBusinessUrl": null,
-  "googleReviewUrl": null,
+  "googleBusinessUrl": "https://share.google/EBw3SGoCBKzczxS0Y",
+  "googleReviewUrl": "https://g.page/r/CR_wb3DmvEDVEBM/review",
   "orderLinks": {
     "wolt": "https://wolt.com/de/deu/wiesbaden/restaurant/refuel-bucket-wiesbaden",
     "lieferando": "https://www.lieferando.de/en/menu/refuel-bucket",
-    "uberEats": "https://www.ubereats.com/de/store/refuel-bucket/"
+    "uberEats": "https://www.ubereats.com/de/store/refuel-bucket/i3UL4KWhX1WXSTb8Unhvqw"
   },
   "areaServed": [
     "Wiesbaden-Biebrich",
@@ -50,8 +81,44 @@
     "tr": "Refuel Bucket Wiesbaden-Biebrich | Äppelallee 69"
   },
   "metaDescription": {
-    "de": "Refuel Bucket in Wiesbaden-Biebrich, Äppelallee 69: Crispy Chicken und Burger, 100 % halal. Mo–Sa 10:30–21:00 Uhr, sonntags geschlossen.",
-    "en": "Refuel Bucket in Wiesbaden-Biebrich, Äppelallee 69: crispy chicken and burgers, 100% halal. Mon–Sat 10:30–21:00, closed Sundays.",
-    "tr": "Wiesbaden-Biebrich, Äppelallee 69’da Refuel Bucket: çıtır tavuk ve burger, %100 helal. Pzt–Cmt 10:30–21:00, pazar kapalı."
+    "de": "Refuel Bucket in Wiesbaden-Biebrich, Äppelallee 69: Crispy Chicken und Burger, frisch auf Bestellung. Mo–Sa 10:30–21:00 Uhr, kostenlose Parkplätze.",
+    "en": "Refuel Bucket in Wiesbaden-Biebrich, Äppelallee 69: crispy chicken and burgers, fried to order. Mon–Sat 10:30–21:00, free parking right outside.",
+    "tr": "Wiesbaden-Biebrich, Äppelallee 69’da Refuel Bucket: sipariş üzerine taze çıtır tavuk ve burger. Pzt–Cmt 10:30–21:00, ücretsiz otopark."
+  },
+  "googleRating": {
+    "rating": 4.9,
+    "count": 313
+  },
+  "about": {
+    "de": {
+      "heading": "Crispy Chicken & Burger in Wiesbaden-Biebrich",
+      "paragraphs": [
+        "Unsere Filiale in Biebrich finden Sie in der Äppelallee 69 im Äppelallee-Center. Ideal für die Mittagspause, nach dem Einkauf oder wenn es abends schnell gehen soll.",
+        "Bei uns wird jedes Hähnchen erst nach Ihrer Bestellung frisch paniert und frittiert – ohne Wärmelampe und ohne Vorkochen. So bleibt die Panade knusprig und das Fleisch saftig. Mit dem Wrap Vegan gibt es auch eine rein pflanzliche Option. Die Allergene finden Sie bei jedem Gericht auf unserer Speisekarte.",
+        "Essen Sie bei uns, nehmen Sie Ihr Essen mit oder bestellen Sie telefonisch vorab und holen Sie es ohne Wartezeit ab. Wir liefern über Wolt, Lieferando und Uber Eats nach Wiesbaden-Biebrich, Wiesbaden-Mitte, Dotzheim, Schierstein, ins Rheingauviertel und nach Mainz-Kastel.",
+        "Parken ist ganz einfach: Das Äppelallee-Center bietet über 1.000 kostenlose Parkplätze direkt vor der Tür (bitte Parkscheibe nutzen). Auch E-Ladesäulen und Stellplätze für Motorräder und Roller sind vorhanden.",
+        "Öffnungszeiten: Montag bis Samstag 10:30–21:00 Uhr, sonntags geschlossen."
+      ]
+    },
+    "en": {
+      "heading": "Crispy Chicken & Burgers in Wiesbaden-Biebrich",
+      "paragraphs": [
+        "You'll find our Biebrich branch at Äppelallee 69, inside the Äppelallee-Center – ideal for your lunch break, after shopping, or whenever you want something quick in the evening.",
+        "Every piece of chicken is breaded and fried fresh only after you order – no heat lamps, no pre-cooking. That keeps the coating crispy and the meat juicy. The Vegan Wrap is a fully plant-based option. Allergens are listed for every dish on our menu.",
+        "Eat in, take away, or call ahead and pick up your order without waiting. We deliver via Wolt, Lieferando and Uber Eats to Wiesbaden-Biebrich, Wiesbaden-Mitte, Dotzheim, Schierstein, Rheingauviertel and Mainz-Kastel.",
+        "Parking is easy: the Äppelallee-Center offers more than 1,000 free parking spaces right outside (parking disc required), plus EV charging points and spaces for motorbikes and scooters.",
+        "Opening hours: Monday to Saturday, 10:30 am – 9:00 pm. Closed on Sundays."
+      ]
+    },
+    "tr": {
+      "heading": "Wiesbaden-Biebrich'te Crispy Chicken & Burger",
+      "paragraphs": [
+        "Biebrich şubemiz Äppelallee 69'da, Äppelallee-Center'ın içinde. Öğle arasında, alışverişten sonra ya da akşam hızlıca bir şeyler yemek istediğinizde ideal.",
+        "Her tavuk parçası siparişinizden sonra taze olarak panelenip kızartılır; ısıtma lambası yok, önceden pişirme yok. Böylece kaplama çıtır, et sulu kalır. Vegan Wrap ise tamamen bitkisel bir seçenek. Her ürünün alerjen bilgisini menümüzde bulabilirsiniz.",
+        "Restoranda yiyebilir, paket alabilir ya da telefonla önceden sipariş verip beklemeden teslim alabilirsiniz. Wolt, Lieferando ve Uber Eats üzerinden Wiesbaden-Biebrich, Wiesbaden-Mitte, Dotzheim, Schierstein, Rheingauviertel ve Mainz-Kastel'e teslimat yapıyoruz.",
+        "Park etmek kolay: Äppelallee-Center'ın hemen önünde 1.000'den fazla ücretsiz park yeri var (park diski gerekli). Elektrikli araç şarj noktaları ile motosiklet ve scooter park yerleri de mevcut.",
+        "Çalışma saatleri: Pazartesi–Cumartesi 10:30–21:00, Pazar kapalı."
+      ]
+    }
   }
 }

@@ -6,7 +6,7 @@
  * trigger skips straight to that branch.
  */
 import { useTranslations } from '../i18n/ui';
-import type { Lang } from '../i18n/routes';
+import { locationPath, type Lang } from '../i18n/routes';
 import { getGermanBranches } from '../utils/content';
 import DeliveryButtons from './DeliveryButtons.astro';
 
@@ -21,6 +21,15 @@ const t = useTranslations(lang);
 const allBranches = await getGermanBranches();
 const pageBranch = allBranches.find((entry) => entry.data.slug === branchSlug);
 const branches = pageBranch ? [pageBranch] : allBranches;
+/*
+ * Only branches that are open get an order panel. With a single one left the
+ * dialog skips the branch step; a not-yet-open branch still appears there,
+ * greyed out with its opening notice. On that branch's own page its panel is
+ * kept so the notice shows, with a pointer to a branch that is open.
+ */
+const openBranches = allBranches.filter((entry) => !entry.data.openingNotice);
+const panelBranches = pageBranch ? [pageBranch] : openBranches;
+const fallbackBranch = openBranches[0];
 ---
 
 <dialog
@@ -51,17 +60,27 @@ const branches = pageBranch ? [pageBranch] : allBranches;
         {
           branches.map((entry) => (
             <li>
-              <button
-                type="button"
-                data-order-select={entry.data.slug}
-                data-branch={entry.data.slug}
-                class="w-full rounded-2xl border border-line-strong bg-surface-2 p-5 text-left transition-colors hover:border-amber"
-              >
-                <span class="block font-display text-lg font-bold text-ink">{entry.data.name}</span>
-                <span class="mt-1 block text-sm text-ink-2">
-                  {`${entry.data.streetAddress}, ${entry.data.postalCode} ${entry.data.addressLocality}`}
-                </span>
-              </button>
+              {entry.data.openingNotice ? (
+                <div
+                  aria-disabled="true"
+                  class="w-full rounded-2xl border border-dashed border-line-strong bg-surface-2 p-5 text-left opacity-70"
+                >
+                  <span class="block font-display text-lg font-bold text-ink">{entry.data.name}</span>
+                  <span class="mt-1 block text-sm font-semibold text-amber">{entry.data.openingNotice[lang]}</span>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  data-order-select={entry.data.slug}
+                  data-branch={entry.data.slug}
+                  class="w-full rounded-2xl border border-line-strong bg-surface-2 p-5 text-left transition-colors hover:border-amber"
+                >
+                  <span class="block font-display text-lg font-bold text-ink">{entry.data.name}</span>
+                  <span class="mt-1 block text-sm text-ink-2">
+                    {`${entry.data.streetAddress}, ${entry.data.postalCode} ${entry.data.addressLocality}`}
+                  </span>
+                </button>
+              )}
             </li>
           ))
         }
@@ -69,14 +88,22 @@ const branches = pageBranch ? [pageBranch] : allBranches;
     </div>
 
     {
-      branches.map((entry) => (
+      panelBranches.map((entry) => (
         <div data-order-panel={entry.data.slug} class="mt-6" hidden>
           <p class="font-display text-lg font-bold text-ink">{entry.data.name}</p>
           <p class="mt-1 text-sm text-ink-2">
             {`${entry.data.streetAddress}, ${entry.data.postalCode} ${entry.data.addressLocality}`}
           </p>
           <DeliveryButtons lang={lang} branch={entry.data} stacked class="mt-5" />
-          {branches.length > 1 && (
+          {entry.data.openingNotice && fallbackBranch && (
+            <a
+              href={locationPath(fallbackBranch.data.slug, lang)}
+              class="btn btn--primary mt-5 w-full"
+            >
+              {`${t.order.meanwhile} ${fallbackBranch.data.name}`}
+            </a>
+          )}
+          {panelBranches.length > 1 && (
             <button
               type="button"
               data-order-change

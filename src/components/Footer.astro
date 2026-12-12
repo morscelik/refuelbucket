@@ -49,6 +49,7 @@ const year = new Date().getFullYear();
  * picking a favourite to show.
  */
 const branchHours = germanBranches.map((entry) => {
+  if (entry.data.openingNotice) return { name: entry.data.name, hours: entry.data.openingNotice[lang] };
   const openDays = groupOpeningHours(entry.data.openingHours, t.locations.dayShort, t.locations.closed).filter(
     (row) => !row.pending,
   );
@@ -209,9 +210,6 @@ const social = site.sameAs
 
     <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-xs uppercase tracking-[0.14em] text-ink-3">
       <p>© {`${year} ${t.footer.rights}`}</p>
-      <p class="font-semibold text-amber">
-        {`${t.home.heroBadges[0].icon} ${t.home.heroBadges[0].label}`}
-      </p>
     </div>
   </div>
 </footer>

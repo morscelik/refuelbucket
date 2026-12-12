@@ -170,3 +170,18 @@ export function groupOpeningHours(
     return range ? { key, value: range } : { key, value: closedLabel, pending: true };
   });
 }
+
+/**
+ * Hours as datasheet rows — or, for a branch that has not opened yet, a single
+ * row with its opening notice, so no page advertises hours it does not keep.
+ */
+export function branchHourRows(
+  location: CollectionEntry<'locations'>['data'],
+  lang: Lang,
+  dayShort: Record<Day, string>,
+  closedLabel: string,
+  hoursLabel: string,
+): Array<{ key: string; value: string; pending?: boolean }> {
+  if (location.openingNotice) return [{ key: hoursLabel, value: location.openingNotice[lang] }];
+  return groupOpeningHours(location.openingHours, dayShort, closedLabel);
+}
