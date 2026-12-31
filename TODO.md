@@ -257,3 +257,27 @@ n 4'ü (Allergene, Lieferung/Abholung,
 - [ ] Slider: kalite 90'a çıkarıldı ama kaynaklar küçük (masaüstü 1344–1672 px, mobil slider-3 **302 px**).
   Tasarımcıdan ≥1920 px masaüstü / ≥1080 px mobil kaynak gerekli; görsellerdeki "Natürlich" yazımı da kontrol.
 - [ ] Wolt menü farkları (Zwiebelringe 6/10, Yuppi Burger, Barbecue Burger) — ajans teyidi bekleniyor.
+
+## 17. Ajans düzeltme listesi (2026-12-30) — v1.2.0
+
+- [x] Çerez banner'ı: Notwendig / Statistik (GA4) / Marketing (Meta Pixel) /
+      Externe Medien (Maps). Storage anahtarı `rfb-consent-v2` (eski v1 seçimi
+      siliniyor, ziyaretçiye tekrar soruluyor).
+- [x] Google Consent Mode v2 (basic): her sayfada varsayılan `denied`; GTM
+      yalnızca Statistik veya Marketing onayından sonra yükleniyor; her seçim
+      `consent update` + `rfb_consent_update` dataLayer olayı gönderiyor.
+- [ ] **GTM container'ında (ajans):** GA4 etiketi → "Additional consent:
+      analytics_storage", Meta Pixel etiketi → "ad_storage" (+ ad_user_data)
+      gerektirsin. Meta Pixel'in tetikleyicisi All Pages yerine
+      `rfb_consent_update` olayı (consent_marketing = true) veya Consent
+      Initialization sonrası olmalı. GTM Önizleme ile test edilmeli.
+- [x] Datenschutz: ajansın B1–B7 metinleri eklendi; "Cloudflare Pages" →
+      Cloudflare (site Workers üzerinde); form bölümü ve tüm TODO'lar kaldırıldı;
+      GA4 çerez adı `_ga_<Container-ID>` olarak düzeltildi; Stand 2026-12-31.
+- [ ] Datenschutz'daki iddiaların doğrulanması (sahip):
+      Cloudflare DPA (hesapta), GA4 Data Processing Terms (GA4 Admin → Account
+      settings), Meta Pixel'in gerçekten kullanıldığı. Log saklama süresi
+      bilinirse "Aufruf der Website" paragrafına somut süre yazılabilir.
+- [ ] Datenschutz metnini avukat / eRecht24 ile kontrol ettir.
+- [x] Barrierefreiheit: TODO yerine ajansın cümlesi.
+- [x] Slider: kaynaklar zaten 2560 px; srcset'e 2560 genişliği eklendi.

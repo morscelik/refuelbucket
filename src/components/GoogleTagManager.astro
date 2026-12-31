@@ -3,12 +3,17 @@ import { site } from '../data/site';
 ---
 
 {/*
-  Same consent-gating rule as MapEmbed: nothing from Google loads before the
-  visitor opts in (§25 TDDDG). The container script is only requested after
-  `rfb:consent` fires with `analytics: true` — never on page load, and never
-  via a <noscript> fallback (that would run unconditionally and defeat the
-  gate). Rendered before <Header> in Layout.astro so this listener attaches
-  before CookieConsent's script re-publishes a stored choice.
+  Google Consent Mode v2, "basic" implementation:
+  - On every page the consent defaults are set to denied (no network request).
+  - The GTM container is only requested once the visitor grants Statistik or
+    Marketing — never on page load and never via a <noscript> fallback (that
+    would run unconditionally and defeat the gate, §25 TDDDG).
+  - Each choice (including a later revocation via "Cookie-Einstellungen") is
+    sent as a `consent` update, so GA4 (analytics_storage) and the Meta Pixel
+    (ad_storage) tags inside the container only fire for granted categories.
+    The tags themselves must be set to require those consent types in GTM.
+  Rendered before <Header> in Layout.astro so this listener attaches before
+  CookieConsent's script re-publishes a stored choice.
 */}
 {
   site.gtmId && (
@@ -17,19 +22,35 @@ import { site } from '../data/site';
 }
 
 <script>
+  type Consent = { statistics: boolean; marketing: boolean; maps: boolean };
+
   const marker = document.querySelector<HTMLElement>('[data-gtm-loader]');
   if (marker) {
     const gtmId = marker.dataset.gtmId;
-    let loaded = false;
+    const w = window as unknown as { dataLayer: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    // gtag() must push the `arguments` object itself, not an array copy —
+    // GTM ignores consent commands pushed as plain arrays.
+    function gtag(..._args: unknown[]) {
+      w.dataLayer.push(arguments);
+    }
 
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+    });
+    gtag('set', 'ads_data_redaction', true);
+
+    let loaded = false;
     const load = () => {
       if (loaded || !gtmId) return;
       loaded = true;
-
-      const w = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
-      w.dataLayer = w.dataLayer || [];
       w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-
       const script = document.createElement('script');
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
@@ -37,7 +58,21 @@ import { site } from '../data/site';
     };
 
     document.addEventListener('rfb:consent', (event) => {
-      if ((event as CustomEvent<{ analytics: boolean }>).detail?.analytics) load();
+      const consent = (event as CustomEvent<Consent>).detail;
+      if (!consent) return;
+      const ads = consent.marketing ? 'granted' : 'denied';
+      gtag('consent', 'update', {
+        analytics_storage: consent.statistics ? 'granted' : 'denied',
+        ad_storage: ads,
+        ad_user_data: ads,
+        ad_personalization: ads,
+      });
+      w.dataLayer.push({
+        event: 'rfb_consent_update',
+        consent_statistics: consent.statistics,
+        consent_marketing: consent.marketing,
+      });
+      if (consent.statistics || consent.marketing) load();
     });
   }
 </script>

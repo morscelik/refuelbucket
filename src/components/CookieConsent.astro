@@ -9,6 +9,13 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+// Order and ids must match the `Consent` type in the script below.
+const optional = [
+  { id: 'statistics', label: t.cookie.statistics, note: t.cookie.statisticsNote },
+  { id: 'marketing', label: t.cookie.marketing, note: t.cookie.marketingNote },
+  { id: 'maps', label: t.cookie.maps, note: t.cookie.mapsNote },
+];
 ---
 
 {/*
@@ -18,13 +25,13 @@ const t = useTranslations(lang);
 */}
 <div
   id="consent"
-  class="fixed inset-x-0 bottom-0 z-90 hidden border-t border-line-strong bg-surface"
+  class="fixed inset-x-0 bottom-0 z-90 hidden max-h-dvh overflow-y-auto overscroll-contain border-t border-line-strong bg-surface"
   role="dialog"
   aria-modal="false"
   aria-labelledby="consent-title"
   data-storage-key={CONSENT_STORAGE_KEY}
 >
-  <div class="mx-auto max-w-4xl px-4 py-7 sm:px-6">
+  <div class="mx-auto max-w-4xl px-4 py-5 sm:px-6 sm:py-7">
     <h2 id="consent-title" class="font-display text-base font-bold uppercase tracking-wide text-ink">
       {t.cookie.title}
     </h2>
@@ -40,24 +47,19 @@ const t = useTranslations(lang);
         </div>
         <p class="spec__val text-ink-3">{t.cookie.necessaryNote}</p>
       </div>
-      <div class="spec__row">
-        <div class="spec__key pt-0">
-          <label class="flex cursor-pointer items-center gap-2 text-xs normal-case tracking-normal text-ink">
-            <input type="checkbox" id="consent-maps" class="h-4 w-4 accent-amber" />
-            <span>{t.cookie.maps}</span>
-          </label>
-        </div>
-        <p class="spec__val text-ink-2">{t.cookie.mapsNote}</p>
-      </div>
-      <div class="spec__row">
-        <div class="spec__key pt-0">
-          <label class="flex cursor-pointer items-center gap-2 text-xs normal-case tracking-normal text-ink">
-            <input type="checkbox" id="consent-analytics" class="h-4 w-4 accent-amber" />
-            <span>{t.cookie.analytics}</span>
-          </label>
-        </div>
-        <p class="spec__val text-ink-2">{t.cookie.analyticsNote}</p>
-      </div>
+      {
+        optional.map((row) => (
+          <div class="spec__row">
+            <div class="spec__key pt-0">
+              <label class="flex cursor-pointer items-center gap-2 text-xs normal-case tracking-normal text-ink">
+                <input type="checkbox" data-consent-category={row.id} class="h-4 w-4 accent-amber" />
+                <span>{row.label}</span>
+              </label>
+            </div>
+            <p class="spec__val text-ink-2">{row.note}</p>
+          </div>
+        ))
+      }
     </div>
 
     <div class="mt-5 flex flex-wrap gap-3">
@@ -80,18 +82,35 @@ const t = useTranslations(lang);
 </div>
 
 <script>
-  type Consent = { maps: boolean; analytics: boolean };
+  /**
+   * One flag per optional category. Listeners: GoogleTagManager (statistics,
+   * marketing → Consent Mode v2 + container load) and MapEmbed (maps).
+   */
+  type Consent = { statistics: boolean; marketing: boolean; maps: boolean };
+  const categories = ['statistics', 'marketing', 'maps'] as const;
+  const none: Consent = { statistics: false, marketing: false, maps: false };
+  const all: Consent = { statistics: true, marketing: true, maps: true };
 
   const banner = document.getElementById('consent');
   if (banner) {
     const storageKey = banner.dataset.storageKey ?? 'rfb-consent';
-    const mapsToggle = document.getElementById('consent-maps') as HTMLInputElement | null;
-    const analyticsToggle = document.getElementById('consent-analytics') as HTMLInputElement | null;
+    const toggles = new Map(
+      categories.map((id) => [
+        id,
+        banner.querySelector<HTMLInputElement>(`[data-consent-category="${id}"]`),
+      ]),
+    );
 
     const read = (): Consent | null => {
       try {
         const raw = localStorage.getItem(storageKey);
-        return raw ? (JSON.parse(raw) as Consent) : null;
+        if (!raw) return null;
+        const parsed = JSON.parse(raw) as Partial<Consent>;
+        return {
+          statistics: parsed.statistics === true,
+          marketing: parsed.marketing === true,
+          maps: parsed.maps === true,
+        };
       } catch {
         return null;
       }
@@ -112,28 +131,39 @@ const t = useTranslations(lang);
     };
 
     const open = () => {
-      const stored = read();
-      if (mapsToggle) mapsToggle.checked = stored?.maps ?? false;
-      if (analyticsToggle) analyticsToggle.checked = stored?.analytics ?? false;
+      const stored = read() ?? none;
+      toggles.forEach((input, id) => {
+        if (input) input.checked = stored[id];
+      });
       banner.classList.remove('hidden');
     };
 
     banner.querySelectorAll<HTMLButtonElement>('[data-consent-action]').forEach((button) => {
       button.addEventListener('click', () => {
         const action = button.dataset.consentAction;
-        if (action === 'accept') write({ maps: true, analytics: true });
-        else if (action === 'reject') write({ maps: false, analytics: false });
-        else
-          write({
-            maps: mapsToggle?.checked ?? false,
-            analytics: analyticsToggle?.checked ?? false,
+        if (action === 'accept') write(all);
+        else if (action === 'reject') write(none);
+        else {
+          const selected = { ...none };
+          toggles.forEach((input, id) => {
+            selected[id] = input?.checked ?? false;
           });
+          write(selected);
+        }
       });
     });
 
     document.querySelectorAll('[data-consent-open]').forEach((trigger) => {
       trigger.addEventListener('click', open);
     });
+
+    // Drop the pre-v2 choice (Maps + GTM only): its categories no longer
+    // match, so the visitor is asked again.
+    try {
+      localStorage.removeItem('rfb-consent-v1');
+    } catch {
+      /* ignore */
+    }
 
     const stored = read();
     if (stored) {

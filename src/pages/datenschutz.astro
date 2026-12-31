@@ -6,18 +6,19 @@ import { deOnlyRoutes } from '../i18n/routes';
 ---
 
 {/*
-  TODO: this text describes what the site actually does today (no analytics,
-  no tracking, consent-gated maps, forms not yet connected). It must be
-  reviewed by a lawyer or the Datenschutzbeauftragte before launch, and it
-  must be updated the moment a form endpoint or any analytics tool is added —
-  both change the processing described here.
+  Describes what the site actually does: Cloudflare hosting, consent banner
+  (Notwendig / Statistik / Marketing / Externe Medien), GTM + Consent Mode v2
+  loading GA4 and the Meta Pixel only after consent, consent-gated Google Maps,
+  plain links to WhatsApp, delivery platforms and social profiles. Forms are
+  not connected. Must be updated whenever a tool or a form endpoint is added
+  (site.formEndpoint), and reviewed by a lawyer / eRecht24.
 */}
 <LegalPage
   title="Datenschutzerklärung"
   basis="DSGVO und § 25 TDDDG"
   description="Datenschutzerklärung von Refuel Bucket Wiesbaden: welche Daten wir verarbeiten, auf welcher Rechtsgrundlage und welche Rechte Sie haben."
   pagePath={deOnlyRoutes.datenschutz}
-  updated="2026-08-15"
+  updated="2026-12-31"
 >
   <h2>Verantwortliche Stelle</h2>
   <p>
@@ -31,9 +32,10 @@ import { deOnlyRoutes } from '../i18n/routes';
   <h2>Grundsatz</h2>
   <p>
     Wir verarbeiten personenbezogene Daten nur, soweit dies für die Bereitstellung dieser Website
-    und der darüber angebotenen Funktionen erforderlich ist oder Sie eingewilligt haben. Diese
-    Website setzt Google Tag Manager ein, der erst nach Ihrer Einwilligung lädt (siehe unten) —
-    ohne Einwilligung findet keine Analyse-, Tracking- oder Werbe-Verarbeitung statt.
+    und der darüber angebotenen Funktionen erforderlich ist oder Sie eingewilligt haben. Dienste
+    zur Statistik (Google Analytics 4), zum Marketing (Meta Pixel) und externe Medien (Google Maps)
+    werden erst geladen, nachdem Sie im Cookie-Banner der jeweiligen Kategorie zugestimmt haben.
+    Ohne Einwilligung findet keine Analyse-, Tracking- oder Werbe-Verarbeitung statt.
   </p>
 
   <h2>Aufruf der Website und Server-Logfiles</h2>
@@ -45,34 +47,39 @@ import { deOnlyRoutes } from '../i18n/routes';
     Daten werden nicht mit anderen Datenquellen zusammengeführt.
   </p>
   <p>
-    Diese Website wird über Cloudflare Pages ausgeliefert. Hosting-Anbieter ist Cloudflare, Inc.,
-    101 Townsend St, San Francisco, CA 94107, USA (für Kundinnen und Kunden in der EU: Cloudflare
-    Germany GmbH). Cloudflare betreibt ein weltweites Edge-Netzwerk; eine Verarbeitung von Daten
-    außerhalb der EU/des EWR, einschließlich der USA, ist dadurch möglich. Cloudflare stellt einen
-    Auftragsverarbeitungsvertrag nach Art. 28 DSGVO bereit, der die EU-Standardvertragsklauseln als
-    Garantie für Datenübermittlungen in Drittländer einschließt.
-  </p>
-  <p>
-    <strong>TODO:</strong> Zu bestätigen sind noch: dass der Cloudflare-AVV im eigenen Account
-    tatsächlich akzeptiert/hinterlegt ist, sowie die konkrete Speicherdauer der Logfiles im
-    gebuchten Cloudflare-Tarif.
+    Hosting-Anbieter dieser Website ist Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107,
+    USA; die Website wird über das weltweite Edge-Netzwerk von Cloudflare ausgeliefert. Eine
+    Verarbeitung von Daten außerhalb der EU/des EWR, einschließlich der USA, ist dadurch möglich.
+    Mit Cloudflare besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO, der die
+    EU-Standardvertragsklauseln als Garantie für Datenübermittlungen in Drittländer einschließt;
+    Cloudflare, Inc. ist zudem unter dem EU-US Data Privacy Framework zertifiziert. Die
+    Verbindungsdaten werden nur so lange gespeichert, wie es für den sicheren Betrieb der Website
+    erforderlich ist, und anschließend gelöscht.
   </p>
 
-  <h2>Cookies und lokale Speicherung</h2>
+  <h2>Einwilligungsverwaltung</h2>
   <p>
-    Ohne Ihre Einwilligung setzen wir keine Cookies zu Analyse- oder Werbezwecken. Technisch
-    notwendig ist ausschließlich die Speicherung Ihrer Auswahl im Cookie-Hinweis, und zwar im
-    lokalen Speicher Ihres Browsers unter dem Schlüssel <code>rfb-consent-v1</code>. Diese
-    Speicherung ist erforderlich, damit wir Ihre Entscheidung nicht bei jedem Seitenaufruf erneut
-    abfragen müssen. Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ im Fußbereich
-    ändern und den Eintrag über die Einstellungen Ihres Browsers löschen.
+    Ihre Auswahl im Cookie-Banner wird in Ihrem Browser gespeichert (lokaler Speicher, Schlüssel
+    <code>rfb-consent-v2</code>), damit wir Ihre Entscheidung respektieren und den Banner nicht bei
+    jedem Seitenaufruf erneut anzeigen müssen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG sowie
+    Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit Art. 7 Abs. 1 DSGVO (Nachweis der Einwilligung).
+    Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ im Fußbereich der Website mit
+    Wirkung für die Zukunft widerrufen.
   </p>
+  <p>Im Banner können Sie folgende Kategorien einzeln auswählen:</p>
+  <ul>
+    <li><strong>Notwendig</strong> (immer aktiv): Speicherung Ihrer Einwilligungsauswahl</li>
+    <li><strong>Statistik</strong>: Google Analytics 4</li>
+    <li><strong>Marketing</strong>: Meta Pixel</li>
+    <li><strong>Externe Medien</strong>: Google Maps</li>
+  </ul>
 
   <h2>Google Maps</h2>
   <p>
     Auf den Seiten „Standorte“ und „Kontakt“ bieten wir eine Kartendarstellung von Google Maps an,
     einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Die
-    Karte wird <strong>erst geladen, nachdem Sie ausdrücklich zugestimmt haben</strong>. Ohne Ihre
+    Karte wird <strong>erst geladen, nachdem Sie ausdrücklich zugestimmt haben</strong> (Kategorie
+    „Externe Medien“ im Cookie-Banner oder Klick auf „Karte laden“). Ohne Ihre
     Einwilligung wird keine Verbindung zu Google aufgebaut.
   </p>
   <p>
@@ -88,27 +95,92 @@ import { deOnlyRoutes } from '../i18n/routes';
 
   <h2>Google Tag Manager</h2>
   <p>
-    Wir nutzen Google Tag Manager, einen Dienst der Google Ireland Limited, Gordon House, Barrow
-    Street, Dublin 4, Irland, zur Verwaltung von Website-Tags. Der Tag-Manager-Container wird
-    <strong>erst geladen, nachdem Sie ausdrücklich zugestimmt haben</strong>. Ohne Ihre Einwilligung
-    wird keine Verbindung zu Google aufgebaut und es werden keine darüber eingebundenen Tools
-    nachgeladen.
+    Wir nutzen den Google Tag Manager der Google Ireland Limited, Gordon House, Barrow Street,
+    Dublin 4, Irland („Google“). Der Tag Manager ist ein Werkzeug, mit dem wir weitere Dienste
+    (z. B. Google Analytics 4 und das Meta Pixel) auf unserer Website einbinden und steuern. Er wird
+    erst geladen, nachdem Sie der Kategorie „Statistik“ oder „Marketing“ zugestimmt haben. Beim
+    Laden wird Ihre IP-Adresse an Google übermittelt; eine Übermittlung in die USA kann dabei nicht
+    ausgeschlossen werden. Rechtsgrundlage ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6
+    Abs. 1 lit. a DSGVO. Die über den Tag Manager eingebundenen Dienste werden nur entsprechend
+    Ihrer Auswahl im Banner ausgeführt (Google Consent Mode v2).
+  </p>
+
+  <h2>Google Analytics 4</h2>
+  <p>
+    Mit Ihrer Einwilligung in die Kategorie „Statistik“ nutzen wir Google Analytics 4, einen
+    Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.
+    Google Analytics verwendet Cookies (z. B. „_ga“ und „_ga_&lt;Container-ID&gt;“), die eine Analyse
+    der Nutzung unserer Website ermöglichen, etwa aufgerufene Seiten, Verweildauer, ungefährer
+    Standort (Land/Stadt), Gerätetyp und Browser. IP-Adressen werden von Google Analytics 4 nicht
+    protokolliert oder gespeichert.
   </p>
   <p>
-    Rechtsgrundlage ist § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Sie können Ihre
-    Einwilligung jederzeit mit Wirkung für die Zukunft über „Cookie-Einstellungen“ widerrufen.
-    Informationen zum Umgang mit Nutzerdaten finden Sie in der
+    Zweck: Auswertung und Verbesserung unseres Angebots. Rechtsgrundlage: § 25 Abs. 1 TDDDG, Art. 6
+    Abs. 1 lit. a DSGVO. Speicherdauer: Die Cookies werden für bis zu 2 Jahre gespeichert; die
+    erhobenen Daten werden nach 14 Monaten automatisch gelöscht. Drittlandübermittlung: Eine
+    Übermittlung an Google LLC in die USA ist möglich. Google LLC ist unter dem EU-US Data Privacy
+    Framework zertifiziert (Angemessenheitsbeschluss der EU-Kommission, Art. 45 DSGVO). Mit Google
+    haben wir einen Vertrag zur Auftragsverarbeitung abgeschlossen.
+  </p>
+  <p>
+    Weitere Informationen:
     <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
-      >Datenschutzerklärung von Google</a
-    >.
+      >policies.google.com/privacy</a
+    >
+  </p>
+
+  <h2>Meta Pixel</h2>
+  <p>
+    Mit Ihrer Einwilligung in die Kategorie „Marketing“ nutzen wir das Meta Pixel der Meta
+    Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland („Meta“). Damit können wir
+    messen, wie Besucher, die über unsere Werbeanzeigen auf Facebook oder Instagram kommen, unsere
+    Website nutzen (z. B. Seitenaufrufe, Klicks auf Bestellmöglichkeiten), und unsere Werbung
+    gezielter ausspielen. Dabei werden Cookies (z. B. „_fbp“) gesetzt und Daten wie IP-Adresse,
+    Browser- und Geräteinformationen, aufgerufene Seiten und ausgeführte Aktionen an Meta
+    übermittelt. Wenn Sie bei Facebook oder Instagram angemeldet sind, kann Meta diese
+    Informationen Ihrem Konto zuordnen.
   </p>
   <p>
-    <strong>TODO:</strong> Google Tag Manager selbst setzt nach gängiger Einschätzung noch keine
-    Cookies und erhebt keine personenbezogenen Daten, sondern lädt die im Tag-Manager-Konto
-    hinterlegten Tags (z. B. Analyse- oder Werbe-Tools) nach. Sobald im Container konkrete Tags
-    aktiv geschaltet werden, muss dieser Abschnitt um die jeweiligen Dienste, die verarbeiteten
-    Datenkategorien, die Speicherdauer und, soweit erforderlich, einen Auftragsverarbeitungsvertrag
-    ergänzt werden.
+    Für die Erhebung und Übermittlung der Daten an Meta sind wir gemeinsam mit Meta verantwortlich
+    (Art. 26 DSGVO). Die Vereinbarung über die gemeinsame Verantwortlichkeit ist hier abrufbar:
+    <a href="https://www.facebook.com/legal/controller_addendum" target="_blank" rel="noopener noreferrer"
+      >facebook.com/legal/controller_addendum</a
+    >. Für die anschließende Verarbeitung ist Meta allein verantwortlich.
+  </p>
+  <p>
+    Rechtsgrundlage: § 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO. Speicherdauer: Das Cookie
+    „_fbp“ wird für bis zu 3 Monate gespeichert. Drittlandübermittlung: Eine Übermittlung an Meta
+    Platforms, Inc. in die USA ist möglich. Meta Platforms, Inc. ist unter dem EU-US Data Privacy
+    Framework zertifiziert.
+  </p>
+  <p>
+    Weitere Informationen:
+    <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer"
+      >facebook.com/privacy/policy</a
+    >
+  </p>
+
+  <h2>WhatsApp</h2>
+  <p>
+    Auf unserer Website finden Sie einen Link, über den Sie uns per WhatsApp kontaktieren können.
+    Beim Klick auf den Link verlassen Sie unsere Website; es werden dabei keine Daten durch uns an
+    WhatsApp übermittelt, solange Sie den Link nicht anklicken. Wenn Sie uns über WhatsApp
+    schreiben, verarbeiten WhatsApp Ireland Limited, Merrion Road, Dublin 4, Irland, und wir Ihre
+    Telefonnummer und den Inhalt Ihrer Nachricht. Eine Übermittlung in die USA an Meta Platforms,
+    Inc. ist möglich (EU-US Data Privacy Framework). Wir nutzen die Daten ausschließlich zur
+    Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bestellung/Anfrage)
+    bzw. lit. f DSGVO (Beantwortung allgemeiner Anfragen). Alternativ erreichen Sie uns jederzeit
+    per Telefon oder E-Mail.
+  </p>
+
+  <h2>Links zu Lieferplattformen und sozialen Netzwerken</h2>
+  <p>
+    Unsere Website enthält Links zu Lieferplattformen (Wolt, Lieferando, Uber Eats) und zu unseren
+    Profilen in sozialen Netzwerken (Instagram, Facebook, TikTok). Es handelt sich um einfache
+    Links; beim Aufruf unserer Website werden dadurch keine Daten an diese Anbieter übertragen. Erst
+    wenn Sie einen Link anklicken, gelangen Sie auf die Seite des jeweiligen Anbieters, für dessen
+    Datenverarbeitung ausschließlich dieser verantwortlich ist. Bestellungen über Lieferplattformen
+    werden dort abgeschlossen; es gelten die Datenschutzbestimmungen der jeweiligen Plattform.
   </p>
 
   <h2>Kontaktaufnahme per E-Mail und Telefon</h2>
@@ -120,19 +192,6 @@ import { deOnlyRoutes } from '../i18n/routes';
     gesetzlichen Aufbewahrungspflichten entgegenstehen.
   </p>
 
-  <h2>Kontakt- und Franchise-Formular</h2>
-  <p>
-    Die Formulare auf den Seiten „Kontakt“ und „Franchise-Bewerbung“ sind derzeit
-    <strong>nicht aktiv</strong>; es findet über sie keine Datenübermittlung statt. Anfragen
-    erreichen uns bis auf Weiteres ausschließlich per E-Mail oder Telefon.
-  </p>
-  <p>
-    <strong>TODO:</strong> Sobald ein Formularversand eingerichtet ist, sind hier zu ergänzen: die
-    erhobenen Datenkategorien, der Zweck (Bearbeitung der Anfrage bzw. vorvertragliche Prüfung einer
-    Franchise-Bewerbung), die Rechtsgrundlage (Art. 6 Abs. 1 lit. b bzw. lit. a DSGVO), die
-    Speicherdauer sowie der eingesetzte Dienstleister samt Auftragsverarbeitungsvertrag.
-  </p>
-
   <h2>Schriftarten</h2>
   <p>
     Die verwendete Schriftart IBM Plex Mono wird von unserem eigenen Server ausgeliefert. Es besteht
@@ -141,9 +200,12 @@ import { deOnlyRoutes } from '../i18n/routes';
 
   <h2>Empfänger und Drittlandübermittlung</h2>
   <p>
-    Eine Weitergabe Ihrer Daten findet nur statt, soweit dies zur Bearbeitung Ihres Anliegens
-    erforderlich ist oder wir gesetzlich dazu verpflichtet sind. Eine Übermittlung in ein Drittland
-    erfolgt ausschließlich im Zusammenhang mit Google Maps und nur nach Ihrer Einwilligung.
+    Personenbezogene Daten werden an folgende Empfänger übermittelt, soweit dies für die jeweiligen
+    Zwecke erforderlich ist oder Sie eingewilligt haben: Cloudflare (Hosting), Google (Tag Manager,
+    Analytics, Maps) und Meta (Meta Pixel). Bei Cloudflare, Google und Meta kann eine Verarbeitung
+    in den USA stattfinden. Die jeweiligen US-Unternehmen (Cloudflare, Inc., Google LLC, Meta
+    Platforms, Inc.) sind unter dem EU-US Data Privacy Framework zertifiziert; ergänzend bestehen
+    Standardvertragsklauseln der EU-Kommission.
   </p>
 
   <h2>Ihre Rechte</h2>
@@ -166,7 +228,7 @@ import { deOnlyRoutes } from '../i18n/routes';
   <h2>Änderungen dieser Erklärung</h2>
   <p>
     Wir passen diese Datenschutzerklärung an, sobald sich die beschriebenen Verarbeitungen ändern —
-    etwa wenn ein Formularversand oder ein Analysewerkzeug hinzukommt. Das Datum oben zeigt den
+    etwa wenn ein Kontaktformular oder ein weiterer Dienst hinzukommt. Das Datum oben zeigt den
     aktuellen Stand.
   </p>
 </LegalPage>

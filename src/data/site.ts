@@ -83,9 +83,9 @@ export const site = {
 
   /**
    * Google Tag Manager container ID. `GoogleTagManager.astro` only injects
-   * the container script after analytics consent (`rfb:consent` with
-   * `analytics: true`) — never on page load, per §25 TDDDG. Set to null to
-   * disable entirely.
+   * the container script after Statistik or Marketing consent (`rfb:consent`)
+   * — never on page load, per §25 TDDDG — and drives Google Consent Mode v2.
+   * Set to null to disable entirely.
    */
   gtmId: 'GTM-N4594WCB' as string | null,
 
@@ -108,4 +108,4 @@ export const site = {
   launchDate: '2026-08-15',
 } as const;
 
-export const CONSENT_STORAGE_KEY = 'rfb-consent-v1';
+export const CONSENT_STORAGE_KEY = 'rfb-consent-v2';
