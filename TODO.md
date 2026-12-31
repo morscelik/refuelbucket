@@ -274,10 +274,11 @@ n 4'ü (Allergene, Lieferung/Abholung,
 - [x] Datenschutz: ajansın B1–B7 metinleri eklendi; "Cloudflare Pages" →
       Cloudflare (site Workers üzerinde); form bölümü ve tüm TODO'lar kaldırıldı;
       GA4 çerez adı `_ga_<Container-ID>` olarak düzeltildi; Stand 2026-12-31.
-- [ ] Datenschutz'daki iddiaların doğrulanması (sahip):
+- [ ] Datenschutz'daki iddiaların doğrulanması (ajans yapacak, 2026-12-31'de iletildi):
       Cloudflare DPA (hesapta), GA4 Data Processing Terms (GA4 Admin → Account
       settings), Meta Pixel'in gerçekten kullanıldığı. Log saklama süresi
       bilinirse "Aufruf der Website" paragrafına somut süre yazılabilir.
-- [ ] Datenschutz metnini avukat / eRecht24 ile kontrol ettir.
+- [ ] Datenschutz metnini avukat / eRecht24 ile kontrol ettir (ajans). GA4 hesabına
+      Refuel Bucket'ın Yönetici olarak eklenmesi de ajanstan istendi.
 - [x] Barrierefreiheit: TODO yerine ajansın cümlesi.
 - [x] Slider: kaynaklar zaten 2560 px; srcset'e 2560 genişliği eklendi.
